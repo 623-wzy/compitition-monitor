@@ -1,0 +1,445 @@
+{
+  "id": 19003,
+  "title": "CENG466 THE3 - Evidence Archive",
+  "published": true,
+  "created_by": "ozdemirumut_metu",
+  "owner_display_name": "ozdemirumut_metu",
+  "created_when": "2026-12-19T14:33:11.917999Z",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-19-1797690791/0f6cdf6f8883/pages/logo.png?AWSAccessKeyId=codabench-prod&Signature=Z35nNcZq3ZrX3tbFnQxnrZcXLHw%3D&Expires=1798105094",
+  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-19-1797690791/0f6cdf6f8883/pages/logo_icon.png?AWSAccessKeyId=codabench-prod&Signature=aZF4XF8VHf7o7nWe6x7j31Xf3no%3D&Expires=1798105094",
+  "terms": "# Terms\n\nCourse competition for CENG466 (METU). Groups of two students, one Codabench account per group; no code sharing\nbetween groups. Recovering the true regions of the test images from any outside source, or any attempt to get\naround the sandbox, is cheating.",
+  "pages": [
+    {
+      "id": 93759,
+      "title": "Overview",
+      "content": "# Evidence Archive\n\nA forensic lab archives photographs that were submitted as evidence. Some of them were tampered with in small,\nalmost invisible ways: a few grey levels of brightness, local smoothing, extra noise, a faded object. Lossy\ncompression erases exactly such changes, so **the tampered region must be stored bit-exactly**. The rest of the photo\nmay be compressed lossily; small losses there hardly matter.\n\nYou get each photo (greyscale) and an **imperfect annotation** of the tampered region: a thin band along its border\nis missing, it has holes, and it has small false alarms. The true region is known only to the grader; the training\nimages come with their true regions, so you can measure these errors. Hint: morphology, especially dilation.\n\nYou submit a **codec**: `codec.py` with `compress(img, ann) -> bytes` and `decompress(data) -> image`.\nWe run it on hidden test images.",
+      "index": 0
+    },
+    {
+      "id": 93760,
+      "title": "Evaluation",
+      "content": "# Evaluation\n\nFor every hidden test image we run `compress(img, ann)` and then `decompress(bytes)`, each in a fresh process\n(decompress sees only the bytes). Score of one image, in bits per pixel (lower is better):\n\n    S = 8 * len(bytes) / (H*W)\n      + 256  * (number of changed pixels inside the true region) / (H*W)\n      + 0.02 * (sum of squared errors outside the true region) / (H*W)\n\nThe final score is the mean over images. A failing image (error, time-out, wrong shape) counts as stored raw with\nall evidence lost.\n\nRules: Python 3.11 with numpy, scipy and OpenCV only. Built-in compressors and image codecs (zlib, lzma, bz2,\ngzip, zipfile, PIL, imageio, cv2.imencode/imwrite, ...) are blocked: write your own entropy coding.\nAt most 60 s per call, at most 2 MB per submission (code + parameter files).\nBoth calls run in a sandbox: your code may read only the files of your submission; writing files, listing other\nfolders, starting processes and network access are blocked.\n\n## Phases and grading\n\n- **Development:** 80 hidden test images, public leaderboard, at most 5 submissions per day. The **baseline**\n  codec is on the leaderboard from the first day.\n- **Final:** your last Development submission is re-run once on the other 80 images (private leaderboard).\n- Codec points (out of 100), from your Final score S and the baseline's Final score S_base:\n  - S < S_base: **70 points**; otherwise 70 * (8 - S) / (8 - S_base), at least 0.\n  - Groups that beat the baseline get **ranking points**: top 10% 30, top 25% 25, top 50% 20, the rest 10.",
+      "index": 1
+    },
+    {
+      "id": 93761,
+      "title": "Data",
+      "content": "# Data\n\nTHE3.zip (ODTUclass) contains the 60 training images, each with its annotation and its true region, and\n`run_codec.py`, which scores your codec on them exactly as Codabench does. The 160 test images are hidden.",
+      "index": 2
+    },
+    {
+      "id": 93762,
+      "title": "Terms",
+      "content": "# Terms\n\nCourse competition for CENG466 (METU). Groups of two students, one Codabench account per group; no code sharing\nbetween groups. Recovering the true regions of the test images from any outside source, or any attempt to get\naround the sandbox, is cheating.",
+      "index": 3
+    }
+  ],
+  "phases": [
+    {
+      "id": 32187,
+      "index": 0,
+      "start": "2026-12-19T06:00:00Z",
+      "end": "2027-01-10T20:59:00Z",
+      "name": "Development",
+      "description": "Public leaderboard: 80 hidden test images.",
+      "status": "Current",
+      "execution_time_limit": 7200,
+      "tasks": [
+        {
+          "task": "5aa34846-71b4-4216-8bc4-ad92e5354346",
+          "order_index": 0,
+          "phase": 32187,
+          "id": 38214,
+          "value": "5aa34846-71b4-4216-8bc4-ad92e5354346",
+          "key": "5aa34846-71b4-4216-8bc4-ad92e5354346",
+          "created_when": "2026-12-19T14:33:01.906200Z",
+          "content_updated_when": null,
+          "name": "Evidence Archive - public",
+          "solutions": [
+            {
+              "name": "solution @ 12-19-2026 14:32",
+              "description": null,
+              "key": "7fbefa75-f64a-45fe-ab31-5b74cffcc1ce",
+              "tasks": [
+                "5aa34846-71b4-4216-8bc4-ad92e5354346",
+                "7fa016f7-fb34-4c4b-8185-def7918f9dae"
+              ],
+              "data": "8f84894d-e51e-45b0-a4dc-6d8b2d8dab0d",
+              "md5": "234422fae9f6da373dd772bcb2659d00",
+              "size": 4141.0
+            },
+            {
+              "name": "solution @ 12-19-2026 14:32",
+              "description": null,
+              "key": "d71e1c0b-c336-4d00-8129-b0ab4301b6a1",
+              "tasks": [
+                "5aa34846-71b4-4216-8bc4-ad92e5354346",
+                "7fa016f7-fb34-4c4b-8185-def7918f9dae"
+              ],
+              "data": "197db39f-f02b-4639-b10e-a9b4ba86f956",
+              "md5": "a6ad6ee24d6e1a27349e5947ca8c77ec",
+              "size": 4159.0
+            }
+          ],
+          "public_datasets": [
+            {
+              "id": 1187398,
+              "created_by": "ozdemirumut_metu",
+              "owner_display_name": "ozdemirumut_metu",
+              "created_when": "2026-12-19T14:32:52.081275Z",
+              "name": "ingestion_program @ '12-19-2026 14:32'",
+              "type": "ingestion_program",
+              "description": null,
+              "is_public": false,
+              "key": "fbc2be89-b9c4-4c98-8074-ab84546fcb63",
+              "value": "fbc2be89-b9c4-4c98-8074-ab84546fcb63",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 19003,
+                  "title": "CENG466 THE3 - Evidence Archive"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 6380.0
+            },
+            {
+              "id": 1187399,
+              "created_by": "ozdemirumut_metu",
+              "owner_display_name": "ozdemirumut_metu",
+              "created_when": "2026-12-19T14:32:52.184728Z",
+              "name": "input_data @ '12-19-2026 14:32'",
+              "type": "input_data",
+              "description": null,
+              "is_public": false,
+              "key": "6ae58c09-10ec-41e0-ad60-1ca47a815f46",
+              "value": "6ae58c09-10ec-41e0-ad60-1ca47a815f46",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 19003,
+                  "title": "CENG466 THE3 - Evidence Archive"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 47891482.0
+            },
+            {
+              "id": 1187400,
+              "created_by": "ozdemirumut_metu",
+              "owner_display_name": "ozdemirumut_metu",
+              "created_when": "2026-12-19T14:32:59.475964Z",
+              "name": "scoring_program @ '12-19-2026 14:32'",
+              "type": "scoring_program",
+              "description": null,
+              "is_public": false,
+              "key": "1270bef2-3fdd-46c3-beee-f01fda4d11f4",
+              "value": "1270bef2-3fdd-46c3-beee-f01fda4d11f4",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 19003,
+                  "title": "CENG466 THE3 - Evidence Archive"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 1741.0
+            },
+            {
+              "id": 1187401,
+              "created_by": "ozdemirumut_metu",
+              "owner_display_name": "ozdemirumut_metu",
+              "created_when": "2026-12-19T14:32:59.552935Z",
+              "name": "reference_data @ '12-19-2026 14:32'",
+              "type": "reference_data",
+              "description": null,
+              "is_public": false,
+              "key": "e69393ea-7275-4b8c-8acf-3d137d85713e",
+              "value": "e69393ea-7275-4b8c-8acf-3d137d85713e",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 19003,
+                  "title": "CENG466 THE3 - Evidence Archive"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 37641924.0
+            }
+          ]
+        }
+      ],
+      "has_max_submissions": true,
+      "max_submissions_per_day": 5,
+      "max_submissions_per_person": 120,
+      "max_submissions_scope": "participant",
+      "auto_migrate_to_this_phase": false,
+      "hide_output": false,
+      "hide_prediction_output": false,
+      "hide_score_output": false,
+      "public_data": null,
+      "starting_kit": null,
+      "is_final_phase": false,
+      "used_submissions_per_day": 0,
+      "used_submissions_per_person": 0,
+      "is_parallel": false,
+      "is_locked_phase": false
+    },
+    {
+      "id": 32188,
+      "index": 1,
+      "start": "2027-01-10T21:00:00Z",
+      "end": "2027-01-12T20:59:00Z",
+      "name": "Final",
+      "description": "Private leaderboard: the other 80 hidden test images. Your last Development submission is re-run here.",
+      "status": "Next",
+      "execution_time_limit": 7200,
+      "tasks": [
+        {
+          "task": "7fa016f7-fb34-4c4b-8185-def7918f9dae",
+          "order_index": 0,
+          "phase": 32188,
+          "id": 38215,
+          "value": "7fa016f7-fb34-4c4b-8185-def7918f9dae",
+          "key": "7fa016f7-fb34-4c4b-8185-def7918f9dae",
+          "created_when": "2026-12-19T14:33:11.638750Z",
+          "content_updated_when": null,
+          "name": "Evidence Archive - private",
+          "solutions": [
+            {
+              "name": "solution @ 12-19-2026 14:32",
+              "description": null,
+              "key": "7fbefa75-f64a-45fe-ab31-5b74cffcc1ce",
+              "tasks": [
+                "5aa34846-71b4-4216-8bc4-ad92e5354346",
+                "7fa016f7-fb34-4c4b-8185-def7918f9dae"
+              ],
+              "data": "8f84894d-e51e-45b0-a4dc-6d8b2d8dab0d",
+              "md5": "234422fae9f6da373dd772bcb2659d00",
+              "size": 4141.0
+            },
+            {
+              "name": "solution @ 12-19-2026 14:32",
+              "description": null,
+              "key": "d71e1c0b-c336-4d00-8129-b0ab4301b6a1",
+              "tasks": [
+                "5aa34846-71b4-4216-8bc4-ad92e5354346",
+                "7fa016f7-fb34-4c4b-8185-def7918f9dae"
+              ],
+              "data": "197db39f-f02b-4639-b10e-a9b4ba86f956",
+              "md5": "a6ad6ee24d6e1a27349e5947ca8c77ec",
+              "size": 4159.0
+            }
+          ],
+          "public_datasets": [
+            {
+              "id": 1187402,
+              "created_by": "ozdemirumut_metu",
+              "owner_display_name": "ozdemirumut_metu",
+              "created_when": "2026-12-19T14:33:01.914205Z",
+              "name": "ingestion_program @ '12-19-2026 14:33'",
+              "type": "ingestion_program",
+              "description": null,
+              "is_public": false,
+              "key": "b25b8112-e0f9-465d-a342-3ad2a112c710",
+              "value": "b25b8112-e0f9-465d-a342-3ad2a112c710",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 19003,
+                  "title": "CENG466 THE3 - Evidence Archive"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 6380.0
+            },
+            {
+              "id": 1187403,
+              "created_by": "ozdemirumut_metu",
+              "owner_display_name": "ozdemirumut_metu",
+              "created_when": "2026-12-19T14:33:01.994904Z",
+              "name": "input_data @ '12-19-2026 14:33'",
+              "type": "input_data",
+              "description": null,
+              "is_public": false,
+              "key": "616f9910-26bf-44de-8589-1490fb72ff28",
+              "value": "616f9910-26bf-44de-8589-1490fb72ff28",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 19003,
+                  "title": "CENG466 THE3 - Evidence Archive"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 46691463.0
+            },
+            {
+              "id": 1187404,
+              "created_by": "ozdemirumut_metu",
+              "owner_display_name": "ozdemirumut_metu",
+              "created_when": "2026-12-19T14:33:09.118166Z",
+              "name": "scoring_program @ '12-19-2026 14:33'",
+              "type": "scoring_program",
+              "description": null,
+              "is_public": false,
+              "key": "4b68c19e-087a-42ee-a48a-35e40002efcb",
+              "value": "4b68c19e-087a-42ee-a48a-35e40002efcb",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 19003,
+                  "title": "CENG466 THE3 - Evidence Archive"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 1741.0
+            },
+            {
+              "id": 1187405,
+              "created_by": "ozdemirumut_metu",
+              "owner_display_name": "ozdemirumut_metu",
+              "created_when": "2026-12-19T14:33:09.198977Z",
+              "name": "reference_data @ '12-19-2026 14:33'",
+              "type": "reference_data",
+              "description": null,
+              "is_public": false,
+              "key": "79de581e-ea63-4161-97f7-7ef87f504d24",
+              "value": "79de581e-ea63-4161-97f7-7ef87f504d24",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 19003,
+                  "title": "CENG466 THE3 - Evidence Archive"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 36886184.0
+            }
+          ]
+        }
+      ],
+      "has_max_submissions": true,
+      "max_submissions_per_day": 1,
+      "max_submissions_per_person": 1,
+      "max_submissions_scope": "participant",
+      "auto_migrate_to_this_phase": true,
+      "hide_output": false,
+      "hide_prediction_output": false,
+      "hide_score_output": false,
+      "public_data": null,
+      "starting_kit": null,
+      "is_final_phase": false,
+      "used_submissions_per_day": 0,
+      "used_submissions_per_person": 0,
+      "is_parallel": false,
+      "is_locked_phase": false
+    }
+  ],
+  "leaderboards": [
+    {
+      "id": 21198,
+      "primary_index": 0,
+      "title": "Results",
+      "key": "main",
+      "columns": [
+        {
+          "id": 95929,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Score (lower is better)",
+          "key": "score",
+          "sorting": "asc",
+          "index": 0,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 95930,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "bpp",
+          "key": "bpp",
+          "sorting": "asc",
+          "index": 1,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 95931,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Evidence loss",
+          "key": "evidence",
+          "sorting": "asc",
+          "index": 2,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 95932,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Context loss",
+          "key": "context",
+          "sorting": "asc",
+          "index": 3,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 95933,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "PSNR outside region (dB)",
+          "key": "psnr_bg",
+          "sorting": "desc",
+          "index": 4,
+          "hidden": false,
+          "precision": 2
+        },
+        {
+          "id": 95934,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Failed images",
+          "key": "failed",
+          "sorting": "asc",
+          "index": 5,
+          "hidden": false,
+          "precision": 0
+        }
+      ],
+      "hidden": false,
+      "submission_rule": "Force_Last"
+    }
+  ],
+  "description": "CENG466 THE3: write an image codec. The tampered region must survive bit-exactly, the rest may be lossy; the annotation of the region is imperfect. Beat the baseline.",
+  "participants_count": 3,
+  "submissions_count": 7,
+  "docker_image": "umutozdemir93/ceng466-the3:1.0",
+  "competition_type": "competition",
+  "reward": "",
+  "contact_email": "",
+  "report": "",
+  "enable_detailed_results": true,
+  "show_detailed_results_in_submission_panel": true,
+  "show_detailed_results_in_leaderboard": false,
+  "forum": 18691,
+  "forum_enabled": true,
+  "fact_sheet": null,
+  "make_programs_available": false,
+  "make_input_data_available": false,
+  "registration_auto_approve": false,
+  "tags": [
+    45
+  ]
+}

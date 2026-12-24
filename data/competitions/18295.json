@@ -5,9 +5,9 @@
   "description_zh": "与传感器和平台无关的树木点云枝轮及其位置检测，以及树干轮廓估计。",
   "created_by": "philiphlundberg",
   "created_when": "2026-10-01T08:34:40.806624Z",
-  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-01-1790843680/12b54e67550f/whorl_logo.png?AWSAccessKeyId=codabench-prod&Signature=4MikFTuKLwzceuRJrQD3u0AAI78%3D&Expires=1794755246",
-  "participants_count": 17,
-  "submissions_count": 72,
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-01-1790843680/12b54e67550f/whorl_logo.png?AWSAccessKeyId=codabench-prod&Signature=CKTMtuwgWSLcAYrKlvAF%2BoQ1Erw%3D&Expires=1798105139",
+  "participants_count": 25,
+  "submissions_count": 171,
   "first_phase_start": null,
   "phases": [
     {
@@ -15,14 +15,14 @@
       "name": "Benchmark Phase",
       "start": "2026-09-28T00:00:00Z",
       "end": "2026-12-31T00:00:00Z",
-      "max_submissions_per_day": 4
+      "max_submissions_per_day": 1
     },
     {
       "id": 30870,
       "name": "Review Phase",
       "start": "2027-01-01T00:00:00Z",
-      "end": "2027-01-02T00:00:00Z",
-      "max_submissions_per_day": 5
+      "end": "2027-01-31T00:00:00Z",
+      "max_submissions_per_day": 1
     }
   ],
   "pages": [

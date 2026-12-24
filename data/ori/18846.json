@@ -1,0 +1,184 @@
+{
+  "id": 18846,
+  "title": "水果图像分类期末比赛·真实场景测试（结果提交版）",
+  "published": true,
+  "created_by": "junfengyang",
+  "owner_display_name": "junfengyang",
+  "created_when": "2026-12-08T13:38:40.611824Z",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-08-1796737120/57973b96a86a/logo.png?AWSAccessKeyId=codabench-prod&Signature=u9F07VQzpQEcu69wOaxtupCr3E8%3D&Expires=1798105099",
+  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-08-1796737120/57973b96a86a/logo_icon.png?AWSAccessKeyId=codabench-prod&Signature=DvjRMLe3q5nqT8UGAPLnM4HlMx4%3D&Expires=1798105099",
+  "terms": "# 参赛条款\n\n1. 选手应独立完成模型训练与预测，不得抄袭其他选手的预测结果或代码。\n2. 不得尝试攻击评分服务器、窃取隐藏答案或干扰比赛正常运行。\n3. 选手提交的预测结果仅用于本课程教学评分与排名。\n4. 教师和助教可以核查异常高分、重复提交和疑似作弊行为；确认违规者按课程纪律处理。\n5. 比赛时间、提交次数和成绩认定以课程通知及 Codabench 页面公告为准。",
+  "pages": [
+    {
+      "id": 92748,
+      "title": "比赛说明",
+      "content": "# 比赛说明（真实场景测试）\n\n本比赛是水果图像分类的新测试卷，为结果提交型比赛。选手继续使用原来的训练集在本地训练，只上传最终预测 CSV。\n\n## 任务\n\n- 训练集不变：原来的 **846** 张带标签图片。\n- 新测试集：**1200** 张实拍图片，6 个类别各 200 张。这些图来自另一批相机实拍，光照、阴影、果面伤损和原白底棚拍图不一样。\n- 测试图片由教师单独发放，不在 Codabench 上公开下载。\n- 类别名称与原比赛完全一致。\n\n合法标签：\n\n- `fresh_apple`\n- `fresh_banana`\n- `fresh_orange`\n- `rotten_apple`\n- `rotten_banana`\n- `rotten_orange`\n\n## 怎么提交\n\n1. 向教师领取 `hard_test_images/` 和 `hard_eval_submission.csv`。\n2. 用原来的训练数据训练模型，预测全部 1200 张图。\n3. 按模板写下 `Id,Label`，共 1200 行。Id 形如 `hard_0001.jpg`。\n4. 把 CSV 打成 ZIP，在 **My Submissions** 上传。\n5. 到 Results / Leaderboard 查看 Accuracy。\n\n## 注意\n\n- 新测试的 Id 是 `hard_xxxx.jpg`，不能沿用原来的 `train_xxx.png`。\n- 上传的是预测 CSV 的 ZIP，不是图片，也不是代码。\n- 1200 个 Id 必须齐全，不能重复，Label 必须是上面 6 个英文名之一。\n- 图片来自 Sultana、Jahan、Uddin 2022 年公开数据（CC BY 4.0，doi:10.17632/bdd69gyhv8.1），仅用于本课程。",
+      "index": 0
+    },
+    {
+      "id": 92749,
+      "title": "评分规则",
+      "content": "# 评分规则\n\n排行榜只看准确率：\n\n\\[\n\\mathrm{Accuracy}=\\frac{\\text{预测正确的样本数}}{1200}\n\\]\n\nAccuracy 从 0 到 1，页面显示 4 位小数，从高到低排序。多次有效提交保留历史最高分（Force Best）。\n\n以下情况提交失败，没有成绩：\n\n- 缺少 `Id` 或 `Label` 列；\n- 有空标签或空 Id；\n- 少了测试 Id，或多了答案里没有的 Id；\n- Id 重复；\n- Label 不是规定的 6 个类别之一。\n\n评分按 Id 对齐，不要求行顺序和模板一致。",
+      "index": 1
+    },
+    {
+      "id": 92750,
+      "title": "数据与提交格式",
+      "content": "# 数据与提交格式\n\n## 测试图片在哪里\n\nCodabench 这个比赛包**不包含图片**。请使用教师发放的文件夹：\n\n```text\n本地分发_测试图片/\n├── hard_test_images/          # 1200 张，文件名即 Id\n├── hard_eval_submission.csv   # 空模板\n└── 使用说明.txt\n```\n\n训练数据仍是原学生包里的 846 张，这里不重复提供。\n\n## CSV\n\n```csv\nId,Label\nhard_0001.jpg,fresh_apple\nhard_0002.jpg,rotten_banana\n```\n\n- 不含表头共 1200 行；\n- Id 与模板完全一致；\n- Label 只能是 6 个英文类别；\n- UTF-8；\n- ZIP 里放这一份 CSV 即可，放在根目录或一层文件夹里都可以。",
+      "index": 2
+    }
+  ],
+  "phases": [
+    {
+      "id": 31813,
+      "index": 0,
+      "start": "2026-12-08T00:00:00Z",
+      "end": "2027-01-31T15:59:59Z",
+      "name": "真实场景测试结果提交",
+      "description": "使用教师发放的测试图片完成本地预测，提交包含 Id,Label 的 CSV 压缩包。",
+      "status": "Current",
+      "execution_time_limit": 600,
+      "tasks": [
+        {
+          "task": "3a09d480-1ac7-41c2-ae14-89f98a68cab8",
+          "order_index": 0,
+          "phase": 31813,
+          "id": 37515,
+          "value": "3a09d480-1ac7-41c2-ae14-89f98a68cab8",
+          "key": "3a09d480-1ac7-41c2-ae14-89f98a68cab8",
+          "created_when": "2026-12-08T13:38:40.357675Z",
+          "content_updated_when": null,
+          "name": "水果分类真实场景测试评分",
+          "solutions": [],
+          "public_datasets": [
+            {
+              "id": 1148972,
+              "created_by": "junfengyang",
+              "owner_display_name": "junfengyang",
+              "created_when": "2026-12-08T13:38:40.179985Z",
+              "name": "scoring_program @ '12-08-2026 13:38'",
+              "type": "scoring_program",
+              "description": null,
+              "is_public": false,
+              "key": "b8cbeeb0-bef1-4721-8ab3-48a92e0fd743",
+              "value": "b8cbeeb0-bef1-4721-8ab3-48a92e0fd743",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 18846,
+                  "title": "水果图像分类期末比赛·真实场景测试（结果提交版）"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 2720.0
+            },
+            {
+              "id": 1148973,
+              "created_by": "junfengyang",
+              "owner_display_name": "junfengyang",
+              "created_when": "2026-12-08T13:38:40.267467Z",
+              "name": "reference_data @ '12-08-2026 13:38'",
+              "type": "reference_data",
+              "description": null,
+              "is_public": false,
+              "key": "15bb3b58-cac7-4b8e-abeb-cecdcf3882ed",
+              "value": "15bb3b58-cac7-4b8e-abeb-cecdcf3882ed",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 18846,
+                  "title": "水果图像分类期末比赛·真实场景测试（结果提交版）"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 3798.0
+            }
+          ]
+        }
+      ],
+      "has_max_submissions": true,
+      "max_submissions_per_day": 5,
+      "max_submissions_per_person": 100,
+      "max_submissions_scope": "participant",
+      "auto_migrate_to_this_phase": false,
+      "hide_output": false,
+      "hide_prediction_output": false,
+      "hide_score_output": false,
+      "public_data": null,
+      "starting_kit": {
+        "id": 1148974,
+        "created_by": "junfengyang",
+        "owner_display_name": "junfengyang",
+        "created_when": "2026-12-08T13:38:40.375358Z",
+        "name": "starting_kit @ '12-08-2026 13:38'",
+        "type": "starting_kit",
+        "description": null,
+        "is_public": false,
+        "key": "031ee8c7-a3be-4eec-bd57-1f234be7d008",
+        "value": "031ee8c7-a3be-4eec-bd57-1f234be7d008",
+        "was_created_by_competition": true,
+        "in_use": [
+          {
+            "pk": 18846,
+            "title": "水果图像分类期末比赛·真实场景测试（结果提交版）"
+          }
+        ],
+        "competition": null,
+        "file_name": "",
+        "file_size": 3301.0
+      },
+      "is_final_phase": true,
+      "used_submissions_per_day": 0,
+      "used_submissions_per_person": 0,
+      "is_parallel": false,
+      "is_locked_phase": false
+    }
+  ],
+  "leaderboards": [
+    {
+      "id": 21029,
+      "primary_index": 0,
+      "title": "水果分类真实场景测试排行榜",
+      "key": "main",
+      "columns": [
+        {
+          "id": 94448,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Accuracy",
+          "key": "accuracy",
+          "sorting": "desc",
+          "index": 0,
+          "hidden": false,
+          "precision": 4
+        }
+      ],
+      "hidden": false,
+      "submission_rule": "Force_Best"
+    }
+  ],
+  "description": "训练集不变。测试改为另一来源的实拍水果图，选手只上传预测 CSV，Codabench 计算 Accuracy。",
+  "participants_count": 82,
+  "submissions_count": 483,
+  "docker_image": "codalab/codalab-legacy:py37",
+  "competition_type": "competition",
+  "reward": "",
+  "contact_email": "47119590@qq.com",
+  "report": "",
+  "enable_detailed_results": false,
+  "show_detailed_results_in_submission_panel": true,
+  "show_detailed_results_in_leaderboard": true,
+  "forum": 18534,
+  "forum_enabled": true,
+  "fact_sheet": null,
+  "make_programs_available": false,
+  "make_input_data_available": false,
+  "registration_auto_approve": true,
+  "tags": [
+    1,
+    9,
+    26
+  ]
+}

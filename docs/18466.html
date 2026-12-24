@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SemEval 2027 Task 12 - ArtEmotion-28: Subtask 1 - Cross-Cultural Emotion Prediction — Codabench 竞赛监测</title>
+<style>
+:root {
+    --bg: #0f1117;
+    --card-bg: #1a1d2e;
+    --border: #2d3152;
+    --accent: #6c8fff;
+    --accent2: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dev: #34d399;
+    --test: #f59e0b;
+    --other: #94a3b8;
+    --ended: #ef4444;
+    --urgent: #f59e0b;
+    --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Header ── */
+.site-header { background: linear-gradient(135deg, #1a1d2e 0%, #0f1117 100%); border-bottom: 1px solid var(--border); padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.site-header h1 { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+.site-header .meta { color: var(--muted); font-size: .875rem; }
+
+/* ── Grid ── */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; padding: 32px; max-width: 1600px; margin: 0 auto; }
+
+/* ── Card ── */
+.card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; transition: border-color .2s, transform .2s; }
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-title { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.card-title a { color: var(--text); }
+.card-title a:hover { color: var(--accent); text-decoration: none; }
+.card-id { font-size: .75rem; color: var(--muted); white-space: nowrap; }
+.card-desc { font-size: .85rem; color: var(--muted); line-height: 1.6; flex: 1; }
+.card-phases { display: flex; flex-direction: column; gap: 6px; }
+.phase-row { display: flex; align-items: center; gap: 8px; font-size: .8rem; }
+.phase-label { font-weight: 600; width: 38px; }
+.phase-dates { color: var(--muted); }
+.card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border); font-size: .8rem; }
+.participants { color: var(--muted); }
+.participants span { color: var(--text); font-weight: 600; }
+
+/* ── Badges ── */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: .75rem; font-weight: 600; }
+.badge-dev { background: rgba(52,211,153,.15); color: var(--dev); }
+.badge-test { background: rgba(245,158,11,.15); color: var(--test); }
+.badge-other { background: rgba(148,163,184,.1); color: var(--other); }
+
+/* ── Status labels ── */
+.ended { color: var(--ended); font-size: .75rem; }
+.urgent { color: var(--urgent); font-size: .75rem; }
+.normal { color: var(--dev); font-size: .75rem; }
+
+/* ── Detail page ── */
+.detail-wrap { max-width: 960px; margin: 0 auto; padding: 32px; }
+.detail-wrap h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.detail-meta { color: var(--muted); font-size: .875rem; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 16px; }
+.section { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; }
+.section h3 { font-size: 1rem; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+table.phases-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+table.phases-table th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+table.phases-table td { padding: 8px 10px; border-bottom: 1px solid rgba(45,49,82,.5); }
+.page-content { font-size: .875rem; line-height: 1.8; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+.kv-grid { display: grid; grid-template-columns: 160px 1fr; gap: 8px 16px; font-size: .875rem; }
+.kv-key { color: var(--muted); }
+.kv-val { color: var(--text); }
+.no-data { color: var(--muted); font-size: .85rem; }
+.back-link { display: inline-block; margin-bottom: 20px; color: var(--muted); font-size: .875rem; }
+.back-link:hover { color: var(--accent); }
+.ext-link { font-size: .8rem; color: var(--accent); }
+
+/* ── Update page ── */
+.update-wrap { max-width: 960px; margin: 0 auto; padding: 32px; }
+.update-section { margin-bottom: 32px; }
+.update-section h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.update-section h2.new { color: #34d399; }
+.update-section h2.changed { color: #f59e0b; }
+.update-section h2.expired { color: #ef4444; }
+.update-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }
+.update-item .item-title { font-weight: 600; margin-bottom: 4px; }
+.update-item .item-detail { font-size: .85rem; color: var(--muted); }
+.update-empty { color: var(--muted); font-size: .875rem; font-style: italic; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <h1>Codabench 竞赛监测</h1>
+  <div class="meta"><a href="index.html" style="color:var(--muted)">← 返回目录</a></div>
+</header>
+<div class="detail-wrap">
+  <a class="back-link" href="index.html">← 返回竞赛目录</a>
+  <h2>SemEval 2027 Task 12 - ArtEmotion-28: Subtask 1 - Cross-Cultural Emotion Prediction</h2>
+  <div class="detail-meta">
+    <span>ID: 18466</span>
+    <span>创建者: isab7070</span>
+    <span>创建时间: 2026-10-27</span>
+    <span>参与人数: 96</span>
+    <span>提交次数: 231</span>
+    <a class="ext-link" href="https://www.codabench.org/competitions/18466/" target="_blank" rel="noopener">在 Codabench 查看 ↗</a>
+  </div>
+
+  <div class="section">
+    <h3>竞赛描述</h3>
+    <div class="page-content">给定一幅艺术作品图像及母语人士用目标语言撰写的描述，预测该描述表达了八种情绪中的哪一种。参与者需同时提交纯文本运行和多模态运行结果，涵盖28种语言。</div>
+  </div>
+
+  <div class="section">
+    <h3>竞赛阶段</h3>
+    <table class="phases-table">
+      <thead><tr><th>阶段</th><th>开始</th><th>截止</th><th>每日提交上限</th></tr></thead>
+      <tbody><tr><td><span class='badge badge-dev'>开发</span> Development</td><td>2026-10-24</td><td>2027-01-16</td><td>5</td></tr><tr><td><span class='badge badge-test'>测试</span> Evaluation</td><td>2027-01-17</td><td>2027-02-01</td><td>3</td></tr></tbody>
+    </table>
+  </div>
+
+<div class='section'><h3>Overview</h3><div class='page-content'># SemEval 2027 任务 12 — ArtEmotion-28
+
+## 子任务 1 – 跨文化情感预测
+
+跨28种语言的跨文化多模态情感与情绪分析。
+该任务包含三个子任务，每个子任务均为独立竞赛：
+
+- [子任务 1 – 跨文化情感预测](https://www.codabench.org/competitions/18466/)
+- [子任务 2 – 跨文化情绪分歧预测](https://www.codabench.org/competitions/18467/)
+- [子任务 3 – 纯图像跨文化情绪预测](https://www.codabench.org/competitions/18468/)
+
+完整文档：[任务仓库](https://github.com/artemotion-28/artemotion-28)。
+
+结合视觉与语言的多模态人工智能系统正越来越多地部署于全球范围内的情感理解任务。这些系统通常假设用于情感识别的视觉特征可以跨文化通用传递——这一假设植根于以西方数据为主的训练数据。然而，文化心理学研究早已证实并非如此。
+
+## 任务内容
+
+给定一幅**艺术作品图像**和目标语言中**母语者撰写的描述文字**，预测该描述所表达的**八种情感中的哪一种**，覆盖非洲、亚洲和英语在内的**28种语言**。
+
+八个类别为**娱乐、敬畏、满足、兴奋、愤怒、厌恶、恐惧、悲伤**——即ArtELingo-28标注人员所选择的类别。标注为*其他*/*其它*的实例已被排除。
+
+## 必须提交两次运行结果
+
+必须在一个压缩包中提交**两次运行结果**：
+
+| 文件 | 运行 |
+|---|---|
+| `predictions_text.csv` | 纯文本 |
+| `predictions_multimodal.csv` | 视觉+文本 |
+
+要求同时提交两者，使我们能够衡量视觉信息在每种语言中的实际贡献，而非假设多模态总是更优。我们早期基线模型的二分类情绪版本显示，融合模型在许多语言上的表现**逊于**纯文本模型。
+
+**多模态运行必须真正基于图像进行条件判断。**测试文件包含诱饵行——将真实描述与错误画作配对——如果某次运行在使用正确画作时的表现并未显著优于使用错误画作，则该结果将被排除在多模态排行榜之外。同样，纯文本运行不得使用图像：无论伴随何种图像，都必须以相同方式为描述打标签。详见数据与评估页面。
+
+## 基线模型
+
+使用微调后的XLM-R（文本）+ ViT（图像）基线模型。其代码及八分类任务的参考分数将在任务仓库中发布。
+
+## 相关链接
+
+- [任务仓库、数据及完整文档](https://github.com/artemotion-28/artemotion-28)
+- [提问](https://github.com/artemotion-28/artemotion-28/issues)</div></div><div class='section'><h3>Data</h3><div class='page-content'># 数据
+
+## 数据位置
+
+所有内容均在 GitHub 上的[任务仓库](https://github.com/artemotion-28/artemotion-28)中。Codabench 仅用于提交预测结果。
+
+| 内容 | 仓库中的位置 |
+|---|---|
+| 训练数据：`train` 和 `val` 画作的每条标注（标题、情绪、语言） | `annotations/artelingo28_train_val.csv` |
+| 画作 | `images/` |
+| 开发阶段（Development phase）的预测文件（8,057 个标题加 8,057 个干扰项） | `phase_inputs/dev/st1_test.csv` |
+| 评估阶段（Evaluation phase）的预测文件 | `phase_inputs/test/st1_test.csv`，于 **2027 年 1 月 17 日**添加 |
+
+在开发阶段，仅使用 `train` 划分进行训练：开发阶段将在 `val` 画作上评分，其标注是公开的，因此可用于检查你的流程和提交格式。在评估阶段，你可以将 `train` 和 `val` 一起训练。评估阶段使用从未发布过的画作。[入门套件](https://github.com/artemotion-28/artemotion-28/tree/main/starter_kit)展示了完整的流程。
+
+## 标签
+
+八种情绪类别：
+
+| | |
+|---|---|
+| **amusement（愉悦）** | **anger（愤怒）** |
+| **awe（敬畏）** | **disgust（厌恶）** |
+| **contentment（满足）** | **fear（恐惧）** |
+| **excitement（兴奋）** | **sadness（悲伤）** |
+
+标注为 *something else* 或 *other* 的不属于 ST1 类别；请丢弃它们。类别分布不均衡（满足约占数据的三分之一，愤怒约占 2%），因此 **macro**-F1（宏平均 F1）是评估指标。
+
+## 预测文件
+
+`st1_test.csv`，每行一个实例：
+
+```
+id,language,image,caption
+st1_000000,Arabic,Color_Field_Painting/mark-rothko_no-17-1961(1).jpg,&quot;...&quot;
+```
+
+`image` 是 `images/` 内的路径。
+
+**干扰项行（Decoy rows）。** 一半的行是干扰项：将真实标题与另一幅画作的图像配对。行被打乱且 id 是不透明的，因此你无法区分哪些是干扰项。使用相同的系统正常预测每一行。干扰项不计入你的分数；它们用于检查你的多模态（multimodal）运行是否使用了图像，以及你的纯文本运行是否忽略了图像（参见评估部分）。
+
+## 提交格式
+
+一个 **`.zip`** 文件，顶层恰好包含两个文件，每个文件都有 `id,label` 的表头，并为输入文件中的每个 `id`（包括干扰项）提供一行：
+
+```
+predictions_text.csv          你的纯文本运行结果
+predictions_multimodal.csv    你的多模态运行结果（需排名）
+```
+
+```
+id,label
+st1_000000,awe
+st1_000001,contentment
+```
+
+`label` 是八个情绪名称之一，小写。
+
+## 外部资源
+
+- **模型。** 允许使用预训练的图像、语言及视觉-语言模型（包括大语言模型），可冻结或微调。对系统中模型数量或大小无限制。
+- **额外的带标注数据。** 允许使用，包括原始的 [ArtELingo](https://github.com/Vision-CAIR/artelingo) 和 ArtEmis 标注，**但**评估画作除外：你的评估阶段系统不得使用任何来源中关于 `phase_inputs/test/` 内画作的任何标注。`phase_inputs/test/st3_test.csv` 将于 2027 年 1 月 10 日发布，列出全部三个子任务的所有评估画作；在训练最终系统前，请据此过滤你的外部数据。
+- **无标注图像。** 允许使用，包括评估图像（例如用于对你自己的预测结果进行自我训练）。
+- 在系统描述论文中引用每一个外部资源。组织者可能会要求团队提供代码以验证结果。
+
+## 许可
+
+标注数据以 **CC BY 4.0** 协议发布。艺术作品图像不再另行授权。</div></div><div class='section'><h3>Evaluation</h3><div class='page-content'># 评估
+
+## 主要指标
+
+**多模态运行的宏平均F1（Macro-F1）**，按语言计算后跨语言进行宏平均。每种语言无论贡献多少实例都同等计分，每种情感无论多么罕见也同等计分。只有包含至少50个caption（真实行）的语言才会计入平均值；较小的语言仍会评分并显示在详细结果中，但不参与排名。
+
+在每种语言内部，宏平均F1对该语言金标中出现的情感取平均。若某种情感在某语言中没有金标实例，则无论你是否预测该情感，都不计入其平均值。
+
+## 排行榜列
+
+| 列名 | 含义 | 优劣 |
+|---|---|---|
+| `多模态F1` | 多模态运行的宏平均F1 — **排名指标** | 越高越好 |
+| `纯文本F1` | 纯文本运行的宏平均F1 | 越高越好 |
+| `Δ融合` | 多模态F1 − 纯文本F1 | 越高越好 |
+| `加权F1` | 多模态运行的支持加权F1 | 越高越好 |
+| `准确率` | 多模态运行的准确率 | 越高越好 |
+| `运行一致性` | 两次运行结果一致的实例比例 | 越低越好 |
+| `打乱图像F1` | 多模态运行在诱饵行上的宏平均F1 | — |
+| `图像依赖度` | 多模态F1 − 打乱图像F1 | 越高越好 |
+| `文本一致性` | 纯文本运行对诱饵/真实对给出相同标签的比例 | 越高越好 |
+| `图像检验p值` | 下方图像检验的p值；必须低于0.05 | 越低越好 |
+
+除`打乱图像F1`外，所有分数仅使用真实行计算。
+
+## 图像检验
+
+多模态运行必须以图像为条件。每个诱饵使用不同画作的图像重复真实caption。取多模态运行仅对两张图像之一正确标注的配对：使用图像的系统更频繁地正确标注真实行，而忽略图像的系统则无论添加何种随机性，对两者正确标注的频率相同。**只有通过单边McNemar检验、`图像检验p值`低于0.05，且真实图像正确数显著多于错误图像正确数时，多模态运行才算通过；否则将被排除在多模态排行榜外。** 同时报告`图像依赖度`。
+
+## 文本检验
+
+纯文本运行不得使用图像。诱饵与其真实行具有相同caption，因此纯文本系统应给出相同标签。**`文本一致性`低于0.99的纯文本运行将被排除在纯文本结果和Δ融合分析之外。** 使纯文本系统在推理时具有确定性（例如贪心解码，不采样）。
+
+## 代码检验
+
+组织者会审查所有提交，查找运行未真正使用图像的迹象，超出已公布的检验范围。他们可能要求任何队伍（包括所有排名靠前的队伍以及在该审查中被标记的队伍）提供推理代码和训练模型，并在包含新抽取诱饵的全新测试文件上重新运行。无法复现分数的系统将被移除排名。
+
+`运行一致性`是进一步的诊断指标，而非排名标准。数值为1.0或接近1.0表示多模态运行与纯文本运行做出相同的决策。
+
+## 评估阶段计分的语言
+
+测试画作的中文、阿拉伯文和英文标注在原版ArtELingo发布中已公开，因此这三种语言在评估阶段不计分。它们不会出现在测试文件中。
+
+测试集涵盖20种语言。其中两种少于50个caption，因此18种参与排名。`val`划分中的每种语言都达到最低要求，因此开发阶段对它们全部进行排名。
+
+## 详细结果
+
+每次提交都会生成按语言细分的报告，显示每种语言的纯文本F1、多模态F1和Δ融合，可在提交面板中查看。
+
+## 规则
+
+- 仅评估阶段的**最终**提交计入排名。
+- 必须提交**系统描述论文**才能出现在官方排名中。</div></div><div class='section'><h3>Terms</h3><div class='page-content'># 条款与条件
+
+参加本竞赛即表示您同意以下内容。
+
+## 同意公开成绩
+
+提交结果即表示您授权在竞赛网站、SemEval-2027研讨会及相关论文集中公开您的分数。任务组织者有权决定分数的发布及评估指标的选择。纳入投稿分数并不构成认可。
+
+## 成绩有效性
+
+组织者保留对不完整、错误、具有欺骗性或违反规则的投稿不予公布分数的权利。
+
+## 团队
+
+每位参与者只能加入一个团队。例外情况需经组织者事先批准，并须在评估期开始前提出申请。每个团队必须仅使用一个账户，且评估期开始后团队成员不得变更。
+
+## 提交
+
+在开发阶段，结果仅对您的团队可见。在评估阶段，仅您的最终投稿被视为用于排名的官方结果。
+
+## 数据使用
+
+ArtEmotion-28标注数据以CC BY 4.0许可证发布，仅供科研用途。数据集不含个人身份信息，不得用于识别或画像个人。艺术作品图像仍归各自权利人所有；本任务提供来源URL和便利镜像，并不对图像重新授权。请引导相关人员访问官方任务网站，而非重新分发修改后的副本。
+
+## 免责声明
+
+组织者及其关联机构不对数据集的正确性或完整性提供任何担保，也不对数据集的访问或使用承担责任。
+
+## 最终排名
+
+要纳入官方任务排名，您**必须**提交系统描述论文。每个参赛团队还需审阅另一团队的论文。</div></div>
+
+</div>
+</body>
+</html>

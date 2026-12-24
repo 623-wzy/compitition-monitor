@@ -1,0 +1,345 @@
+{
+  "id": 18468,
+  "title": "SemEval 2027 Task 12 - ArtEmotion-28: Subtask 3 - Image-Only Cross-Cultural Sentiment Prediction",
+  "published": true,
+  "created_by": "isab7070",
+  "owner_display_name": "isab7070",
+  "created_when": "2026-10-27T16:38:06.540156Z",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793119086/01e743c6f40a/logo.png?AWSAccessKeyId=codabench-prod&Signature=9Xq3GhaU3D8N0mIyxpNfNgjA8gg%3D&Expires=1798105109",
+  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793119086/01e743c6f40a/logo_icon.png?AWSAccessKeyId=codabench-prod&Signature=Edngo%2BDRSPG4IQk6Ag0A1OF4bo8%3D&Expires=1798105109",
+  "terms": "# Terms and Conditions\n\nBy participating in this competition you agree to the following.\n\n## Consent to public release of scores\nBy submitting results, you consent to the public release of your scores on the\ncompetition website, at the SemEval-2027 workshop, and in the associated\nproceedings. Task organizers have discretion over the release and choice of\nmetrics. Inclusion of a submission's scores does not constitute endorsement.\n\n## Score validity\nOrganizers reserve the right to withhold scores for incomplete, erroneous,\ndeceptive, or rule-violating submissions.\n\n## Teams\nParticipants may be involved in only one team. Exceptions require prior\napproval from the organizers, requested before the evaluation period begins.\nEach team must use exactly one account, and team membership cannot change\nafter the evaluation period begins.\n\n## Submissions\nDuring the development phase, results are visible only to your team. During\nthe evaluation phase, only your final submission is considered official for\nranking.\n\n## Data usage\nThe ArtEmotion-28 annotations are released under CC BY 4.0 and are provided for\nscientific and research purposes. The dataset contains no personally\nidentifiable information and must not be used to identify or profile\nindividuals. The artwork images remain the property of their respective rights\nholders; this task provides source URLs and a convenience mirror and does not\nrelicense the images. Please direct interested parties to the official task\nwebsite rather than redistributing modified copies.\n\n## Disclaimer\nThe organizers and their affiliated institutions provide no warranties on\ndataset correctness or completeness, and are not liable for dataset access or\nusage.\n\n## Final ranking\nTo be included in the official task ranking you **must** submit a system\ndescription paper. Each participating team is also expected to review another\nteam's paper.",
+  "pages": [
+    {
+      "id": 90100,
+      "title": "Overview",
+      "content": "# SemEval 2027 Task 12 — ArtEmotion-28\n\n## Subtask 3 – Image-Only Cross-Cultural Sentiment Prediction\n\nCross-Cultural Multimodal Emotion and Sentiment Analysis Across 28 Languages. The task has three subtasks, each its own competition:\n\n- [Subtask 1 – Cross-Cultural Emotion Prediction](https://www.codabench.org/competitions/18466/)\n- [Subtask 2 – Cross-Cultural Sentiment Divergence Prediction](https://www.codabench.org/competitions/18467/)\n- [Subtask 3 – Image-Only Cross-Cultural Sentiment Prediction](https://www.codabench.org/competitions/18468/)\n\nFull documentation: [task repository](https://github.com/artemotion-28/artemotion-28).\n\n## The task\n\nGiven **only an artwork image** and a **target language**, predict the\n**proportion of that language's annotators who respond positively** to it.\n\nThere is no caption and no other language's response — nothing but the\npainting and the name of the culture looking at it. ST1 gives systems the\ncaption, which largely states the emotion; ST2 gives them other cultures'\nresponses to the same painting. ST3 asks the task's founding question directly:\n**do the visual cues for emotion carry the same meaning across cultures?**\n\n## What is ranked\n\nSystems are ranked by **within-painting cultural contrast**: for each painting,\ndo your predictions put its languages in the right order, from the culture that\nreads it most positively to the one that reads it least? How positive a\npainting is overall cancels out, so a system that predicts the same value for\nevery language scores zero. Log loss is reported alongside, unranked. See the\nEvaluation page.\n\n## Eligibility\n\nPredictions are made per **(painting, language)** pair with **≥ 5\nannotators**, the same threshold as ST2: 16,019 training pairs across 25\nlanguages.\n\n## Staged evaluation: ST3 is submitted first\n\nThe ST1 and ST2 test files contain captions and revealed distributions for the\ntest paintings, which would give ST3's answers away. So:\n\n| Dates | Released | Submitted |\n|---|---|---|\n| 10–16 January 2027 | Test images and the ST3 (painting, language) list | ST3 predictions — final, locked |\n| 17–31 January 2027 | ST1 and ST2 test files | ST1 and ST2 predictions |\n\nST3 submissions cannot be changed after 16 January.\n\n## Baseline\n\nLogistic regression on frozen CLIP ViT-B/32 image features and the target\nlanguage, with language-specific image weights: **contrast 0.45** on the\ndevelopment data, versus **0.37** when the image means the same for every\nlanguage and **0.36** for the target-language prior alone.\n\n## Links\n\n- [Task repository, data and full documentation](https://github.com/artemotion-28/artemotion-28)\n- [Ask a question](https://github.com/artemotion-28/artemotion-28/issues)",
+      "index": 0
+    },
+    {
+      "id": 92697,
+      "title": "Data",
+      "content": "# Data\n\n## Where the data is\n\nEverything is in the [task repository](https://github.com/artemotion-28/artemotion-28) on GitHub. Codabench is only\nfor submitting predictions.\n\n| What | Where in the repository |\n|---|---|\n| Training data: every annotation (caption, emotion, language) for the `train` and `val` paintings | `annotations/artelingo28_train_val.csv` |\n| The paintings | `images/` |\n| The file you predict for, Development phase (849 rows) | `phase_inputs/dev/st3_test.csv` |\n| The file you predict for, Evaluation phase | `phase_inputs/test/st3_test.csv`, added on **10 January 2027** |\n\nDuring the Development phase, train on the `train` split only: the\nDevelopment phase is scored on the `val` paintings, whose annotations are\npublic, so use it to check your pipeline and submission format. For the\nEvaluation phase you may train on `train` and `val` together. The Evaluation phase uses paintings that have never been\nreleased. The [starter kit](https://github.com/artemotion-28/artemotion-28/tree/main/starter_kit) shows how to build training targets from the annotations.\n\n## What is predicted\n\nFor each (painting, language) pair with at least 5 annotators, the\n**positive share** is the proportion of annotators who chose a positive\nemotion: amusement, awe, contentment or excitement (Russell, 1980). Anger,\ndisgust, fear and sadness are negative; *something else* / *other* are left\nout. A painting has several captions per language, often with different\nemotions; they are counted to form the target, and disagreement is part of it.\n\nOn the training paintings this gives 16,019 (painting, language) pairs in 25\nlanguages. You may train on everything in the annotations, captions included;\nonly the file you predict for is image-only.\n\n## The file you predict for\n\n`st3_test.csv`, one row per (painting, language), and nothing else about the\npainting:\n\n```\npainting,language,image\nad-reinhardt_yellow-painting-1949,Hindi,Abstract_Expressionism/ad-reinhardt_yellow-painting-1949.jpg\n```\n\n`image` is a path inside `images/`.\n\n## Submission format\n\nA **`.zip`** containing `predictions.csv`, one row per row of the input file:\n\n```\npainting,language,p_positive\nad-reinhardt_yellow-painting-1949,Hindi,0.62\n```\n\n`p_positive` is your predicted positive share, in `[0, 1]`.\n\n## External resources\n\n- **Models.** Pretrained image, language and vision-language models (including\n  LLMs) are allowed, frozen or fine-tuned. There is no limit on the number or\n  size of models in your system.\n- **Additional labeled data.** Allowed, including the original\n  [ArtELingo](https://github.com/Vision-CAIR/artelingo) and ArtEmis\n  annotations, **except** for the evaluation paintings: your\n  Evaluation-phase system must not use any annotation, from any source, of a\n  painting in `phase_inputs/test/`. `phase_inputs/test/st3_test.csv`, released\n  on 10 January 2027, lists every evaluation painting of all three subtasks;\n  filter your external data against it before training your final system.\n- **Unlabeled images.** Allowed, including the evaluation images (for example\n  for self-training on your own predictions).\n- Cite every external resource in your system description paper. Organizers\n  may ask teams for their code to verify results.\n\n## License\n\nAnnotations are released under **CC BY 4.0**. Artwork images are not\nrelicensed.",
+      "index": 1
+    },
+    {
+      "id": 90800,
+      "title": "Evaluation",
+      "content": "# Evaluation\n\n## Ranking metric: within-painting cultural contrast\n\nFor each evaluation painting with at least **3** scored languages, we compute\nthe **Pearson correlation** between your predicted `p_positive` and the\nobserved proportions across that painting's languages, then average over\npaintings. **Higher is better**; the range is −1 to 1.\n\nThe metric asks whether you know which cultures read the *same image* more\npositively than others. Two consequences:\n\n- **How positive a painting is overall does not count.** Adding the same amount\n  to every language's prediction for a painting leaves its score unchanged.\n- **Predicting the same value for every language of a painting scores 0** on\n  that painting. A system must differentiate cultures to score.\n\nPaintings whose observed proportions are identical across all their languages\nare skipped, since there is no order to get right.\n\n## Log loss (reported, not ranked)\n\nContrast ignores whether your numbers are realistic proportions, so log loss is\nreported alongside. For a pair observed with `n` annotators, `k` of them\npositive, and your prediction `q`:\n\n```\nlog loss = −( k·log₂(q) + (n − k)·log₂(1 − q) ) / n        bits per annotator\n```\n\nPredictions are clipped to `[0.01, 0.99]`. Log loss is averaged per language,\nthen macro-averaged across languages with at least **20** evaluation pairs;\nsmaller languages are still shown in the detailed results. Lower is better.\n\n## Languages scored in the Evaluation phase\n\nThe English, Arabic and Chinese annotations of the test paintings are already\npublic in the original ArtELingo release, so those three languages are not\nscored in the Evaluation phase. They do not appear in the test file. The test set covers 21 languages. The\nDevelopment phase scores every language in the `val` split.\n\n## Leaderboard columns\n\n| Column | Meaning | Better |\n|---|---|---|\n| `Cultural contrast` | within-painting Pearson, averaged over paintings — **the ranking metric** | higher |\n| `Log loss` | bits per annotator, macro-averaged over languages — not ranked | lower |\n| `Paintings scored` | paintings that entered the contrast average | — |\n| `Languages scored` | languages that entered the log-loss average | — |\n\n## Reference points on the development data\n\n| System | Contrast | Log loss |\n|---|---|---|\n| Predict 0.5 everywhere | 0.00 | 1.000 |\n| Target-language prior (sample solution) | 0.364 | 0.868 |\n| CLIP image features + language, image means the same everywhere | 0.370 | 0.766 |\n| CLIP image features with language-specific weights (baseline) | **0.448** | 0.750 |\n\nThe language prior already scores above zero, because some languages respond\nmore positively than others to most paintings. Using the image barely helps\ncontrast unless the system lets the image mean different things to different\nlanguages.\n\n## Detailed results\n\nEach submission shows its contrast and a per-language breakdown of log loss.\n\n## Rules\n\n- ST3's evaluation phase **closes at 23:59 UTC on 16 January 2027**, before\n  the ST1 and ST2 test files are released. Submissions cannot be changed\n  afterwards.\n- Only your **final** submission in the evaluation phase counts for the ranking.\n- A **system description paper is required** to appear in the official ranking.",
+      "index": 2
+    },
+    {
+      "id": 90097,
+      "title": "Terms",
+      "content": "# Terms and Conditions\n\nBy participating in this competition you agree to the following.\n\n## Consent to public release of scores\nBy submitting results, you consent to the public release of your scores on the\ncompetition website, at the SemEval-2027 workshop, and in the associated\nproceedings. Task organizers have discretion over the release and choice of\nmetrics. Inclusion of a submission's scores does not constitute endorsement.\n\n## Score validity\nOrganizers reserve the right to withhold scores for incomplete, erroneous,\ndeceptive, or rule-violating submissions.\n\n## Teams\nParticipants may be involved in only one team. Exceptions require prior\napproval from the organizers, requested before the evaluation period begins.\nEach team must use exactly one account, and team membership cannot change\nafter the evaluation period begins.\n\n## Submissions\nDuring the development phase, results are visible only to your team. During\nthe evaluation phase, only your final submission is considered official for\nranking.\n\n## Data usage\nThe ArtEmotion-28 annotations are released under CC BY 4.0 and are provided for\nscientific and research purposes. The dataset contains no personally\nidentifiable information and must not be used to identify or profile\nindividuals. The artwork images remain the property of their respective rights\nholders; this task provides source URLs and a convenience mirror and does not\nrelicense the images. Please direct interested parties to the official task\nwebsite rather than redistributing modified copies.\n\n## Disclaimer\nThe organizers and their affiliated institutions provide no warranties on\ndataset correctness or completeness, and are not liable for dataset access or\nusage.\n\n## Final ranking\nTo be included in the official task ranking you **must** submit a system\ndescription paper. Each participating team is also expected to review another\nteam's paper.",
+      "index": 3
+    }
+  ],
+  "phases": [
+    {
+      "id": 31132,
+      "index": 0,
+      "start": "2026-10-24T00:00:00Z",
+      "end": "2027-01-09T00:00:00Z",
+      "name": "Development",
+      "description": "Practice phase scored on the validation split. Results are visible only to your team.",
+      "status": "Current",
+      "execution_time_limit": 1800,
+      "tasks": [
+        {
+          "task": "8e768883-065c-4c99-a0cd-e6ccff884f92",
+          "order_index": 0,
+          "phase": 31132,
+          "id": 36852,
+          "value": "8e768883-065c-4c99-a0cd-e6ccff884f92",
+          "key": "8e768883-065c-4c99-a0cd-e6ccff884f92",
+          "created_when": "2026-10-27T16:38:05.841154Z",
+          "content_updated_when": null,
+          "name": "ST3 Development",
+          "solutions": [
+            {
+              "name": "solution @ 10-27-2026 16:38",
+              "description": null,
+              "key": "6fa9c8f7-edc3-4754-a9e7-9c748f81d806",
+              "tasks": [
+                "8e768883-065c-4c99-a0cd-e6ccff884f92"
+              ],
+              "data": "7048951f-1264-46ea-afba-ee8f9e93805c",
+              "md5": "aaead1cd20bbacedaf3762ba85d7bd5f",
+              "size": 5740.0
+            }
+          ],
+          "public_datasets": [
+            {
+              "id": 1067449,
+              "created_by": "isab7070",
+              "owner_display_name": "isab7070",
+              "created_when": "2026-10-27T16:38:05.295115Z",
+              "name": "input_data @ '10-27-2026 16:38'",
+              "type": "input_data",
+              "description": null,
+              "is_public": false,
+              "key": "e421986d-35ef-49f4-8a83-a57c4e403288",
+              "value": "e421986d-35ef-49f4-8a83-a57c4e403288",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 18468,
+                  "title": "SemEval 2027 Task 12 - ArtEmotion-28: Subtask 3 - Image-Only Cross-Cultural Sentiment Prediction"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 6935.0
+            },
+            {
+              "id": 1067450,
+              "created_by": "isab7070",
+              "owner_display_name": "isab7070",
+              "created_when": "2026-10-27T16:38:05.587960Z",
+              "name": "scoring_program @ '10-27-2026 16:38'",
+              "type": "scoring_program",
+              "description": null,
+              "is_public": false,
+              "key": "6a62821c-6236-4b1a-a4fa-5b00144451e2",
+              "value": "6a62821c-6236-4b1a-a4fa-5b00144451e2",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 18468,
+                  "title": "SemEval 2027 Task 12 - ArtEmotion-28: Subtask 3 - Image-Only Cross-Cultural Sentiment Prediction"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 3612.0
+            },
+            {
+              "id": 1096155,
+              "created_by": "isab7070",
+              "owner_display_name": "isab7070",
+              "created_when": "2026-11-07T18:08:21.238793Z",
+              "name": "ST3 dev reference",
+              "type": "reference_data",
+              "description": "",
+              "is_public": false,
+              "key": "912763a3-5ae3-4740-a8f0-4d34b8e8eaa0",
+              "value": "912763a3-5ae3-4740-a8f0-4d34b8e8eaa0",
+              "was_created_by_competition": false,
+              "in_use": [
+                {
+                  "pk": 18468,
+                  "title": "SemEval 2027 Task 12 - ArtEmotion-28: Subtask 3 - Image-Only Cross-Cultural Sentiment Prediction"
+                }
+              ],
+              "competition": null,
+              "file_name": "artemotion28-st3-reference_data_dev.zip",
+              "file_size": 6273.0
+            }
+          ]
+        }
+      ],
+      "has_max_submissions": true,
+      "max_submissions_per_day": 5,
+      "max_submissions_per_person": 100,
+      "max_submissions_scope": "participant",
+      "auto_migrate_to_this_phase": false,
+      "hide_output": false,
+      "hide_prediction_output": false,
+      "hide_score_output": false,
+      "public_data": null,
+      "starting_kit": null,
+      "is_final_phase": false,
+      "used_submissions_per_day": 0,
+      "used_submissions_per_person": 0,
+      "is_parallel": false,
+      "is_locked_phase": false
+    },
+    {
+      "id": 31133,
+      "index": 1,
+      "start": "2027-01-10T00:00:00Z",
+      "end": "2027-01-17T00:00:00Z",
+      "name": "Evaluation",
+      "description": "Official evaluation on the held-out test paintings. Closes 16 January, before the ST1 and ST2 test files are released; submissions cannot be changed afterwards.",
+      "status": "Next",
+      "execution_time_limit": 1800,
+      "tasks": [
+        {
+          "task": "f1b1fbbc-fde6-4523-ac6d-42c8fe555bf7",
+          "order_index": 0,
+          "phase": 31133,
+          "id": 36853,
+          "value": "f1b1fbbc-fde6-4523-ac6d-42c8fe555bf7",
+          "key": "f1b1fbbc-fde6-4523-ac6d-42c8fe555bf7",
+          "created_when": "2026-10-27T16:38:06.265161Z",
+          "content_updated_when": null,
+          "name": "ST3 Evaluation",
+          "solutions": [],
+          "public_datasets": [
+            {
+              "id": 1067452,
+              "created_by": "isab7070",
+              "owner_display_name": "isab7070",
+              "created_when": "2026-10-27T16:38:05.856992Z",
+              "name": "input_data @ '10-27-2026 16:38'",
+              "type": "input_data",
+              "description": null,
+              "is_public": false,
+              "key": "77246854-d0ee-42ea-8703-d6d0e6b08fac",
+              "value": "77246854-d0ee-42ea-8703-d6d0e6b08fac",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 18468,
+                  "title": "SemEval 2027 Task 12 - ArtEmotion-28: Subtask 3 - Image-Only Cross-Cultural Sentiment Prediction"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 346.0
+            },
+            {
+              "id": 1067453,
+              "created_by": "isab7070",
+              "owner_display_name": "isab7070",
+              "created_when": "2026-10-27T16:38:05.939534Z",
+              "name": "scoring_program @ '10-27-2026 16:38'",
+              "type": "scoring_program",
+              "description": null,
+              "is_public": false,
+              "key": "c930e8b2-80e3-4940-a48c-5be5505e4139",
+              "value": "c930e8b2-80e3-4940-a48c-5be5505e4139",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 18468,
+                  "title": "SemEval 2027 Task 12 - ArtEmotion-28: Subtask 3 - Image-Only Cross-Cultural Sentiment Prediction"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 3612.0
+            },
+            {
+              "id": 1096104,
+              "created_by": "isab7070",
+              "owner_display_name": "isab7070",
+              "created_when": "2026-11-07T17:46:19.984496Z",
+              "name": "ST3 reference",
+              "type": "reference_data",
+              "description": "",
+              "is_public": false,
+              "key": "b3aa782f-5f24-4b6c-961c-9f5f22804976",
+              "value": "b3aa782f-5f24-4b6c-961c-9f5f22804976",
+              "was_created_by_competition": false,
+              "in_use": [
+                {
+                  "pk": 18468,
+                  "title": "SemEval 2027 Task 12 - ArtEmotion-28: Subtask 3 - Image-Only Cross-Cultural Sentiment Prediction"
+                }
+              ],
+              "competition": null,
+              "file_name": "artemotion28-st3-reference_data_test.zip",
+              "file_size": 13427.0
+            }
+          ]
+        }
+      ],
+      "has_max_submissions": true,
+      "max_submissions_per_day": 3,
+      "max_submissions_per_person": 5,
+      "max_submissions_scope": "participant",
+      "auto_migrate_to_this_phase": false,
+      "hide_output": false,
+      "hide_prediction_output": false,
+      "hide_score_output": false,
+      "public_data": null,
+      "starting_kit": null,
+      "is_final_phase": false,
+      "used_submissions_per_day": 0,
+      "used_submissions_per_person": 0,
+      "is_parallel": false,
+      "is_locked_phase": false
+    }
+  ],
+  "leaderboards": [
+    {
+      "id": 20637,
+      "primary_index": 0,
+      "title": "Results",
+      "key": "main",
+      "columns": [
+        {
+          "id": 92454,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Cultural contrast",
+          "key": "contrast",
+          "sorting": "desc",
+          "index": 0,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 92455,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Log loss",
+          "key": "log_loss",
+          "sorting": "asc",
+          "index": 1,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 92456,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Paintings scored",
+          "key": "paintings_scored",
+          "sorting": "desc",
+          "index": 2,
+          "hidden": false,
+          "precision": 2
+        },
+        {
+          "id": 92457,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Languages scored",
+          "key": "languages_scored",
+          "sorting": "desc",
+          "index": 3,
+          "hidden": false,
+          "precision": 2
+        }
+      ],
+      "hidden": false,
+      "submission_rule": "Force_Last"
+    }
+  ],
+  "description": "Given only an artwork image and a target language, predict the proportion of that language's annotators who respond positively. Ranked by within-painting cultural contrast: whether a system knows which cultures read the same image more positively than others.",
+  "participants_count": 83,
+  "submissions_count": 189,
+  "docker_image": "codalab/codalab-legacy:py39",
+  "competition_type": "competition",
+  "reward": "",
+  "contact_email": "",
+  "report": "",
+  "enable_detailed_results": true,
+  "show_detailed_results_in_submission_panel": true,
+  "show_detailed_results_in_leaderboard": true,
+  "forum": 18156,
+  "forum_enabled": true,
+  "fact_sheet": null,
+  "make_programs_available": true,
+  "make_input_data_available": true,
+  "registration_auto_approve": true,
+  "tags": [
+    1,
+    2,
+    28,
+    43,
+    49
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "id": 18466,
+  "title": "SemEval 2027 Task 12 - ArtEmotion-28: Subtask 1 - Cross-Cultural Emotion Prediction",
+  "published": true,
+  "created_by": "isab7070",
+  "owner_display_name": "isab7070",
+  "created_when": "2026-10-27T16:33:15.278979Z",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793118795/6d42552072fd/logo.png?AWSAccessKeyId=codabench-prod&Signature=UdX7a8oppYGhxiKXbD1OK5%2F0xKw%3D&Expires=1798105125",
+  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793118795/6d42552072fd/logo_icon.png?AWSAccessKeyId=codabench-prod&Signature=%2BenODeOQ7iJAoZrhHzIzCcFFmxA%3D&Expires=1798105125",
+  "terms": "# Terms and Conditions\n\nBy participating in this competition you agree to the following.\n\n## Consent to public release of scores\nBy submitting results, you consent to the public release of your scores on the\ncompetition website, at the SemEval-2027 workshop, and in the associated\nproceedings. Task organizers have discretion over the release and choice of\nmetrics. Inclusion of a submission's scores does not constitute endorsement.\n\n## Score validity\nOrganizers reserve the right to withhold scores for incomplete, erroneous,\ndeceptive, or rule-violating submissions.\n\n## Teams\nParticipants may be involved in only one team. Exceptions require prior\napproval from the organizers, requested before the evaluation period begins.\nEach team must use exactly one account, and team membership cannot change\nafter the evaluation period begins.\n\n## Submissions\nDuring the development phase, results are visible only to your team. During\nthe evaluation phase, only your final submission is considered official for\nranking.\n\n## Data usage\nThe ArtEmotion-28 annotations are released under CC BY 4.0 and are provided for\nscientific and research purposes. The dataset contains no personally\nidentifiable information and must not be used to identify or profile\nindividuals. The artwork images remain the property of their respective rights\nholders; this task provides source URLs and a convenience mirror and does not\nrelicense the images. Please direct interested parties to the official task\nwebsite rather than redistributing modified copies.\n\n## Disclaimer\nThe organizers and their affiliated institutions provide no warranties on\ndataset correctness or completeness, and are not liable for dataset access or\nusage.\n\n## Final ranking\nTo be included in the official task ranking you **must** submit a system\ndescription paper. Each participating team is also expected to review another\nteam's paper.",
+  "pages": [
+    {
+      "id": 90798,
+      "title": "Overview",
+      "content": "# SemEval 2027 Task 12 — ArtEmotion-28\n\n## Subtask 1 – Cross-Cultural Emotion Prediction\n\nCross-Cultural Multimodal Emotion and Sentiment Analysis Across 28 Languages.\nThe task has three subtasks, each its own competition:\n\n- [Subtask 1 – Cross-Cultural Emotion Prediction](https://www.codabench.org/competitions/18466/)\n- [Subtask 2 – Cross-Cultural Sentiment Divergence Prediction](https://www.codabench.org/competitions/18467/)\n- [Subtask 3 – Image-Only Cross-Cultural Sentiment Prediction](https://www.codabench.org/competitions/18468/)\n\nFull documentation: [task repository](https://github.com/artemotion-28/artemotion-28).\n\nMultimodal AI systems that combine vision and language are increasingly deployed\nfor emotion understanding worldwide. These systems typically assume that visual\nfeatures for emotion recognition transfer universally across cultures — an\nassumption rooted in predominantly Western training data. Cultural psychology\nresearch has long established otherwise.\n\n## The task\n\nGiven an **artwork image** and a **native-speaker caption** in a target\nlanguage, predict **which of eight emotions** the caption expresses, across\n**28 languages** spanning Africa, Asia, and English.\n\nThe eight classes are **amusement, awe, contentment, excitement, anger,\ndisgust, fear, sadness** — the categories ArtELingo-28 annotators chose from.\nInstances labelled *something else* / *other* are excluded.\n\n## Both runs are required\n\nYou must submit **two runs in a single archive**:\n\n| File | Run |\n|---|---|\n| `predictions_text.csv` | text-only |\n| `predictions_multimodal.csv` | vision + text |\n\nRequiring both lets us measure what visual information actually contributes in\neach language, rather than assuming multimodal is always better. An earlier\nbinary-sentiment version of our baseline showed fusion *underperforming*\ntext-only in many languages.\n\n**Your multimodal run must genuinely condition on the image.** The test file\nincludes decoy rows — real captions paired with the wrong painting — and runs\nthat are not significantly better with the right painting than with the wrong\none are excluded from the multimodal leaderboard.\nLikewise, your text-only run must not use the image: it must label a caption\nthe same way whatever image comes with it. See the Data and Evaluation pages.\n\n## Baseline\n\nA fine-tuned XLM-R (text) + ViT (image) baseline. Its code and reference\nscores for the eight-way task will be published in the task repository.\n\n## Links\n\n- [Task repository, data and full documentation](https://github.com/artemotion-28/artemotion-28)\n- [Ask a question](https://github.com/artemotion-28/artemotion-28/issues)",
+      "index": 0
+    },
+    {
+      "id": 92694,
+      "title": "Data",
+      "content": "# Data\n\n## Where the data is\n\nEverything is in the [task repository](https://github.com/artemotion-28/artemotion-28) on GitHub. Codabench is only\nfor submitting predictions.\n\n| What | Where in the repository |\n|---|---|\n| Training data: every annotation (caption, emotion, language) for the `train` and `val` paintings | `annotations/artelingo28_train_val.csv` |\n| The paintings | `images/` |\n| The file you predict for, Development phase (8,057 captions plus 8,057 decoys) | `phase_inputs/dev/st1_test.csv` |\n| The file you predict for, Evaluation phase | `phase_inputs/test/st1_test.csv`, added on **17 January 2027** |\n\nDuring the Development phase, train on the `train` split only: the\nDevelopment phase is scored on the `val` paintings, whose annotations are\npublic, so use it to check your pipeline and submission format. For the\nEvaluation phase you may train on `train` and `val` together. The Evaluation phase uses paintings that have never been\nreleased. The [starter kit](https://github.com/artemotion-28/artemotion-28/tree/main/starter_kit) shows the whole pipeline.\n\n## Labels\n\nEight emotion categories:\n\n| | |\n|---|---|\n| **amusement** | **anger** |\n| **awe** | **disgust** |\n| **contentment** | **fear** |\n| **excitement** | **sadness** |\n\nAnnotations labelled *something else* or *other* are not ST1 classes; drop\nthem. The classes are imbalanced (contentment is about a third of the data,\nanger about 2%), which is why **macro**-F1 is the metric.\n\n## The file you predict for\n\n`st1_test.csv`, one row per instance:\n\n```\nid,language,image,caption\nst1_000000,Arabic,Color_Field_Painting/mark-rothko_no-17-1961(1).jpg,\"...\"\n```\n\n`image` is a path inside `images/`.\n\n**Decoy rows.** Half the rows are decoys: a real caption paired with a\ndifferent painting's image. Rows are shuffled and ids are opaque, so you cannot\ntell which is which. Predict every row normally, with the same system. Decoys\nnever count toward your scores; they check that your multimodal run uses the\nimage and your text-only run ignores it (see Evaluation).\n\n## Submission format\n\nA **`.zip`** with exactly two files at the top level, each with the header\n`id,label` and one row for every `id` in the input file, decoys included:\n\n```\npredictions_text.csv          your text-only run\npredictions_multimodal.csv    your multimodal run (ranked)\n```\n\n```\nid,label\nst1_000000,awe\nst1_000001,contentment\n```\n\n`label` is one of the eight emotion names, lowercase.\n\n## External resources\n\n- **Models.** Pretrained image, language and vision-language models (including\n  LLMs) are allowed, frozen or fine-tuned. There is no limit on the number or\n  size of models in your system.\n- **Additional labeled data.** Allowed, including the original\n  [ArtELingo](https://github.com/Vision-CAIR/artelingo) and ArtEmis\n  annotations, **except** for the evaluation paintings: your\n  Evaluation-phase system must not use any annotation, from any source, of a\n  painting in `phase_inputs/test/`. `phase_inputs/test/st3_test.csv`, released\n  on 10 January 2027, lists every evaluation painting of all three subtasks;\n  filter your external data against it before training your final system.\n- **Unlabeled images.** Allowed, including the evaluation images (for example\n  for self-training on your own predictions).\n- Cite every external resource in your system description paper. Organizers\n  may ask teams for their code to verify results.\n\n## License\n\nAnnotations are released under **CC BY 4.0**. Artwork images are not\nrelicensed.",
+      "index": 1
+    },
+    {
+      "id": 90810,
+      "title": "Evaluation",
+      "content": "# Evaluation\n\n## Primary metric\n\n**Macro-F1 of the multimodal run**, computed per language and then\nmacro-averaged across languages. Every language counts equally\nregardless of how many instances it contributes, and every emotion counts\nequally regardless of how rare it is. A language enters the averages only if it\nhas at least 50 captions (real rows); smaller languages are still scored and\nshown, unranked, in the detailed results.\n\nWithin a language, macro-F1 averages over the emotions that occur in that\nlanguage's gold labels. An emotion with no gold instances in a language is left\nout of its average, whether or not you predict it.\n\n## Leaderboard columns\n\n| Column | Meaning | Better |\n|---|---|---|\n| `Multimodal F1` | macro-F1 of the multimodal run — **the ranking metric** | higher |\n| `Text-only F1` | macro-F1 of the text-only run | higher |\n| `ΔFusion` | multimodal F1 − text-only F1 | higher |\n| `Weighted F1` | support-weighted F1 of the multimodal run | higher |\n| `Accuracy` | accuracy of the multimodal run | higher |\n| `Run agreement` | fraction of instances where both runs agree | lower |\n| `Shuffled-image F1` | macro-F1 of the multimodal run on the decoy rows | — |\n| `Image reliance` | multimodal F1 − shuffled-image F1 | higher |\n| `Text consistency` | share of decoy/real pairs where the text-only run gives the same label | higher |\n| `Image check p` | p-value of the image check below; must be under 0.05 | lower |\n\nAll scores except `Shuffled-image F1` use real rows only.\n\n## Image check\n\nYour multimodal run must condition on the image. Each decoy repeats a real\ncaption with a different painting's image. Take the pairs your multimodal run\nlabels correctly with only one of the two images: a system that uses the image\ngets the real row right more often, while one that ignores the image gets\neither right equally often, whatever randomness it adds. **A multimodal run\npasses only if real-image wins outnumber wrong-image wins significantly\n(one-sided McNemar test, `Image check p` below 0.05); otherwise it is excluded\nfrom the multimodal leaderboard.** `Image reliance` is reported alongside.\n\n## Text check\n\nYour text-only run must not use the image. A decoy and its real row have the\nsame caption, so a text-only system gives them the same label. **A text-only\nrun with `Text consistency` below 0.99 is excluded from the text-only results\nand the ΔFusion analysis.** Make your text-only system deterministic at\ninference (e.g. greedy decoding, no sampling).\n\n## Code check\n\nThe organizers review all submissions for signs that a run does not genuinely\nuse the image, beyond the published checks. They may ask any team, including\nevery top-ranked team and any team whose runs are flagged in that review, for\nits inference code and trained models, and rerun them on a fresh test file\nwith newly drawn decoys. A system whose scores cannot be reproduced is removed\nfrom the ranking.\n\n`Run agreement` is a further diagnostic, not a ranking criterion. A value at or\nnear 1.0 means your multimodal run makes the same decisions as your text-only\nrun.\n\n## Languages scored in the Evaluation phase\n\nThe English, Arabic and Chinese annotations of the test paintings are already\npublic in the original ArtELingo release, so those three languages are not\nscored in the Evaluation phase. They do not appear in the test file.\n\nThe test set covers 20 languages. Two have fewer than 50 captions, so 18 are\nranked. Every language in the `val` split meets the minimum, so the Development\nphase ranks all of them.\n\n## Detailed results\n\nEvery submission produces a per-language breakdown showing text-only F1,\nmultimodal F1, and ΔFusion for each language, available from the\nsubmission panel.\n\n## Rules\n\n- Only your **final** submission in the evaluation phase counts for the ranking.\n- A **system description paper is required** to appear in the official ranking.",
+      "index": 2
+    },
+    {
+      "id": 90089,
+      "title": "Terms",
+      "content": "# Terms and Conditions\n\nBy participating in this competition you agree to the following.\n\n## Consent to public release of scores\nBy submitting results, you consent to the public release of your scores on the\ncompetition website, at the SemEval-2027 workshop, and in the associated\nproceedings. Task organizers have discretion over the release and choice of\nmetrics. Inclusion of a submission's scores does not constitute endorsement.\n\n## Score validity\nOrganizers reserve the right to withhold scores for incomplete, erroneous,\ndeceptive, or rule-violating submissions.\n\n## Teams\nParticipants may be involved in only one team. Exceptions require prior\napproval from the organizers, requested before the evaluation period begins.\nEach team must use exactly one account, and team membership cannot change\nafter the evaluation period begins.\n\n## Submissions\nDuring the development phase, results are visible only to your team. During\nthe evaluation phase, only your final submission is considered official for\nranking.\n\n## Data usage\nThe ArtEmotion-28 annotations are released under CC BY 4.0 and are provided for\nscientific and research purposes. The dataset contains no personally\nidentifiable information and must not be used to identify or profile\nindividuals. The artwork images remain the property of their respective rights\nholders; this task provides source URLs and a convenience mirror and does not\nrelicense the images. Please direct interested parties to the official task\nwebsite rather than redistributing modified copies.\n\n## Disclaimer\nThe organizers and their affiliated institutions provide no warranties on\ndataset correctness or completeness, and are not liable for dataset access or\nusage.\n\n## Final ranking\nTo be included in the official task ranking you **must** submit a system\ndescription paper. Each participating team is also expected to review another\nteam's paper.",
+      "index": 3
+    }
+  ],
+  "phases": [
+    {
+      "id": 31128,
+      "index": 0,
+      "start": "2026-10-24T00:00:00Z",
+      "end": "2027-01-16T00:00:00Z",
+      "name": "Development",
+      "description": "Practice phase scored on the validation split. Results are visible only to your team.",
+      "status": "Current",
+      "execution_time_limit": 1800,
+      "tasks": [
+        {
+          "task": "409093fc-00a9-4748-b6d4-0e4df49f9dee",
+          "order_index": 0,
+          "phase": 31128,
+          "id": 36848,
+          "value": "409093fc-00a9-4748-b6d4-0e4df49f9dee",
+          "key": "409093fc-00a9-4748-b6d4-0e4df49f9dee",
+          "created_when": "2026-10-27T16:33:14.862408Z",
+          "content_updated_when": null,
+          "name": "ST1 Development",
+          "solutions": [
+            {
+              "name": "solution @ 10-27-2026 16:33",
+              "description": null,
+              "key": "fa83c350-bc42-49ec-aea9-ffce746f7f6b",
+              "tasks": [
+                "409093fc-00a9-4748-b6d4-0e4df49f9dee"
+              ],
+              "data": "9efddbd5-e3f3-43da-a56a-dba54966032a",
+              "md5": "e36a80031f71d226abf336d6efc8ea99",
+              "size": 95329.0
+            }
+          ],
+          "public_datasets": [
+            {
+              "id": 1067410,
+              "created_by": "isab7070",
+              "owner_display_name": "isab7070",
+              "created_when": "2026-10-27T16:33:14.362483Z",
+              "name": "input_data @ '10-27-2026 16:33'",
+              "type": "input_data",
+              "description": null,
+              "is_public": false,
+              "key": "e09393ab-7485-4274-b5d0-6858ab7b61c5",
+              "value": "e09393ab-7485-4274-b5d0-6858ab7b61c5",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 18466,
+                  "title": "SemEval 2027 Task 12 - ArtEmotion-28: Subtask 1 - Cross-Cultural Emotion Prediction"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 1057759.0
+            },
+            {
+              "id": 1067412,
+              "created_by": "isab7070",
+              "owner_display_name": "isab7070",
+              "created_when": "2026-10-27T16:33:14.722874Z",
+              "name": "reference_data @ '10-27-2026 16:33'",
+              "type": "reference_data",
+              "description": null,
+              "is_public": false,
+              "key": "c9e22d92-5e81-4606-874f-cf1e5a12028e",
+              "value": "c9e22d92-5e81-4606-874f-cf1e5a12028e",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 18466,
+                  "title": "SemEval 2027 Task 12 - ArtEmotion-28: Subtask 1 - Cross-Cultural Emotion Prediction"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 113132.0
+            },
+            {
+              "id": 1096087,
+              "created_by": "isab7070",
+              "owner_display_name": "isab7070",
+              "created_when": "2026-11-07T17:42:13.331434Z",
+              "name": "ST1 scoring",
+              "type": "scoring_program",
+              "description": "",
+              "is_public": false,
+              "key": "60fee183-b4e3-46d7-998a-80d1d8c37729",
+              "value": "60fee183-b4e3-46d7-998a-80d1d8c37729",
+              "was_created_by_competition": false,
+              "in_use": [
+                {
+                  "pk": 18466,
+                  "title": "SemEval 2027 Task 12 - ArtEmotion-28: Subtask 1 - Cross-Cultural Emotion Prediction"
+                }
+              ],
+              "competition": null,
+              "file_name": "artemotion28-st1-scoring_program.zip",
+              "file_size": 5634.0
+            }
+          ]
+        }
+      ],
+      "has_max_submissions": true,
+      "max_submissions_per_day": 5,
+      "max_submissions_per_person": 100,
+      "max_submissions_scope": "participant",
+      "auto_migrate_to_this_phase": false,
+      "hide_output": false,
+      "hide_prediction_output": false,
+      "hide_score_output": false,
+      "public_data": null,
+      "starting_kit": null,
+      "is_final_phase": false,
+      "used_submissions_per_day": 0,
+      "used_submissions_per_person": 0,
+      "is_parallel": false,
+      "is_locked_phase": false
+    },
+    {
+      "id": 31129,
+      "index": 1,
+      "start": "2027-01-17T06:00:00Z",
+      "end": "2027-02-01T06:00:00Z",
+      "name": "Evaluation",
+      "description": "Official evaluation phase. Only your final submission counts for the ranking.",
+      "status": "Next",
+      "execution_time_limit": 1800,
+      "tasks": [
+        {
+          "task": "b8e94b11-c9b6-4470-8795-46df30454c5a",
+          "order_index": 0,
+          "phase": 31129,
+          "id": 36849,
+          "value": "b8e94b11-c9b6-4470-8795-46df30454c5a",
+          "key": "b8e94b11-c9b6-4470-8795-46df30454c5a",
+          "created_when": "2026-10-27T16:33:15.056972Z",
+          "content_updated_when": null,
+          "name": "ST1 Evaluation",
+          "solutions": [],
+          "public_datasets": [
+            {
+              "id": 1096087,
+              "created_by": "isab7070",
+              "owner_display_name": "isab7070",
+              "created_when": "2026-11-07T17:42:13.331434Z",
+              "name": "ST1 scoring",
+              "type": "scoring_program",
+              "description": "",
+              "is_public": false,
+              "key": "60fee183-b4e3-46d7-998a-80d1d8c37729",
+              "value": "60fee183-b4e3-46d7-998a-80d1d8c37729",
+              "was_created_by_competition": false,
+              "in_use": [
+                {
+                  "pk": 18466,
+                  "title": "SemEval 2027 Task 12 - ArtEmotion-28: Subtask 1 - Cross-Cultural Emotion Prediction"
+                }
+              ],
+              "competition": null,
+              "file_name": "artemotion28-st1-scoring_program.zip",
+              "file_size": 5634.0
+            },
+            {
+              "id": 1096100,
+              "created_by": "isab7070",
+              "owner_display_name": "isab7070",
+              "created_when": "2026-11-07T17:45:02.913192Z",
+              "name": "ST1 reference",
+              "type": "reference_data",
+              "description": "",
+              "is_public": false,
+              "key": "a1a0e8d7-44ca-4522-ade8-b4aced48aa32",
+              "value": "a1a0e8d7-44ca-4522-ade8-b4aced48aa32",
+              "was_created_by_competition": false,
+              "in_use": [
+                {
+                  "pk": 18466,
+                  "title": "SemEval 2027 Task 12 - ArtEmotion-28: Subtask 1 - Cross-Cultural Emotion Prediction"
+                }
+              ],
+              "competition": null,
+              "file_name": "artemotion28-st1-reference_data_test.zip",
+              "file_size": 80374.0
+            }
+          ]
+        }
+      ],
+      "has_max_submissions": true,
+      "max_submissions_per_day": 3,
+      "max_submissions_per_person": 5,
+      "max_submissions_scope": "participant",
+      "auto_migrate_to_this_phase": false,
+      "hide_output": false,
+      "hide_prediction_output": false,
+      "hide_score_output": false,
+      "public_data": null,
+      "starting_kit": null,
+      "is_final_phase": false,
+      "used_submissions_per_day": 0,
+      "used_submissions_per_person": 0,
+      "is_parallel": false,
+      "is_locked_phase": false
+    }
+  ],
+  "leaderboards": [
+    {
+      "id": 20635,
+      "primary_index": 0,
+      "title": "Results",
+      "key": "main",
+      "columns": [
+        {
+          "id": 92441,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Multimodal F1",
+          "key": "f1_multimodal",
+          "sorting": "desc",
+          "index": 0,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 92442,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Text-only F1",
+          "key": "f1_text",
+          "sorting": "desc",
+          "index": 1,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 92443,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "ΔFusion",
+          "key": "delta_fusion",
+          "sorting": "desc",
+          "index": 2,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 92444,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Weighted F1",
+          "key": "f1_weighted_multimodal",
+          "sorting": "desc",
+          "index": 3,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 92445,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Accuracy",
+          "key": "accuracy_multimodal",
+          "sorting": "desc",
+          "index": 4,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 92446,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Run agreement",
+          "key": "run_agreement",
+          "sorting": "asc",
+          "index": 5,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 92447,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Shuffled-image F1",
+          "key": "f1_multimodal_shuffled",
+          "sorting": "asc",
+          "index": 6,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 92448,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Image reliance",
+          "key": "image_reliance",
+          "sorting": "desc",
+          "index": 7,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 92449,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Text consistency",
+          "key": "text_consistency",
+          "sorting": "desc",
+          "index": 8,
+          "hidden": false,
+          "precision": 4
+        },
+        {
+          "id": 92845,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Image check p",
+          "key": "image_check_p",
+          "sorting": "asc",
+          "index": 9,
+          "hidden": false,
+          "precision": 4
+        }
+      ],
+      "hidden": false,
+      "submission_rule": "Force_Last"
+    }
+  ],
+  "description": "Given an artwork image and a native-speaker caption in a target language, predict which of eight emotions the caption expresses. Participants submit both a text-only run and a multimodal run across 28 languages.",
+  "participants_count": 96,
+  "submissions_count": 231,
+  "docker_image": "codalab/codalab-legacy:py39",
+  "competition_type": "competition",
+  "reward": "",
+  "contact_email": "",
+  "report": "",
+  "enable_detailed_results": true,
+  "show_detailed_results_in_submission_panel": true,
+  "show_detailed_results_in_leaderboard": true,
+  "forum": 18154,
+  "forum_enabled": true,
+  "fact_sheet": null,
+  "make_programs_available": true,
+  "make_input_data_available": true,
+  "registration_auto_approve": true,
+  "tags": [
+    1,
+    2,
+    10,
+    28,
+    43,
+    49
+  ]
+}

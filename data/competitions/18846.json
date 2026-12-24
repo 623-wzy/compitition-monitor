@@ -1,0 +1,41 @@
+{
+  "id": 18846,
+  "title": "水果图像分类期末比赛·真实场景测试（结果提交版）",
+  "description": "训练集不变。测试改为另一来源的实拍水果图，选手只上传预测 CSV，Codabench 计算 Accuracy。",
+  "description_zh": "训练集不变。测试改为另一来源的实拍水果图，选手只上传预测 CSV，Codabench 计算 Accuracy。",
+  "created_by": "junfengyang",
+  "created_when": "2026-12-08T13:38:40.611824Z",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-08-1796737120/57973b96a86a/logo.png?AWSAccessKeyId=codabench-prod&Signature=u9F07VQzpQEcu69wOaxtupCr3E8%3D&Expires=1798105099",
+  "participants_count": 82,
+  "submissions_count": 483,
+  "first_phase_start": null,
+  "phases": [
+    {
+      "id": 31813,
+      "name": "真实场景测试结果提交",
+      "start": "2026-12-08T00:00:00Z",
+      "end": "2027-01-31T15:59:59Z",
+      "max_submissions_per_day": 5
+    }
+  ],
+  "pages": [
+    {
+      "index": 0,
+      "title": "比赛说明",
+      "content": "# 比赛说明（真实场景测试）\n\n本比赛是水果图像分类的新测试卷，为结果提交型比赛。选手继续使用原来的训练集在本地训练，只上传最终预测 CSV。\n\n## 任务\n\n- 训练集不变：原来的 **846** 张带标签图片。\n- 新测试集：**1200** 张实拍图片，6 个类别各 200 张。这些图来自另一批相机实拍，光照、阴影、果面伤损和原白底棚拍图不一样。\n- 测试图片由教师单独发放，不在 Codabench 上公开下载。\n- 类别名称与原比赛完全一致。\n\n合法标签：\n\n- `fresh_apple`\n- `fresh_banana`\n- `fresh_orange`\n- `rotten_apple`\n- `rotten_banana`\n- `rotten_orange`\n\n## 怎么提交\n\n1. 向教师领取 `hard_test_images/` 和 `hard_eval_submission.csv`。\n2. 用原来的训练数据训练模型，预测全部 1200 张图。\n3. 按模板写下 `Id,Label`，共 1200 行。Id 形如 `hard_0001.jpg`。\n4. 把 CSV 打成 ZIP，在 **My Submissions** 上传。\n5. 到 Results / Leaderboard 查看 Accuracy。\n\n## 注意\n\n- 新测试的 Id 是 `hard_xxxx.jpg`，不能沿用原来的 `train_xxx.png`。\n- 上传的是预测 CSV 的 ZIP，不是图片，也不是代码。\n- 1200 个 Id 必须齐全，不能重复，Label 必须是上面 6 个英文名之一。\n- 图片来自 Sultana、Jahan、Uddin 2022 年公开数据（CC BY 4.0，doi:10.17632/bdd69gyhv8.1），仅用于本课程。",
+      "content_zh": "比赛说明（真实场景测试）\n\n本比赛是水果图像分类的新测试卷，为结果提交型比赛。选手继续使用原来的训练集在本地训练，只上传最终预测 CSV。\n\n## 任务\n\n- 训练集不变：原来的 **846** 张带标签图片。\n- 新测试集：**1200** 张实拍图片，6 个类别各 200 张。这些图来自另一批相机实拍，光照、阴影、果面伤损和原白底棚拍图不一样。\n- 测试图片由教师单独发放，不在 Codabench 上公开下载。\n- 类别名称与原比赛完全一致。\n\n合法标签：\n\n- `fresh_apple`\n- `fresh_banana`\n- `fresh_orange`\n- `rotten_apple`\n- `rotten_banana`\n- `rotten_orange`\n\n## 怎么提交\n\n1. 向教师领取 `hard_test_images/` 和 `hard_eval_submission.csv`。\n2. 用原来的训练数据训练模型，预测全部 1200 张图。\n3. 按模板写下 `Id,Label`，共 1200 行。Id 形如 `hard_0001.jpg`。\n4. 把 CSV 打成 ZIP，在 **My Submissions** 上传。\n5. 到 Results / Leaderboard 查看 Accuracy。\n\n## 注意\n\n- 新测试的 Id 是 `hard_xxxx.jpg`，不能沿用原来的 `train_xxx.png`。\n- 上传的是预测 CSV 的 ZIP，不是图片，也不是代码。\n- 1200 个 Id 必须齐全，不能重复，Label 必须是上面 6 个英文名之一。\n- 图片来自 Sultana、Jahan、Uddin 2022 年公开数据（CC BY 4.0，doi:10.17632/bdd69gyhv8.1），仅用于本课程。"
+    },
+    {
+      "index": 1,
+      "title": "评分规则",
+      "content": "# 评分规则\n\n排行榜只看准确率：\n\n\\[\n\\mathrm{Accuracy}=\\frac{\\text{预测正确的样本数}}{1200}\n\\]\n\nAccuracy 从 0 到 1，页面显示 4 位小数，从高到低排序。多次有效提交保留历史最高分（Force Best）。\n\n以下情况提交失败，没有成绩：\n\n- 缺少 `Id` 或 `Label` 列；\n- 有空标签或空 Id；\n- 少了测试 Id，或多了答案里没有的 Id；\n- Id 重复；\n- Label 不是规定的 6 个类别之一。\n\n评分按 Id 对齐，不要求行顺序和模板一致。",
+      "content_zh": "# 评分规则\n\n排行榜只看准确率：\n\n\\[\n\\mathrm{Accuracy}=\\frac{\\text{预测正确的样本数}}{1200}\n\\]\n\nAccuracy 从 0 到 1，页面显示 4 位小数，从高到低排序。多次有效提交保留历史最高分（Force Best）。\n\n以下情况提交失败，没有成绩：\n\n- 缺少 `Id` 或 `Label` 列；\n- 有空标签或空 Id；\n- 少了测试 Id，或多了答案里没有的 Id；\n- Id 重复；\n- Label 不是规定的 6 个类别之一。\n\n评分按 Id 对齐，不要求行顺序和模板一致。"
+    },
+    {
+      "index": 2,
+      "title": "数据与提交格式",
+      "content": "# 数据与提交格式\n\n## 测试图片在哪里\n\nCodabench 这个比赛包**不包含图片**。请使用教师发放的文件夹：\n\n```text\n本地分发_测试图片/\n├── hard_test_images/          # 1200 张，文件名即 Id\n├── hard_eval_submission.csv   # 空模板\n└── 使用说明.txt\n```\n\n训练数据仍是原学生包里的 846 张，这里不重复提供。\n\n## CSV\n\n```csv\nId,Label\nhard_0001.jpg,fresh_apple\nhard_0002.jpg,rotten_banana\n```\n\n- 不含表头共 1200 行；\n- Id 与模板完全一致；\n- Label 只能是 6 个英文类别；\n- UTF-8；\n- ZIP 里放这一份 CSV 即可，放在根目录或一层文件夹里都可以。",
+      "content_zh": "# 数据与提交格式\n\n## 测试图片在哪里\n\nCodabench 这个比赛包**不包含图片**。请使用教师发放的文件夹：\n\n```text\n本地分发_测试图片/\n├── hard_test_images/          # 1200 张，文件名即 Id\n├── hard_eval_submission.csv   # 空模板\n└── 使用说明.txt\n```\n\n训练数据仍是原学生包里的 846 张，这里不重复提供。\n\n## CSV\n\n```csv\nId,Label\nhard_0001.jpg,fresh_apple\nhard_0002.jpg,rotten_banana\n```\n\n- 不含表头共 1200 行；\n- Id 与模板完全一致；\n- Label 只能是 6 个英文类别；\n- UTF-8；\n- ZIP 里放这一份 CSV 即可，放在根目录或一层文件夹里都可以。"
+    }
+  ]
+}

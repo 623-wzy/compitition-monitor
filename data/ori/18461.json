@@ -1,0 +1,169 @@
+{
+  "id": 18461,
+  "title": "SemEval 2027 Task 8 - StereoQueerEval: Subtask A - Stereotype Detection",
+  "published": true,
+  "created_by": "stereoqueereval",
+  "owner_display_name": "stereoqueereval",
+  "created_when": "2026-10-27T13:14:02.331216Z",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793106842/d0915380bb4d/stereoqueereval-marchio-nero.png?AWSAccessKeyId=codabench-prod&Signature=SRW4MEDCzCqfauAy1ZG6yqo7LNA%3D&Expires=1798105126",
+  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793106842/d0915380bb4d/stereoqueereval-marchio-nero_icon.png?AWSAccessKeyId=codabench-prod&Signature=7eCJFNqpftoJOmeO1aJ84NQYZ40%3D&Expires=1798105126",
+  "terms": "# Terms and Conditions\n\nBy participating in this shared task, you agree to the following rules:\n\n1. **Score publication:** Scores may be published on the CodaBench website and in associated workshop proceedings, at the organizers’ discretion. Scores and evaluation metrics are determined by the organizers. Scores may be withheld for incomplete, erroneous, deceptive, or rule-violating submissions. Publication does not imply endorsement.\n\n2. **Team membership:** Each participant may belong to only one team unless an exception is approved by the organizers before the evaluation period begins.\n\n3. **Codabench account:** Each team must use exactly one Codabench account.\n\n4. **Team composition:** Team membership cannot be changed after the evaluation period begins.\n\n5. **Submissions:** Each team may submit up to five times, but only the final submission counts as the official entry. Test results will not be visible during evaluation; warnings and errors will be available, and the leaderboard will be disabled.\n\n6. **Peer review:** Each team must review another team’s system-description paper through [OpenReview](https://openreview.net/), following the organizers’ instructions.\n\n7. **Permitted use:** Datasets may be used for scientific and research purposes only.\n\n9. **Data sharing:** Please refer to the [Data Usage Agreement](https://docs.google.com/forms/d/e/1FAIpQLSdhFf10vC6pQk5n4l7vFwHwTS2CIecfHCcDKOkhnvdhHAglHw/viewform) for the terms and conditions governing dataset sharing and redistribution.\n\nParticipation in StereoQueerEval shared task implies acceptance of these rules and any additional instructions issued by the organizers.",
+  "pages": [
+    {
+      "id": 90055,
+      "title": "Overview",
+      "content": "# 🏳️‍🌈 SemEval 2027 Task 8\n\n## StereoQueerEval: Identification of Stereotypes and Hate Speech Targeting the LGBTQIA+ Community\n\nWelcome to  StereoQueerEval, the first shared task on Identification of Stereotypes and Hate Speech Targeting the LGBTQIA+  Community at SemEval 2027.\n\nThe StereoQueerEval shared task focuses on the identification of stereotypes and hate speech targeting people belonging to the LGBTQIA+ community in online discourse. The task is based on comments collected from YouTube. Importantly, the comment should be interpreted together with the corresponding video title and description, which provide contextual information that may be necessary to determine whether a comment contains a stereotype or hateful content.\n\nThe data cover four languages:\n\n* **English (EN)**\n* **Italian (IT)**\n* **Dutch (NL)**\n* **Persian (FA)** *(development and test sets only)*\n\nFor each language, comments were collected from selected news and media channels using a set of LGBTQIA+-related keywords. The keywords were manually translated and culturally adapted for each language. Each instance consists of three textual fields:\n\n* `yt_title`: the title of the YouTube video;\n* `yt_description`: the description of the video;\n* `yt_comment`: the user-generated YouTube comment.\n\n⚠️ **Important:** Titles, descriptions and comments may contain newlines (`\"\\n\"`) inside quoted fields. We recommend reading the files with a proper TSV parser.\n\n## All Subtasks\n\n[Subtask A](https://www.codabench.org/competitions/18461/)  \n[Subtask B](https://www.codabench.org/competitions/18462/)  \n[Subtask C](https://www.codabench.org/competitions/18463/)  \n\n[Task Webpage](https://stereoqueereval.github.io/)  \n[GitHub Repository](https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027)\n\n\n## Subtask A – Stereotype Detection\n\nParticipants must determine whether a YouTube comment contains a stereotype targeting the LGBTQIA+ community. This is a binary classification task.\n\nThe following two labels are used:\n\n- **yes**: the comment contains a stereotype targeting LGBTQIA+ people;\n- **no**: the comment does not contain such a stereotype.\n\nA stereotype is understood as a generalized, oversimplified, or fixed belief about a group of people. In this task, the focus is on stereotypes targeting people belonging to the LGBTQIA+ community.\n\n\n## Evaluation\n\nThe primary evaluation metric for the shared task is the **macro-averaged F1-score**.\n\nFor Subtask A, performance is evaluated using macro-averaged F1 over the two stereotype classes (yes / no).\n\nThe official score is:\n\n$$\n\\mathrm{Macro\\text{-}F1} =\n\\frac{F1_{\\text{yes}} + F1_{\\text{no}}}{2}\n$$",
+      "index": 0
+    },
+    {
+      "id": 90290,
+      "title": "How to Participate",
+      "content": "## How to Participate\n\nIf you would like to take part in the Identification of Stereotypes and Hate Speech Targeting the LGBTQIA+ Community (StereoQueerEval) at SemEval 2027 shared task and obtain the data:\n\n### 1. Register\n\nTeam Registration and Submission Guidelines:\n\n1. **Individual Registration:** Each team member must register individually on Codabench using their organization email address.\n\n2. **Team Creation:** Each team must designate one team leader. The team leader is responsible for creating the organization on Codabench and inviting all other team members. The team leader must be assigned the **Manager** role. All other team members must be assigned the **Member** role (not Participant).\n\n3. **Organization Name:** The Codabench organization name must match **exactly** the team name registered in the Google Form.\n\n4. **Team Submissions:** All submissions must be made using the **team leader’s Codabench account**, on behalf of the team’s organization, and under the registered team name. No other team member is authorized to submit using their own account.\n\n5. **One Submission Account per Team:** Each team must use exactly one submission account, which must belong to the designated team leader.\n\n6. **Fixed Team Membership:** Team membership must remain unchanged once the evaluation period begins. No members may be added, removed, or transferred between teams after this point.\n\n7. **One Team per Participant:** Each participant may belong to only one team. Any exception must be requested from and explicitly approved by the organizers **before the evaluation phase begins**.\n\n\n### 2. Choose Your Subtask\n\nDecide which subtask(s) you want to participate in:\n\n- Subtask A\n- Subtask B\n- Subtask C\n\nYou may participate in one, two, or all three subtasks.\n\n### 3. Download the Data\n\nPlease complete the [**Data Usage Agreement**](https://docs.google.com/forms/d/e/1FAIpQLSdhFf10vC6pQk5n4l7vFwHwTS2CIecfHCcDKOkhnvdhHAglHw/viewform). You will be added to the Google Group within 24 hours and will receive the password for the data ZIP archive. Then, download the data from [**GitHub**](https://github.com/StereoQueerEval/StereoQueerEval_Shared_Task), together with the guidelines.\n\n\n### 4. Submit Your System\n\nSubmit your predictions through the Codabench platform and wait for your submission to be processed. You can check whether it was successful or encountered an error. If needed, consult the error log and fix any issues with your submission. The results will **not be immediately visible**. Scores will be made available after the evaluation period concludes.",
+      "index": 1
+    },
+    {
+      "id": 90036,
+      "title": "Important Dates",
+      "content": "# Important Dates\n\n| Date | Event |\n|---|---|\n| ~~18 Sep 2026~~ | ~~Training data available (training period starts)~~ |\n| ~~07 Oct 2026~~ | ~~Development data (Persian) available~~ |\n| ~~27 Oct 2026~~ | ~~Codabench platform launched~~ |\n| 10 Jan 2027 | Test data (EN + IT + NL + FA) available + evaluation period starts |\n| 31 Jan 2027 | Evaluation period ends |\n| Feb 2027 | Paper submission due |\n| Mar 2027 | Notification to authors |\n| Apr 2027 | Camera-ready due |\n| Summer 2027 | SemEval 2027 Workshop (co-located with *CL conference) |\n\n## Task Phases and Timeline\n\nThe task consists of a single evaluation phase. Below is an overview of the phase and its timeline.\n\n### Evaluation Phase\n\n**Timeline:** 10 January 2027 – 31 January 2027\n\n- Test data (without gold labels) will be released for this phase.\n- Participants will submit their predictions on the test data.\n- Leaderboard: Disabled during this phase. Results will be made available after the evaluation period ends.\n- Submission Limit: Up to 100 submissions allowed.\n\n\n### Paper Submission\n\n**Timeline:** February 2027\n\n- Teams can submit system description papers describing their approaches, experiments, and results.\n- Papers will be reviewed according to the SemEval 2027 publication process.\n\n### Workshop\n\n**Timeline:** Summer 2027\n\n- Presentation of results and discussion of findings at the SemEval 2027 Workshop, co-located with the *CL conference.\n\n> ⚠️ **Important:** To be included in the official task ranking, participants must submit a system description paper by the paper submission deadline in February 2027.",
+      "index": 2
+    },
+    {
+      "id": 90277,
+      "title": "Submission Instructions",
+      "content": "## Submission Format\n\nParticipants must submit predictions for the test instances on the dedicated Codabench website, which will be online in October 2026. There will be a separate submission for each subtask.\n\nThe submission must contain the identifier of each test instance and the corresponding prediction. The test instance identifiers must be copied **exactly** from the provided test file.\n\n> ⚠️ **Important:** The text of the comment, video title, or video description must **not** be included in the prediction file.\n\n### Submission for Subtask A\n\nFor Subtask A, each line must contain:\n```text\nStereoQueerEval_id    stereotype\n```\n\nwhere `stereotype` must be either `yes` or `no`.\n\nFor example:\n```text\nEN_0001    yes\nEN_0002    no\nEN_0003    no\nEN_0004    yes\n```\n\n### General Submission Requirements\n\n- Prediction files must contain one prediction for every required test instance.\n- The first line of the prediction files must be the headers.\n- `StereoQueerEval_id` must exactly match the identifier in the test set.\n- Do not modify or reorder the identifiers.\n- Do not include comments, video titles, or video descriptions in the submission.\n- Label strings must exactly match the labels defined in the task guidelines.\n\n### Submission Package\n\nWhen submitting your predictions on the Codabench subtask page:\n\n- Submit your predictions as a **single ZIP file** containing only the prediction files.\n- Name each prediction file using the format `pred_[lang].tsv`, where `[lang]` is the corresponding language code.\n- Each prediction file must be tab-separated (TSV).\n- If submitting predictions for multiple languages, include **one prediction file per language** and ensure that each file follows the required naming convention.\n\nFor example, a submission containing predictions for multiple languages in Subtask A should have the following structure:\n\n```text\nsubtask_1.zip\n├── pred_EN.tsv\n├── pred_IT.tsv\n└── pred_NL.tsv\n```\n\n### Important Instructions for Submitting Predictions on Codabench\n\nTo ensure that all your scores remain visible on the leaderboard, please follow these guidelines:\n\n1. New submissions overwrite previous scores\n\n   Each new submission will overwrite your previous scores on the leaderboard.\n\n   If your new submission does not include predictions for a language you submitted previously, the score for that language will be overwritten and displayed as `n/a`.\n\n Example: If you submit predictions for English, the English score will appear on the leaderboard. However, if your next submission contains predictions for Italian and Dutch but does not include `pred_EN.tsv`, the previous English score will be replaced by `n/a`.\n\n2. Include all languages in every submission\n\n   To ensure that all your scores remain visible on the leaderboard, always include prediction files for every language you want to appear on the leaderboard in each submission, even if you have already submitted predictions for those languages in an earlier submission.\n\n> ⚠️ **Important:** Before submitting, double-check that your submission folder contains prediction files for **all languages** you want to be evaluated and displayed on the leaderboard.\n\n### Additional Resources\n\nFor sample submission files and additional information, please visit the [StereoQueerEval GitHub repository](https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027).",
+      "index": 3
+    },
+    {
+      "id": 90038,
+      "title": "Communication",
+      "content": "# Communication\n\nHave a question, want to discuss the task, or need help getting started? Here are the main ways to get in touch with the StereoQueerEval community and organizers: \n**[Subscribe to our Google Group](https://docs.google.com/forms/d/1YrHwCmxqvu63d97JsEW8-BkfXR0U6OBPfuY76gdrxjs/edit)**\n\n### Contact the Organizers\n\nYou can also reach out to the StereoQueerEval organizers directly:\n\n**[stereoqueereval@gmail.com](mailto:stereoqueereval@gmail.com)**",
+      "index": 4
+    },
+    {
+      "id": 90058,
+      "title": "Organizers",
+      "content": "## Task Organizers\n\nMeet the organizers of the StereoQueerEval Shared Task:\n\n| **Organizer** | **Affiliation** | **Contact** |\n|:---|:---:|:---:|\n| **Alessandra Teresa Cignarella** | Ghent University (Belgium) | [🔗](https://alessandrateresacignarella.github.io/) |\n| **Marta Marchiori Manerba** | University of Turin (Italy) | [🔗](https://martamarchiori.github.io/) |\n| **Marzieh Abdolmaleki** | Ghent University (Belgium) | [🔗](https://lt3.ugent.be/people/marzieh-abdolmaleki/) |\n| **Greta Damo** | Université Côte d’Azur (France) | [🔗](https://grexit-d.github.io/damo.greta.github.io/) |\n| **Els Lefever** | Ghent University (Belgium) | [🔗](https://research.flw.ugent.be/en/els.lefever/) |\n| **Debora Nozza** | Bocconi University (Italy) | [🔗](https://www.deboranozza.com/) |",
+      "index": 5
+    }
+  ],
+  "phases": [
+    {
+      "id": 31121,
+      "index": 0,
+      "start": "2027-01-10T11:00:00Z",
+      "end": "2027-01-31T10:59:00Z",
+      "name": "TEST",
+      "description": "Participants submit their predictions on the test set and receive evaluation feedback based only on the test data.",
+      "status": "Next",
+      "execution_time_limit": 600,
+      "tasks": [
+        {
+          "task": "0fb0352c-d173-4643-ba93-a4930b5dbb89",
+          "order_index": 0,
+          "phase": 31121,
+          "id": 36841,
+          "value": "0fb0352c-d173-4643-ba93-a4930b5dbb89",
+          "key": "0fb0352c-d173-4643-ba93-a4930b5dbb89",
+          "created_when": "2026-10-27T13:14:02.234124Z",
+          "content_updated_when": "2026-12-22T11:47:23.815112Z",
+          "name": "Task A",
+          "solutions": [],
+          "public_datasets": [
+            {
+              "id": 1042526,
+              "created_by": "stereoqueereval",
+              "owner_display_name": "stereoqueereval",
+              "created_when": "2026-10-14T10:55:27.416513Z",
+              "name": "reference_data_a",
+              "type": "reference_data",
+              "description": "Reference Data for Task A",
+              "is_public": false,
+              "key": "a027d111-744b-4db4-a33d-416e2ba7c3ad",
+              "value": "a027d111-744b-4db4-a33d-416e2ba7c3ad",
+              "was_created_by_competition": false,
+              "in_use": [
+                {
+                  "pk": 18177,
+                  "title": "(Test) SemEval 2027 Task 8 - StereoQueerEval: Subtask A - Stereotype Detection"
+                },
+                {
+                  "pk": 18461,
+                  "title": "SemEval 2027 Task 8 - StereoQueerEval: Subtask A - Stereotype Detection"
+                }
+              ],
+              "competition": null,
+              "file_name": "reference_data_a.zip",
+              "file_size": 8319.0
+            },
+            {
+              "id": 1203696,
+              "created_by": "stereoqueereval",
+              "owner_display_name": "stereoqueereval",
+              "created_when": "2026-12-22T11:45:48.955638Z",
+              "name": "scoring_a",
+              "type": "scoring_program",
+              "description": "Scoring Program for Task A",
+              "is_public": false,
+              "key": "8e6a789e-6698-46e4-bc1e-7cf6701baa1c",
+              "value": "8e6a789e-6698-46e4-bc1e-7cf6701baa1c",
+              "was_created_by_competition": false,
+              "in_use": [
+                {
+                  "pk": 18177,
+                  "title": "(Test) SemEval 2027 Task 8 - StereoQueerEval: Subtask A - Stereotype Detection"
+                },
+                {
+                  "pk": 18461,
+                  "title": "SemEval 2027 Task 8 - StereoQueerEval: Subtask A - Stereotype Detection"
+                }
+              ],
+              "competition": null,
+              "file_name": "scoring_program_a.zip",
+              "file_size": 5358.0
+            }
+          ]
+        }
+      ],
+      "has_max_submissions": true,
+      "max_submissions_per_day": 10,
+      "max_submissions_per_person": 100,
+      "max_submissions_scope": "organization",
+      "auto_migrate_to_this_phase": false,
+      "hide_output": false,
+      "hide_prediction_output": true,
+      "hide_score_output": true,
+      "public_data": null,
+      "starting_kit": null,
+      "is_final_phase": true,
+      "used_submissions_per_day": 0,
+      "used_submissions_per_person": 0,
+      "is_parallel": false,
+      "is_locked_phase": false
+    }
+  ],
+  "leaderboards": [],
+  "description": "StereoQueerEval: Identification of Stereotypes and Hate Speech Targeting the LGBTQIA+ Community",
+  "participants_count": 95,
+  "submissions_count": 0,
+  "docker_image": "codalab/codalab-legacy:py312",
+  "competition_type": "competition",
+  "reward": "",
+  "contact_email": "stereoqueereval@gmail.com",
+  "report": "",
+  "enable_detailed_results": false,
+  "show_detailed_results_in_submission_panel": false,
+  "show_detailed_results_in_leaderboard": false,
+  "forum": 18149,
+  "forum_enabled": false,
+  "fact_sheet": null,
+  "make_programs_available": false,
+  "make_input_data_available": false,
+  "registration_auto_approve": true,
+  "tags": [
+    2,
+    27,
+    28,
+    43,
+    48
+  ]
+}

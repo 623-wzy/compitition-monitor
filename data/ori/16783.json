@@ -5,8 +5,8 @@
   "created_by": "njuwallspider",
   "owner_display_name": "njuwallspider",
   "created_when": "2026-05-30T09:06:38.492134Z",
-  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-05-30-1780131998/18c01880de0c/logo.png?AWSAccessKeyId=codabench-prod&Signature=Q6SWhVZHSLtquA81UJ%2Fx0NXXubE%3D&Expires=1794755287",
-  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-05-30-1780131998/18c01880de0c/logo_icon.png?AWSAccessKeyId=codabench-prod&Signature=qxSKEPD022gsHNuKkGzO6Lse0oI%3D&Expires=1794755287",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-05-30-1780131998/18c01880de0c/logo.png?AWSAccessKeyId=codabench-prod&Signature=KAvvu%2BRUSV6aJVv50N%2BmOZuszIo%3D&Expires=1798105287",
+  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-05-30-1780131998/18c01880de0c/logo_icon.png?AWSAccessKeyId=codabench-prod&Signature=QmFfbdEV6PiPbZHi9QIdmI8SdRs%3D&Expires=1798105287",
   "terms": "# Terms and Conditions\n***\nThis competition is for educational and research purposes, and it is governed by the [<ins>General ChaLearn Contest Rules</ins>](http://www.causality.inf.ethz.ch/GeneralChalearnContestRuleTerms.html).",
   "pages": [
     {
@@ -41,6 +41,7 @@
           "value": "6e1c7733-eddb-48de-acd8-1894047fdeee",
           "key": "6e1c7733-eddb-48de-acd8-1894047fdeee",
           "created_when": "2026-05-30T09:06:38.299849Z",
+          "content_updated_when": null,
           "name": "MNIST Classification Task",
           "solutions": [],
           "public_datasets": [
@@ -191,5 +192,9 @@
   "fact_sheet": null,
   "make_programs_available": false,
   "make_input_data_available": false,
-  "registration_auto_approve": true
+  "registration_auto_approve": true,
+  "tags": [
+    1,
+    26
+  ]
 }

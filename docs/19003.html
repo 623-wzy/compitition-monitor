@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CENG466 THE3 - Evidence Archive — Codabench 竞赛监测</title>
+<style>
+:root {
+    --bg: #0f1117;
+    --card-bg: #1a1d2e;
+    --border: #2d3152;
+    --accent: #6c8fff;
+    --accent2: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dev: #34d399;
+    --test: #f59e0b;
+    --other: #94a3b8;
+    --ended: #ef4444;
+    --urgent: #f59e0b;
+    --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Header ── */
+.site-header { background: linear-gradient(135deg, #1a1d2e 0%, #0f1117 100%); border-bottom: 1px solid var(--border); padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.site-header h1 { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+.site-header .meta { color: var(--muted); font-size: .875rem; }
+
+/* ── Grid ── */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; padding: 32px; max-width: 1600px; margin: 0 auto; }
+
+/* ── Card ── */
+.card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; transition: border-color .2s, transform .2s; }
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-title { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.card-title a { color: var(--text); }
+.card-title a:hover { color: var(--accent); text-decoration: none; }
+.card-id { font-size: .75rem; color: var(--muted); white-space: nowrap; }
+.card-desc { font-size: .85rem; color: var(--muted); line-height: 1.6; flex: 1; }
+.card-phases { display: flex; flex-direction: column; gap: 6px; }
+.phase-row { display: flex; align-items: center; gap: 8px; font-size: .8rem; }
+.phase-label { font-weight: 600; width: 38px; }
+.phase-dates { color: var(--muted); }
+.card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border); font-size: .8rem; }
+.participants { color: var(--muted); }
+.participants span { color: var(--text); font-weight: 600; }
+
+/* ── Badges ── */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: .75rem; font-weight: 600; }
+.badge-dev { background: rgba(52,211,153,.15); color: var(--dev); }
+.badge-test { background: rgba(245,158,11,.15); color: var(--test); }
+.badge-other { background: rgba(148,163,184,.1); color: var(--other); }
+
+/* ── Status labels ── */
+.ended { color: var(--ended); font-size: .75rem; }
+.urgent { color: var(--urgent); font-size: .75rem; }
+.normal { color: var(--dev); font-size: .75rem; }
+
+/* ── Detail page ── */
+.detail-wrap { max-width: 960px; margin: 0 auto; padding: 32px; }
+.detail-wrap h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.detail-meta { color: var(--muted); font-size: .875rem; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 16px; }
+.section { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; }
+.section h3 { font-size: 1rem; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+table.phases-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+table.phases-table th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+table.phases-table td { padding: 8px 10px; border-bottom: 1px solid rgba(45,49,82,.5); }
+.page-content { font-size: .875rem; line-height: 1.8; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+.kv-grid { display: grid; grid-template-columns: 160px 1fr; gap: 8px 16px; font-size: .875rem; }
+.kv-key { color: var(--muted); }
+.kv-val { color: var(--text); }
+.no-data { color: var(--muted); font-size: .85rem; }
+.back-link { display: inline-block; margin-bottom: 20px; color: var(--muted); font-size: .875rem; }
+.back-link:hover { color: var(--accent); }
+.ext-link { font-size: .8rem; color: var(--accent); }
+
+/* ── Update page ── */
+.update-wrap { max-width: 960px; margin: 0 auto; padding: 32px; }
+.update-section { margin-bottom: 32px; }
+.update-section h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.update-section h2.new { color: #34d399; }
+.update-section h2.changed { color: #f59e0b; }
+.update-section h2.expired { color: #ef4444; }
+.update-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }
+.update-item .item-title { font-weight: 600; margin-bottom: 4px; }
+.update-item .item-detail { font-size: .85rem; color: var(--muted); }
+.update-empty { color: var(--muted); font-size: .875rem; font-style: italic; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <h1>Codabench 竞赛监测</h1>
+  <div class="meta"><a href="index.html" style="color:var(--muted)">← 返回目录</a></div>
+</header>
+<div class="detail-wrap">
+  <a class="back-link" href="index.html">← 返回竞赛目录</a>
+  <h2>CENG466 THE3 - Evidence Archive</h2>
+  <div class="detail-meta">
+    <span>ID: 19003</span>
+    <span>创建者: ozdemirumut_metu</span>
+    <span>创建时间: 2026-12-19</span>
+    <span>参与人数: 3</span>
+    <span>提交次数: 7</span>
+    <a class="ext-link" href="https://www.codabench.org/competitions/19003/" target="_blank" rel="noopener">在 Codabench 查看 ↗</a>
+  </div>
+
+  <div class="section">
+    <h3>竞赛描述</h3>
+    <div class="page-content">CENG466 THE3：编写图像编解码器。被篡改区域必须逐比特精确保留，其余部分可有损压缩；区域标注不完美。击败基准。</div>
+  </div>
+
+  <div class="section">
+    <h3>竞赛阶段</h3>
+    <table class="phases-table">
+      <thead><tr><th>阶段</th><th>开始</th><th>截止</th><th>每日提交上限</th></tr></thead>
+      <tbody><tr><td><span class='badge badge-dev'>开发</span> Development</td><td>2026-12-19</td><td>2027-01-10</td><td>5</td></tr><tr><td><span class='badge badge-test'>测试</span> Final</td><td>2027-01-10</td><td>2027-01-12</td><td>1</td></tr></tbody>
+    </table>
+  </div>
+
+<div class='section'><h3>Overview</h3><div class='page-content'># 证据存档
+
+一家法医实验室将作为证据提交的照片进行存档。其中一些照片被以微小、几乎不可见的方式篡改：几个灰度级别的亮度变化、局部平滑、额外噪声、一个淡化的物体。有损压缩恰好会抹除这类变化，因此**篡改区域必须进行比特精确的存储**。照片的其余部分可以有损压缩；那里的微小损失无关紧要。
+
+你获得每张照片（灰度）以及篡改区域的**不完美标注**：沿其边缘的一条窄带缺失，存在孔洞，还有小的误报。真实区域仅评分者知晓；训练图像附带其真实区域，因此你可以测量这些误差。提示：形态学，特别是膨胀。
+
+你提交一个**编解码器**：`codec.py`，包含 `compress(img, ann) -&gt; bytes` 和 `decompress(data) -&gt; image`。
+我们在隐藏测试图像上运行它。</div></div><div class='section'><h3>Evaluation</h3><div class='page-content'># 评估
+
+对于每个隐藏测试图像，我们分别运行 `compress(img, ann)` 和 `decompress(bytes)`，每次都在一个全新的进程中执行（解压函数只能看到字节）。单张图像的评分，以每像素比特数计算（越低越好）：
+
+    S = 8 * 字节长度 / (高*宽)
+      + 256 * (真实区域内变化的像素数) / (高*宽)
+      + 0.02 * (真实区域外的平方误差总和) / (高*宽)
+
+最终得分为所有图像得分的平均值。失败的图像（错误、超时、形状错误）视为以原始格式存储，所有证据丢失。
+
+规则：仅限 Python 3.11，以及 numpy、scipy 和 OpenCV。内置压缩器和图像编解码器（zlib、lzma、bz2、gzip、zipfile、PIL、imageio、cv2.imencode/imwrite 等）被禁止使用：需要自行编写熵编码。每次调用最多 60 秒，每份提交最多 2 MB（代码 + 参数文件）。两个调用都在沙箱中运行：你的代码只能读取提交的文件；写入文件、列出其他文件夹、启动进程和网络访问均被禁止。
+
+## 阶段与评分
+
+- **开发阶段：** 80 张隐藏测试图像，公开排行榜，每天最多提交 5 次。**基准**编解码器从第一天起就在排行榜上。
+- **最终阶段：** 你的最后一次开发阶段提交将在另外 80 张图像上重新运行一次（私有排行榜）。
+- 编解码器得分（满分 100 分），根据你的最终得分 S 和基准最终得分 S_base 计算：
+  - 若 S &lt; S_base：**70 分**；否则为 70 * (8 - S) / (8 - S_base)，至少为 0。
+  - 击败基准的组别将获得**排名分**：前 10% 得 30 分，前 25% 得 25 分，前 50% 得 20 分，其余得 10 分。</div></div><div class='section'><h3>Data</h3><div class='page-content'>THE3.zip（ODTUclass）包含60张训练图像，每张图像都有其标注和真实区域，以及`run_codec.py`脚本，该脚本会像Codabench一样对您的编解码器进行评分。160张测试图像处于隐藏状态。</div></div><div class='section'><h3>Terms</h3><div class='page-content'>条款
+
+CENG466（METU）课程竞赛。每组两名学生，每组一个Codabench账户；禁止组间共享代码。从任何外部来源获取测试图像的真实区域，或任何试图绕过沙盒的行为，均属作弊。</div></div>
+
+</div>
+</body>
+</html>

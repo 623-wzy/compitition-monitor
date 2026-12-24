@@ -1,0 +1,54 @@
+{
+  "id": 19003,
+  "title": "CENG466 THE3 - Evidence Archive",
+  "description": "CENG466 THE3: write an image codec. The tampered region must survive bit-exactly, the rest may be lossy; the annotation of the region is imperfect. Beat the baseline.",
+  "description_zh": "CENG466 THE3：编写图像编解码器。被篡改区域必须逐比特精确保留，其余部分可有损压缩；区域标注不完美。击败基准。",
+  "created_by": "ozdemirumut_metu",
+  "created_when": "2026-12-19T14:33:11.917999Z",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-19-1797690791/0f6cdf6f8883/pages/logo.png?AWSAccessKeyId=codabench-prod&Signature=Z35nNcZq3ZrX3tbFnQxnrZcXLHw%3D&Expires=1798105094",
+  "participants_count": 3,
+  "submissions_count": 7,
+  "first_phase_start": null,
+  "phases": [
+    {
+      "id": 32187,
+      "name": "Development",
+      "start": "2026-12-19T06:00:00Z",
+      "end": "2027-01-10T20:59:00Z",
+      "max_submissions_per_day": 5
+    },
+    {
+      "id": 32188,
+      "name": "Final",
+      "start": "2027-01-10T21:00:00Z",
+      "end": "2027-01-12T20:59:00Z",
+      "max_submissions_per_day": 1
+    }
+  ],
+  "pages": [
+    {
+      "index": 0,
+      "title": "Overview",
+      "content": "# Evidence Archive\n\nA forensic lab archives photographs that were submitted as evidence. Some of them were tampered with in small,\nalmost invisible ways: a few grey levels of brightness, local smoothing, extra noise, a faded object. Lossy\ncompression erases exactly such changes, so **the tampered region must be stored bit-exactly**. The rest of the photo\nmay be compressed lossily; small losses there hardly matter.\n\nYou get each photo (greyscale) and an **imperfect annotation** of the tampered region: a thin band along its border\nis missing, it has holes, and it has small false alarms. The true region is known only to the grader; the training\nimages come with their true regions, so you can measure these errors. Hint: morphology, especially dilation.\n\nYou submit a **codec**: `codec.py` with `compress(img, ann) -> bytes` and `decompress(data) -> image`.\nWe run it on hidden test images.",
+      "content_zh": "# 证据存档\n\n一家法医实验室将作为证据提交的照片进行存档。其中一些照片被以微小、几乎不可见的方式篡改：几个灰度级别的亮度变化、局部平滑、额外噪声、一个淡化的物体。有损压缩恰好会抹除这类变化，因此**篡改区域必须进行比特精确的存储**。照片的其余部分可以有损压缩；那里的微小损失无关紧要。\n\n你获得每张照片（灰度）以及篡改区域的**不完美标注**：沿其边缘的一条窄带缺失，存在孔洞，还有小的误报。真实区域仅评分者知晓；训练图像附带其真实区域，因此你可以测量这些误差。提示：形态学，特别是膨胀。\n\n你提交一个**编解码器**：`codec.py`，包含 `compress(img, ann) -> bytes` 和 `decompress(data) -> image`。\n我们在隐藏测试图像上运行它。"
+    },
+    {
+      "index": 1,
+      "title": "Evaluation",
+      "content": "# Evaluation\n\nFor every hidden test image we run `compress(img, ann)` and then `decompress(bytes)`, each in a fresh process\n(decompress sees only the bytes). Score of one image, in bits per pixel (lower is better):\n\n    S = 8 * len(bytes) / (H*W)\n      + 256  * (number of changed pixels inside the true region) / (H*W)\n      + 0.02 * (sum of squared errors outside the true region) / (H*W)\n\nThe final score is the mean over images. A failing image (error, time-out, wrong shape) counts as stored raw with\nall evidence lost.\n\nRules: Python 3.11 with numpy, scipy and OpenCV only. Built-in compressors and image codecs (zlib, lzma, bz2,\ngzip, zipfile, PIL, imageio, cv2.imencode/imwrite, ...) are blocked: write your own entropy coding.\nAt most 60 s per call, at most 2 MB per submission (code + parameter files).\nBoth calls run in a sandbox: your code may read only the files of your submission; writing files, listing other\nfolders, starting processes and network access are blocked.\n\n## Phases and grading\n\n- **Development:** 80 hidden test images, public leaderboard, at most 5 submissions per day. The **baseline**\n  codec is on the leaderboard from the first day.\n- **Final:** your last Development submission is re-run once on the other 80 images (private leaderboard).\n- Codec points (out of 100), from your Final score S and the baseline's Final score S_base:\n  - S < S_base: **70 points**; otherwise 70 * (8 - S) / (8 - S_base), at least 0.\n  - Groups that beat the baseline get **ranking points**: top 10% 30, top 25% 25, top 50% 20, the rest 10.",
+      "content_zh": "# 评估\n\n对于每个隐藏测试图像，我们分别运行 `compress(img, ann)` 和 `decompress(bytes)`，每次都在一个全新的进程中执行（解压函数只能看到字节）。单张图像的评分，以每像素比特数计算（越低越好）：\n\n    S = 8 * 字节长度 / (高*宽)\n      + 256 * (真实区域内变化的像素数) / (高*宽)\n      + 0.02 * (真实区域外的平方误差总和) / (高*宽)\n\n最终得分为所有图像得分的平均值。失败的图像（错误、超时、形状错误）视为以原始格式存储，所有证据丢失。\n\n规则：仅限 Python 3.11，以及 numpy、scipy 和 OpenCV。内置压缩器和图像编解码器（zlib、lzma、bz2、gzip、zipfile、PIL、imageio、cv2.imencode/imwrite 等）被禁止使用：需要自行编写熵编码。每次调用最多 60 秒，每份提交最多 2 MB（代码 + 参数文件）。两个调用都在沙箱中运行：你的代码只能读取提交的文件；写入文件、列出其他文件夹、启动进程和网络访问均被禁止。\n\n## 阶段与评分\n\n- **开发阶段：** 80 张隐藏测试图像，公开排行榜，每天最多提交 5 次。**基准**编解码器从第一天起就在排行榜上。\n- **最终阶段：** 你的最后一次开发阶段提交将在另外 80 张图像上重新运行一次（私有排行榜）。\n- 编解码器得分（满分 100 分），根据你的最终得分 S 和基准最终得分 S_base 计算：\n  - 若 S < S_base：**70 分**；否则为 70 * (8 - S) / (8 - S_base)，至少为 0。\n  - 击败基准的组别将获得**排名分**：前 10% 得 30 分，前 25% 得 25 分，前 50% 得 20 分，其余得 10 分。"
+    },
+    {
+      "index": 2,
+      "title": "Data",
+      "content": "# Data\n\nTHE3.zip (ODTUclass) contains the 60 training images, each with its annotation and its true region, and\n`run_codec.py`, which scores your codec on them exactly as Codabench does. The 160 test images are hidden.",
+      "content_zh": "THE3.zip（ODTUclass）包含60张训练图像，每张图像都有其标注和真实区域，以及`run_codec.py`脚本，该脚本会像Codabench一样对您的编解码器进行评分。160张测试图像处于隐藏状态。"
+    },
+    {
+      "index": 3,
+      "title": "Terms",
+      "content": "# Terms\n\nCourse competition for CENG466 (METU). Groups of two students, one Codabench account per group; no code sharing\nbetween groups. Recovering the true regions of the test images from any outside source, or any attempt to get\naround the sandbox, is cheating.",
+      "content_zh": "条款\n\nCENG466（METU）课程竞赛。每组两名学生，每组一个Codabench账户；禁止组间共享代码。从任何外部来源获取测试图像的真实区域，或任何试图绕过沙盒的行为，均属作弊。"
+    }
+  ]
+}

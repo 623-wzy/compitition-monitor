@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SemEval 2027 Task 8 - StereoQueerEval: Subtask A - Stereotype Detection — Codabench 竞赛监测</title>
+<style>
+:root {
+    --bg: #0f1117;
+    --card-bg: #1a1d2e;
+    --border: #2d3152;
+    --accent: #6c8fff;
+    --accent2: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dev: #34d399;
+    --test: #f59e0b;
+    --other: #94a3b8;
+    --ended: #ef4444;
+    --urgent: #f59e0b;
+    --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Header ── */
+.site-header { background: linear-gradient(135deg, #1a1d2e 0%, #0f1117 100%); border-bottom: 1px solid var(--border); padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.site-header h1 { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+.site-header .meta { color: var(--muted); font-size: .875rem; }
+
+/* ── Grid ── */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; padding: 32px; max-width: 1600px; margin: 0 auto; }
+
+/* ── Card ── */
+.card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; transition: border-color .2s, transform .2s; }
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-title { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.card-title a { color: var(--text); }
+.card-title a:hover { color: var(--accent); text-decoration: none; }
+.card-id { font-size: .75rem; color: var(--muted); white-space: nowrap; }
+.card-desc { font-size: .85rem; color: var(--muted); line-height: 1.6; flex: 1; }
+.card-phases { display: flex; flex-direction: column; gap: 6px; }
+.phase-row { display: flex; align-items: center; gap: 8px; font-size: .8rem; }
+.phase-label { font-weight: 600; width: 38px; }
+.phase-dates { color: var(--muted); }
+.card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border); font-size: .8rem; }
+.participants { color: var(--muted); }
+.participants span { color: var(--text); font-weight: 600; }
+
+/* ── Badges ── */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: .75rem; font-weight: 600; }
+.badge-dev { background: rgba(52,211,153,.15); color: var(--dev); }
+.badge-test { background: rgba(245,158,11,.15); color: var(--test); }
+.badge-other { background: rgba(148,163,184,.1); color: var(--other); }
+
+/* ── Status labels ── */
+.ended { color: var(--ended); font-size: .75rem; }
+.urgent { color: var(--urgent); font-size: .75rem; }
+.normal { color: var(--dev); font-size: .75rem; }
+
+/* ── Detail page ── */
+.detail-wrap { max-width: 960px; margin: 0 auto; padding: 32px; }
+.detail-wrap h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.detail-meta { color: var(--muted); font-size: .875rem; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 16px; }
+.section { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; }
+.section h3 { font-size: 1rem; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+table.phases-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+table.phases-table th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+table.phases-table td { padding: 8px 10px; border-bottom: 1px solid rgba(45,49,82,.5); }
+.page-content { font-size: .875rem; line-height: 1.8; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+.kv-grid { display: grid; grid-template-columns: 160px 1fr; gap: 8px 16px; font-size: .875rem; }
+.kv-key { color: var(--muted); }
+.kv-val { color: var(--text); }
+.no-data { color: var(--muted); font-size: .85rem; }
+.back-link { display: inline-block; margin-bottom: 20px; color: var(--muted); font-size: .875rem; }
+.back-link:hover { color: var(--accent); }
+.ext-link { font-size: .8rem; color: var(--accent); }
+
+/* ── Update page ── */
+.update-wrap { max-width: 960px; margin: 0 auto; padding: 32px; }
+.update-section { margin-bottom: 32px; }
+.update-section h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.update-section h2.new { color: #34d399; }
+.update-section h2.changed { color: #f59e0b; }
+.update-section h2.expired { color: #ef4444; }
+.update-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }
+.update-item .item-title { font-weight: 600; margin-bottom: 4px; }
+.update-item .item-detail { font-size: .85rem; color: var(--muted); }
+.update-empty { color: var(--muted); font-size: .875rem; font-style: italic; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <h1>Codabench 竞赛监测</h1>
+  <div class="meta"><a href="index.html" style="color:var(--muted)">← 返回目录</a></div>
+</header>
+<div class="detail-wrap">
+  <a class="back-link" href="index.html">← 返回竞赛目录</a>
+  <h2>SemEval 2027 Task 8 - StereoQueerEval: Subtask A - Stereotype Detection</h2>
+  <div class="detail-meta">
+    <span>ID: 18461</span>
+    <span>创建者: stereoqueereval</span>
+    <span>创建时间: 2026-10-27</span>
+    <span>参与人数: 95</span>
+    <span>提交次数: 0</span>
+    <a class="ext-link" href="https://www.codabench.org/competitions/18461/" target="_blank" rel="noopener">在 Codabench 查看 ↗</a>
+  </div>
+
+  <div class="section">
+    <h3>竞赛描述</h3>
+    <div class="page-content">StereoQueerEval：识别针对LGBTQIA+群体的刻板印象与仇恨言论</div>
+  </div>
+
+  <div class="section">
+    <h3>竞赛阶段</h3>
+    <table class="phases-table">
+      <thead><tr><th>阶段</th><th>开始</th><th>截止</th><th>每日提交上限</th></tr></thead>
+      <tbody><tr><td><span class='badge badge-test'>测试</span> TEST</td><td>2027-01-10</td><td>2027-01-31</td><td>10</td></tr></tbody>
+    </table>
+  </div>
+
+<div class='section'><h3>Overview</h3><div class='page-content'># 🏳️‍🌈 SemEval 2027 任务 8
+
+## StereoQueerEval：识别针对 LGBTQIA+ 社区的刻板印象与仇恨言论
+
+欢迎来到 StereoQueerEval，这是 SemEval 2027 上首个专注于识别针对 LGBTQIA+ 社区的刻板印象与仇恨言论的共享任务。
+
+StereoQueerEval 共享任务聚焦于识别网络言论中针对 LGBTQIA+ 群体的刻板印象与仇恨言论。该任务基于从 YouTube 收集的评论。重要的是，评论需要结合相应的视频标题和描述进行理解，这些上下文信息对于判断评论是否包含刻板印象或仇恨内容至关重要。
+
+数据涵盖四种语言：
+
+* **英语 (EN)**
+* **意大利语 (IT)**
+* **荷兰语 (NL)**
+* **波斯语 (FA)** *(仅开发集和测试集)*
+
+针对每种语言，我们使用一组与 LGBTQIA+ 相关的关键词，从选定的新闻和媒体频道收集了评论。这些关键词经过人工翻译，并针对各语言进行了文化适配。每个样本包含三个文本字段：
+
+* `yt_title`：YouTube 视频的标题；
+* `yt_description`：视频的描述；
+* `yt_comment`：用户生成的 YouTube 评论。
+
+⚠️ **重要提示：** 标题、描述和评论可能包含引号字段内的换行符（`&quot;\n&quot;`）。建议使用适当的 TSV 解析器读取文件。
+
+## 所有子任务
+
+[子任务 A](https://www.codabench.org/competitions/18461/)  
+[子任务 B](https://www.codabench.org/competitions/18462/)  
+[子任务 C](https://www.codabench.org/competitions/18463/)  
+
+[任务网页](https://stereoqueereval.github.io/)  
+[GitHub 仓库](https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027)
+
+
+## 子任务 A – 刻板印象检测
+
+参与者需要判断 YouTube 评论是否包含针对 LGBTQIA+ 社区的刻板印象。这是一个二元分类任务。
+
+使用以下两个标签：
+
+- **yes**：评论包含针对 LGBTQIA+ 群体的刻板印象；
+- **no**：评论不包含此类刻板印象。
+
+刻板印象被理解为对某一群体的泛化、过度简化或固化的看法。本任务重点关注针对 LGBTQIA+ 群体的刻板印象。
+
+
+## 评估
+
+该共享任务的主要评估指标是**宏平均 F1 分数**。
+
+对于子任务 A，性能通过两个刻板印象类别（yes / no）上的宏平均 F1 进行评估。
+
+官方分数为：
+
+$$
+\mathrm{Macro\text{-}F1} =
+\frac{F1_{\text{yes}} + F1_{\text{no}}}{2}
+$$</div></div><div class='section'><h3>How to Participate</h3><div class='page-content'>## 如何参与
+
+如果您希望参加针对LGBTQIA+群体的刻板印象和仇恨言论识别（StereoQueerEval）SemEval 2027共享任务并获取数据：
+
+### 1. 注册
+
+团队注册与提交指南：
+
+1. **个人注册：** 每位团队成员必须使用其机构邮箱地址在Codabench上单独注册。
+
+2. **团队创建：** 每个团队必须指定一名团队负责人。团队负责人负责在Codabench上创建组织并邀请其他所有团队成员。团队负责人必须被分配**管理员（Manager）**角色。所有其他团队成员必须被分配**成员（Member）**角色（而非参与者）。
+
+3. **组织名称：** Codabench上的组织名称必须与在Google表单中注册的团队名称**完全一致**。
+
+4. **团队提交：** 所有提交必须使用**团队负责人的Codabench账户**进行，代表团队的组织，并在注册的团队名称下提交。其他任何团队成员无权使用自己的账户提交。
+
+5. **每队一个提交账户：** 每个团队必须使用且仅使用一个提交账户，该账户必须属于指定的团队负责人。
+
+6. **固定团队成员：** 一旦评估期开始，团队成员必须保持不变。在此之后，不得添加、删除或在团队之间转移成员。
+
+7. **每人一队：** 每位参与者只能属于一个团队。任何例外情况必须在**评估阶段开始之前**向组织者申请并获得明确批准。
+
+### 2. 选择子任务
+
+决定您要参与哪些子任务：
+
+- 子任务A
+- 子任务B
+- 子任务C
+
+您可以参与一个、两个或全部三个子任务。
+
+### 3. 下载数据
+
+请填写[**数据使用协议**](https://docs.google.com/forms/d/e/1FAIpQLSdhFf10vC6pQk5n4l7vFwHwTS2CIecfHCcDKOkhnvdhHAglHw/viewform)。您将在24小时内被添加到Google群组，并收到数据ZIP压缩包的密码。随后，请从[**GitHub**](https://github.com/StereoQueerEval/StereoQueerEval_Shared_Task)下载数据及相关指南。
+
+### 4. 提交系统
+
+通过Codabench平台提交您的预测结果，并等待提交处理完成。您可以检查提交是否成功或是否遇到错误。如有需要，请查阅错误日志并修复提交中的任何问题。结果**不会立即显示**。分数将在评估期结束后公布。</div></div><div class='section'><h3>Important Dates</h3><div class='page-content'># 重要日期
+
+| 日期 | 事件 |
+|---|---|
+| ~~2026年9月18日~~ | ~~训练数据发布（训练阶段开始）~~ |
+| ~~2026年10月7日~~ | ~~开发数据（波斯语）发布~~ |
+| ~~2026年10月27日~~ | ~~Codabench平台上线~~ |
+| 2027年1月10日 | 测试数据（英语、意大利语、荷兰语、波斯语）发布 + 评估阶段开始 |
+| 2027年1月31日 | 评估阶段结束 |
+| 2027年2月 | 论文提交截止 |
+| 2027年3月 | 通知作者 |
+| 2027年4月 | 最终稿提交截止 |
+| 2027年夏季 | SemEval 2027研讨会（与*CL会议联合举办） |
+
+## 任务阶段与时间安排
+
+本任务包含单个评估阶段。以下是该阶段及其时间安排的概述。
+
+### 评估阶段
+
+**时间安排：** 2027年1月10日 – 2027年1月31日
+
+- 本阶段将发布测试数据（不含黄金标签）。
+- 参与者将提交对测试数据的预测结果。
+- 排行榜：本阶段关闭。评估阶段结束后将公布结果。
+- 提交限制：最多允许100次提交。
+
+### 论文提交
+
+**时间安排：** 2027年2月
+
+- 各团队可以提交系统描述论文，介绍其方法、实验和结果。
+- 论文将按照SemEval 2027的出版流程进行评审。
+
+### 研讨会
+
+**时间安排：** 2027年夏季
+
+- 在SemEval 2027研讨会上展示结果并讨论研究发现，该研讨会与*CL会议联合举办。
+
+&gt; ⚠️ **重要提示：** 要纳入官方任务排名，参与者必须在2027年2月的论文提交截止日期前提交系统描述论文。</div></div><div class='section'><h3>Submission Instructions</h3><div class='page-content'>## 提交格式
+
+参赛者必须在专用的 Codabench 网站上提交对测试样本的预测结果，该网站将于2026年10月上线。每个子任务需要单独提交。
+
+提交内容必须包含每个测试样本的标识符及其对应的预测结果。测试样本标识符必须从提供的测试文件中**准确**复制。
+
+&gt; ⚠️ **重要提示：** 预测文件中**不得**包含评论文本、视频标题或视频描述。
+
+### 子任务 A 的提交
+
+对于子任务 A，每行必须包含：
+```text
+StereoQueerEval_id    stereotype
+```
+
+其中 `stereotype` 必须是 `yes` 或 `no`。
+
+例如：
+```text
+EN_0001    yes
+EN_0002    no
+EN_0003    no
+EN_0004    yes
+```
+
+### 通用提交要求
+
+- 预测文件必须为每个必需的测试样本包含一条预测结果。
+- 预测文件的第一行必须是表头。
+- `StereoQueerEval_id` 必须与测试集中的标识符完全匹配。
+- 不得修改或重新排序标识符。
+- 提交内容中不得包含评论、视频标题或视频描述。
+- 标签字符串必须与任务指南中定义的标签完全一致。
+
+### 提交包
+
+在 Codabench 子任务页面提交预测结果时：
+
+- 将预测结果提交为仅包含预测文件的**单个 ZIP 文件**。
+- 每个预测文件的命名格式为 `pred_[lang].tsv`，其中 `[lang]` 为对应的语言代码。
+- 每个预测文件必须为制表符分隔格式（TSV）。
+- 如果提交多种语言的预测结果，需为**每种语言包含一个预测文件**，并确保每个文件遵循要求的命名规范。
+
+例如，包含子任务 A 多语言预测结果的提交应具有以下结构：
+
+```text
+subtask_1.zip
+├── pred_EN.tsv
+├── pred_IT.tsv
+└── pred_NL.tsv
+```
+
+### 在 Codabench 上提交预测的重要说明
+
+为确保您的所有分数在排行榜上保持可见，请遵循以下指南：
+
+1. 新提交会覆盖之前的分数
+
+   每次新提交都会覆盖您在排行榜上的先前分数。
+
+   如果新提交不包含您之前提交过的某种语言的预测结果，该语言的分数将被覆盖并显示为 `n/a`。
+
+   示例：如果您提交了英语预测结果，英语分数将显示在排行榜上。但是，如果您的下一次提交包含意大利语和荷兰语的预测结果但不包含 `pred_EN.tsv`，则之前的英语分数将被替换为 `n/a`。
+
+2. 每次提交都需包含所有语言
+
+   为确保您的所有分数在排行榜上保持可见，每次提交时都必须包含您希望在排行榜上显示的所有语言的预测文件，即使您已在之前的提交中提交过这些语言的预测结果。
+
+&gt; ⚠️ **重要提示：** 提交前，请仔细检查您的提交文件夹是否包含您希望被评估并显示在排行榜上的**所有语言**的预测文件。
+
+### 其他资源
+
+有关示例提交文件和更多信息，请访问 [StereoQueerEval GitHub 仓库](https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027)。</div></div><div class='section'><h3>Communication</h3><div class='page-content'>联系方式
+
+如有疑问、想讨论任务，或需要入门帮助？以下是与StereoQueerEval社区和组织者联系的主要方式：
+**[订阅我们的Google Group](https://docs.google.com/forms/d/1YrHwCmxqvu63d97JsEW8-BkfXR0U6OBPfuY76gdrxjs/edit)**
+
+### 联系组织者
+
+您也可以直接联系StereoQueerEval组织者：
+**[stereoqueereval@gmail.com](mailto:stereoqueereval@gmail.com)**</div></div><div class='section'><h3>Organizers</h3><div class='page-content'>## 任务组织者
+
+认识StereoQueerEval共享任务的组织者：
+
+| **组织者** | **所属机构** | **联系方式** |
+|:---|:---:|:---:|
+| **Alessandra Teresa Cignarella** | 根特大学（比利时） | [🔗](https://alessandrateresacignarella.github.io/) |
+| **Marta Marchiori Manerba** | 都灵大学（意大利） | [🔗](https://martamarchiori.github.io/) |
+| **Marzieh Abdolmaleki** | 根特大学（比利时） | [🔗](https://lt3.ugent.be/people/marzieh-abdolmaleki/) |
+| **Greta Damo** | 蔚蓝海岸大学（法国） | [🔗](https://grexit-d.github.io/damo.greta.github.io/) |
+| **Els Lefever** | 根特大学（比利时） | [🔗](https://research.flw.ugent.be/en/els.lefever/) |
+| **Debora Nozza** | 博科尼大学（意大利） | [🔗](https://www.deboranozza.com/) |</div></div>
+
+</div>
+</body>
+</html>

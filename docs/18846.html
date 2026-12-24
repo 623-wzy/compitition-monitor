@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水果图像分类期末比赛·真实场景测试（结果提交版） — Codabench 竞赛监测</title>
+<style>
+:root {
+    --bg: #0f1117;
+    --card-bg: #1a1d2e;
+    --border: #2d3152;
+    --accent: #6c8fff;
+    --accent2: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dev: #34d399;
+    --test: #f59e0b;
+    --other: #94a3b8;
+    --ended: #ef4444;
+    --urgent: #f59e0b;
+    --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Header ── */
+.site-header { background: linear-gradient(135deg, #1a1d2e 0%, #0f1117 100%); border-bottom: 1px solid var(--border); padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.site-header h1 { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+.site-header .meta { color: var(--muted); font-size: .875rem; }
+
+/* ── Grid ── */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; padding: 32px; max-width: 1600px; margin: 0 auto; }
+
+/* ── Card ── */
+.card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; transition: border-color .2s, transform .2s; }
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-title { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.card-title a { color: var(--text); }
+.card-title a:hover { color: var(--accent); text-decoration: none; }
+.card-id { font-size: .75rem; color: var(--muted); white-space: nowrap; }
+.card-desc { font-size: .85rem; color: var(--muted); line-height: 1.6; flex: 1; }
+.card-phases { display: flex; flex-direction: column; gap: 6px; }
+.phase-row { display: flex; align-items: center; gap: 8px; font-size: .8rem; }
+.phase-label { font-weight: 600; width: 38px; }
+.phase-dates { color: var(--muted); }
+.card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border); font-size: .8rem; }
+.participants { color: var(--muted); }
+.participants span { color: var(--text); font-weight: 600; }
+
+/* ── Badges ── */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: .75rem; font-weight: 600; }
+.badge-dev { background: rgba(52,211,153,.15); color: var(--dev); }
+.badge-test { background: rgba(245,158,11,.15); color: var(--test); }
+.badge-other { background: rgba(148,163,184,.1); color: var(--other); }
+
+/* ── Status labels ── */
+.ended { color: var(--ended); font-size: .75rem; }
+.urgent { color: var(--urgent); font-size: .75rem; }
+.normal { color: var(--dev); font-size: .75rem; }
+
+/* ── Detail page ── */
+.detail-wrap { max-width: 960px; margin: 0 auto; padding: 32px; }
+.detail-wrap h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.detail-meta { color: var(--muted); font-size: .875rem; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 16px; }
+.section { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; }
+.section h3 { font-size: 1rem; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+table.phases-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+table.phases-table th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+table.phases-table td { padding: 8px 10px; border-bottom: 1px solid rgba(45,49,82,.5); }
+.page-content { font-size: .875rem; line-height: 1.8; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+.kv-grid { display: grid; grid-template-columns: 160px 1fr; gap: 8px 16px; font-size: .875rem; }
+.kv-key { color: var(--muted); }
+.kv-val { color: var(--text); }
+.no-data { color: var(--muted); font-size: .85rem; }
+.back-link { display: inline-block; margin-bottom: 20px; color: var(--muted); font-size: .875rem; }
+.back-link:hover { color: var(--accent); }
+.ext-link { font-size: .8rem; color: var(--accent); }
+
+/* ── Update page ── */
+.update-wrap { max-width: 960px; margin: 0 auto; padding: 32px; }
+.update-section { margin-bottom: 32px; }
+.update-section h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.update-section h2.new { color: #34d399; }
+.update-section h2.changed { color: #f59e0b; }
+.update-section h2.expired { color: #ef4444; }
+.update-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }
+.update-item .item-title { font-weight: 600; margin-bottom: 4px; }
+.update-item .item-detail { font-size: .85rem; color: var(--muted); }
+.update-empty { color: var(--muted); font-size: .875rem; font-style: italic; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <h1>Codabench 竞赛监测</h1>
+  <div class="meta"><a href="index.html" style="color:var(--muted)">← 返回目录</a></div>
+</header>
+<div class="detail-wrap">
+  <a class="back-link" href="index.html">← 返回竞赛目录</a>
+  <h2>水果图像分类期末比赛·真实场景测试（结果提交版）</h2>
+  <div class="detail-meta">
+    <span>ID: 18846</span>
+    <span>创建者: junfengyang</span>
+    <span>创建时间: 2026-12-08</span>
+    <span>参与人数: 82</span>
+    <span>提交次数: 483</span>
+    <a class="ext-link" href="https://www.codabench.org/competitions/18846/" target="_blank" rel="noopener">在 Codabench 查看 ↗</a>
+  </div>
+
+  <div class="section">
+    <h3>竞赛描述</h3>
+    <div class="page-content">训练集不变。测试改为另一来源的实拍水果图，选手只上传预测 CSV，Codabench 计算 Accuracy。</div>
+  </div>
+
+  <div class="section">
+    <h3>竞赛阶段</h3>
+    <table class="phases-table">
+      <thead><tr><th>阶段</th><th>开始</th><th>截止</th><th>每日提交上限</th></tr></thead>
+      <tbody><tr><td><span class='badge badge-test'>测试</span> 真实场景测试结果提交</td><td>2026-12-08</td><td>2027-01-31</td><td>5</td></tr></tbody>
+    </table>
+  </div>
+
+<div class='section'><h3>比赛说明</h3><div class='page-content'>比赛说明（真实场景测试）
+
+本比赛是水果图像分类的新测试卷，为结果提交型比赛。选手继续使用原来的训练集在本地训练，只上传最终预测 CSV。
+
+## 任务
+
+- 训练集不变：原来的 **846** 张带标签图片。
+- 新测试集：**1200** 张实拍图片，6 个类别各 200 张。这些图来自另一批相机实拍，光照、阴影、果面伤损和原白底棚拍图不一样。
+- 测试图片由教师单独发放，不在 Codabench 上公开下载。
+- 类别名称与原比赛完全一致。
+
+合法标签：
+
+- `fresh_apple`
+- `fresh_banana`
+- `fresh_orange`
+- `rotten_apple`
+- `rotten_banana`
+- `rotten_orange`
+
+## 怎么提交
+
+1. 向教师领取 `hard_test_images/` 和 `hard_eval_submission.csv`。
+2. 用原来的训练数据训练模型，预测全部 1200 张图。
+3. 按模板写下 `Id,Label`，共 1200 行。Id 形如 `hard_0001.jpg`。
+4. 把 CSV 打成 ZIP，在 **My Submissions** 上传。
+5. 到 Results / Leaderboard 查看 Accuracy。
+
+## 注意
+
+- 新测试的 Id 是 `hard_xxxx.jpg`，不能沿用原来的 `train_xxx.png`。
+- 上传的是预测 CSV 的 ZIP，不是图片，也不是代码。
+- 1200 个 Id 必须齐全，不能重复，Label 必须是上面 6 个英文名之一。
+- 图片来自 Sultana、Jahan、Uddin 2022 年公开数据（CC BY 4.0，doi:10.17632/bdd69gyhv8.1），仅用于本课程。</div></div><div class='section'><h3>评分规则</h3><div class='page-content'># 评分规则
+
+排行榜只看准确率：
+
+\[
+\mathrm{Accuracy}=\frac{\text{预测正确的样本数}}{1200}
+\]
+
+Accuracy 从 0 到 1，页面显示 4 位小数，从高到低排序。多次有效提交保留历史最高分（Force Best）。
+
+以下情况提交失败，没有成绩：
+
+- 缺少 `Id` 或 `Label` 列；
+- 有空标签或空 Id；
+- 少了测试 Id，或多了答案里没有的 Id；
+- Id 重复；
+- Label 不是规定的 6 个类别之一。
+
+评分按 Id 对齐，不要求行顺序和模板一致。</div></div><div class='section'><h3>数据与提交格式</h3><div class='page-content'># 数据与提交格式
+
+## 测试图片在哪里
+
+Codabench 这个比赛包**不包含图片**。请使用教师发放的文件夹：
+
+```text
+本地分发_测试图片/
+├── hard_test_images/          # 1200 张，文件名即 Id
+├── hard_eval_submission.csv   # 空模板
+└── 使用说明.txt
+```
+
+训练数据仍是原学生包里的 846 张，这里不重复提供。
+
+## CSV
+
+```csv
+Id,Label
+hard_0001.jpg,fresh_apple
+hard_0002.jpg,rotten_banana
+```
+
+- 不含表头共 1200 行；
+- Id 与模板完全一致；
+- Label 只能是 6 个英文类别；
+- UTF-8；
+- ZIP 里放这一份 CSV 即可，放在根目录或一层文件夹里都可以。</div></div>
+
+</div>
+</body>
+</html>

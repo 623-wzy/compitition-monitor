@@ -5,8 +5,8 @@
   "created_by": "philiphlundberg",
   "owner_display_name": "philiphlundberg",
   "created_when": "2026-10-01T08:34:40.806624Z",
-  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-01-1790843680/12b54e67550f/whorl_logo.png?AWSAccessKeyId=codabench-prod&Signature=4MikFTuKLwzceuRJrQD3u0AAI78%3D&Expires=1794755246",
-  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-01-1790843680/12b54e67550f/whorl_logo_icon.png?AWSAccessKeyId=codabench-prod&Signature=8LmJSOZQbbMOztsu9tvL7NFmvFs%3D&Expires=1794755246",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-01-1790843680/12b54e67550f/whorl_logo.png?AWSAccessKeyId=codabench-prod&Signature=CKTMtuwgWSLcAYrKlvAF%2BoQ1Erw%3D&Expires=1798105139",
+  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-01-1790843680/12b54e67550f/whorl_logo_icon.png?AWSAccessKeyId=codabench-prod&Signature=mtQDI0N29jA%2FHWDQd0IQuegZRcQ%3D&Expires=1798105139",
   "terms": "# Terms and Conditions\n\n1. All participants should register for this benchmark with their real names, affiliations (including department, full name of university/institute/company, country), and affiliation E-mails. Incomplete and redundant registrations will be removed without notice. Each team can have at most six people.\n\n2. All participant must provide a GitHub repository. If your method isn't possible to replicate using the repository it will be removed. \n\n3. All participants agree to make the results of the benchmark public.\n\n4. The dataset is shared under the Creative Common Attribution-ShareAlike 4.0 International License. You can read the full license in the LICENSE.md when downloading the dataset.\n\nIf the competition manager suspect cheating, the participant will be removed from the competition.",
   "pages": [
     {
@@ -47,31 +47,10 @@
           "value": "81e491d7-bbf2-408a-8eed-ee544cdc03d2",
           "key": "81e491d7-bbf2-408a-8eed-ee544cdc03d2",
           "created_when": "2026-10-01T08:34:40.695473Z",
+          "content_updated_when": null,
           "name": "Tree Whorl Detection and Stem Profile Estimation",
           "solutions": [],
           "public_datasets": [
-            {
-              "id": 1099866,
-              "created_by": "philiphlundberg",
-              "owner_display_name": "philiphlundberg",
-              "created_when": "2026-11-09T13:33:49.356939Z",
-              "name": "scoring_program_v2",
-              "type": "scoring_program",
-              "description": "",
-              "is_public": false,
-              "key": "461b0220-a7b3-4335-bd65-6ab600609bc8",
-              "value": "461b0220-a7b3-4335-bd65-6ab600609bc8",
-              "was_created_by_competition": false,
-              "in_use": [
-                {
-                  "pk": 18295,
-                  "title": "FOR-wood Competition"
-                }
-              ],
-              "competition": null,
-              "file_name": "scoring_program_v2.zip",
-              "file_size": 307118.0
-            },
             {
               "id": 1099867,
               "created_by": "philiphlundberg",
@@ -93,13 +72,35 @@
               "competition": null,
               "file_name": "reference_data_v2.zip",
               "file_size": 12914735.0
+            },
+            {
+              "id": 1119323,
+              "created_by": "philiphlundberg",
+              "owner_display_name": "philiphlundberg",
+              "created_when": "2026-11-20T08:19:45.607307Z",
+              "name": "scoring_program_v3",
+              "type": "scoring_program",
+              "description": "",
+              "is_public": false,
+              "key": "ae6c81c5-dc1b-477c-a375-16940690581d",
+              "value": "ae6c81c5-dc1b-477c-a375-16940690581d",
+              "was_created_by_competition": false,
+              "in_use": [
+                {
+                  "pk": 18295,
+                  "title": "FOR-wood Competition"
+                }
+              ],
+              "competition": null,
+              "file_name": "scoring_program_v3.zip",
+              "file_size": 307357.0
             }
           ]
         }
       ],
       "has_max_submissions": true,
-      "max_submissions_per_day": 4,
-      "max_submissions_per_person": 50,
+      "max_submissions_per_day": 1,
+      "max_submissions_per_person": 20,
       "max_submissions_scope": "participant",
       "auto_migrate_to_this_phase": false,
       "hide_output": false,
@@ -117,7 +118,7 @@
       "id": 30870,
       "index": 1,
       "start": "2027-01-01T00:00:00Z",
-      "end": "2027-01-02T00:00:00Z",
+      "end": "2027-01-31T00:00:00Z",
       "name": "Review Phase",
       "description": "The leading methods will be reviewed.",
       "status": "Next",
@@ -131,31 +132,10 @@
           "value": "81e491d7-bbf2-408a-8eed-ee544cdc03d2",
           "key": "81e491d7-bbf2-408a-8eed-ee544cdc03d2",
           "created_when": "2026-10-01T08:34:40.695473Z",
+          "content_updated_when": null,
           "name": "Tree Whorl Detection and Stem Profile Estimation",
           "solutions": [],
           "public_datasets": [
-            {
-              "id": 1099866,
-              "created_by": "philiphlundberg",
-              "owner_display_name": "philiphlundberg",
-              "created_when": "2026-11-09T13:33:49.356939Z",
-              "name": "scoring_program_v2",
-              "type": "scoring_program",
-              "description": "",
-              "is_public": false,
-              "key": "461b0220-a7b3-4335-bd65-6ab600609bc8",
-              "value": "461b0220-a7b3-4335-bd65-6ab600609bc8",
-              "was_created_by_competition": false,
-              "in_use": [
-                {
-                  "pk": 18295,
-                  "title": "FOR-wood Competition"
-                }
-              ],
-              "competition": null,
-              "file_name": "scoring_program_v2.zip",
-              "file_size": 307118.0
-            },
             {
               "id": 1099867,
               "created_by": "philiphlundberg",
@@ -177,13 +157,35 @@
               "competition": null,
               "file_name": "reference_data_v2.zip",
               "file_size": 12914735.0
+            },
+            {
+              "id": 1119323,
+              "created_by": "philiphlundberg",
+              "owner_display_name": "philiphlundberg",
+              "created_when": "2026-11-20T08:19:45.607307Z",
+              "name": "scoring_program_v3",
+              "type": "scoring_program",
+              "description": "",
+              "is_public": false,
+              "key": "ae6c81c5-dc1b-477c-a375-16940690581d",
+              "value": "ae6c81c5-dc1b-477c-a375-16940690581d",
+              "was_created_by_competition": false,
+              "in_use": [
+                {
+                  "pk": 18295,
+                  "title": "FOR-wood Competition"
+                }
+              ],
+              "competition": null,
+              "file_name": "scoring_program_v3.zip",
+              "file_size": 307357.0
             }
           ]
         }
       ],
       "has_max_submissions": true,
-      "max_submissions_per_day": 5,
-      "max_submissions_per_person": 100,
+      "max_submissions_per_day": 1,
+      "max_submissions_per_person": 1,
       "max_submissions_scope": "participant",
       "auto_migrate_to_this_phase": false,
       "hide_output": false,
@@ -310,8 +312,8 @@
     }
   ],
   "description": "Sensor and platform agnostic detection of whorls and their positions from tree point clouds as well as stem profile estimation.",
-  "participants_count": 17,
-  "submissions_count": 72,
+  "participants_count": 25,
+  "submissions_count": 171,
   "docker_image": "codalab/codalab-legacy:py39",
   "competition_type": "competition",
   "reward": "",
@@ -358,5 +360,9 @@
   },
   "make_programs_available": false,
   "make_input_data_available": false,
-  "registration_auto_approve": true
+  "registration_auto_approve": true,
+  "tags": [
+    1,
+    24
+  ]
 }
