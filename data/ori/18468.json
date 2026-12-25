@@ -5,8 +5,8 @@
   "created_by": "isab7070",
   "owner_display_name": "isab7070",
   "created_when": "2026-10-27T16:38:06.540156Z",
-  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793119086/01e743c6f40a/logo.png?AWSAccessKeyId=codabench-prod&Signature=9Xq3GhaU3D8N0mIyxpNfNgjA8gg%3D&Expires=1798105109",
-  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793119086/01e743c6f40a/logo_icon.png?AWSAccessKeyId=codabench-prod&Signature=Edngo%2BDRSPG4IQk6Ag0A1OF4bo8%3D&Expires=1798105109",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793119086/01e743c6f40a/logo.png?AWSAccessKeyId=codabench-prod&Signature=8y0tLhYY6VqY%2B2NkfsLcPMpkR5Q%3D&Expires=1798193307",
+  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793119086/01e743c6f40a/logo_icon.png?AWSAccessKeyId=codabench-prod&Signature=uNpg%2BZ04cwXsifF%2Fn5FiyMjwiCc%3D&Expires=1798193307",
   "terms": "# Terms and Conditions\n\nBy participating in this competition you agree to the following.\n\n## Consent to public release of scores\nBy submitting results, you consent to the public release of your scores on the\ncompetition website, at the SemEval-2027 workshop, and in the associated\nproceedings. Task organizers have discretion over the release and choice of\nmetrics. Inclusion of a submission's scores does not constitute endorsement.\n\n## Score validity\nOrganizers reserve the right to withhold scores for incomplete, erroneous,\ndeceptive, or rule-violating submissions.\n\n## Teams\nParticipants may be involved in only one team. Exceptions require prior\napproval from the organizers, requested before the evaluation period begins.\nEach team must use exactly one account, and team membership cannot change\nafter the evaluation period begins.\n\n## Submissions\nDuring the development phase, results are visible only to your team. During\nthe evaluation phase, only your final submission is considered official for\nranking.\n\n## Data usage\nThe ArtEmotion-28 annotations are released under CC BY 4.0 and are provided for\nscientific and research purposes. The dataset contains no personally\nidentifiable information and must not be used to identify or profile\nindividuals. The artwork images remain the property of their respective rights\nholders; this task provides source URLs and a convenience mirror and does not\nrelicense the images. Please direct interested parties to the official task\nwebsite rather than redistributing modified copies.\n\n## Disclaimer\nThe organizers and their affiliated institutions provide no warranties on\ndataset correctness or completeness, and are not liable for dataset access or\nusage.\n\n## Final ranking\nTo be included in the official task ranking you **must** submit a system\ndescription paper. Each participating team is also expected to review another\nteam's paper.",
   "pages": [
     {
@@ -320,7 +320,7 @@
   ],
   "description": "Given only an artwork image and a target language, predict the proportion of that language's annotators who respond positively. Ranked by within-painting cultural contrast: whether a system knows which cultures read the same image more positively than others.",
   "participants_count": 83,
-  "submissions_count": 189,
+  "submissions_count": 193,
   "docker_image": "codalab/codalab-legacy:py39",
   "competition_type": "competition",
   "reward": "",
