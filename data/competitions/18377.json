@@ -5,8 +5,8 @@
   "description_zh": "一个第一人称视角交互理解基准，要求模型从第一人称图像和交互查询中生成连贯的文本分析和细粒度像素级定位掩码。",
   "created_by": "yuggie",
   "created_when": "2026-10-15T07:00:56.003732Z",
-  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-15-1792047656/84bafd5e11ad/Picture_1.png?AWSAccessKeyId=codabench-prod&Signature=%2FxKX1%2B4Fd1Shh8rIJAtCWfBlqXk%3D&Expires=1798193301",
-  "participants_count": 3,
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-15-1792047656/84bafd5e11ad/Picture_1.png?AWSAccessKeyId=codabench-prod&Signature=S21m268uQBr6cgSQEW3Fo%2FkMhSI%3D&Expires=1798367235",
+  "participants_count": 4,
   "submissions_count": 3,
   "first_phase_start": null,
   "phases": [

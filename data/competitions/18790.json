@@ -1,0 +1,29 @@
+{
+  "id": 18790,
+  "title": "HEARTBEAT Track 2 · Video Test",
+  "description": "HEARTBEAT Track 2 Video Test submissions are open. Register with the email address used for your official HEARTBEAT registration. Once approved, upload your predictions under My Submissions.",
+  "description_zh": "",
+  "created_by": "zihangliu",
+  "created_when": "2026-12-02T05:13:45.611828Z",
+  "logo": null,
+  "participants_count": 27,
+  "submissions_count": 103,
+  "first_phase_start": null,
+  "phases": [
+    {
+      "id": 31729,
+      "name": "Test submissions",
+      "start": "2026-12-01T00:00:00Z",
+      "end": "2026-12-27T04:00:00Z",
+      "max_submissions_per_day": 3
+    }
+  ],
+  "pages": [
+    {
+      "index": 0,
+      "title": "Registration",
+      "content": "Test submissions are open for HEARTBEAT Track 2 Video.\n\n**Register.** Sign in to Codabench with the same email address you used for official HEARTBEAT registration. Open **My Submissions → Register** on this Test leaderboard. Organizers approve applications after matching email addresses.\n\n**Submit.** Once approved, open **My Submissions** and upload a ZIP containing a single predictions.jsonl or predictions.txt file at its root. Both filenames use UTF-8 JSON Lines. You may submit up to three times per day on this leaderboard.\n\n[Submission format and examples](https://github.com/heartbeat-challenge/HEARTBEAT_challenge_baseline/blob/main/Track%202/README.md#codabench) · [Video Dev leaderboard](https://www.codabench.org/competitions/18748/).",
+      "content_zh": ""
+    }
+  ]
+}
