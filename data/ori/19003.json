@@ -5,8 +5,8 @@
   "created_by": "ozdemirumut_metu",
   "owner_display_name": "ozdemirumut_metu",
   "created_when": "2026-12-19T14:33:11.917999Z",
-  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-19-1797690791/0f6cdf6f8883/pages/logo.png?AWSAccessKeyId=codabench-prod&Signature=waDxjaiqWvV6kVTz3aQ2e79MVO0%3D&Expires=1798367202",
-  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-19-1797690791/0f6cdf6f8883/pages/logo_icon.png?AWSAccessKeyId=codabench-prod&Signature=KvwB6OxSBifizdApvITpDngMh3I%3D&Expires=1798367202",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-19-1797690791/0f6cdf6f8883/pages/logo.png?AWSAccessKeyId=codabench-prod&Signature=Bes33GBk8rvV8qUG832xR3urn%2BU%3D&Expires=1798454574",
+  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-19-1797690791/0f6cdf6f8883/pages/logo_icon.png?AWSAccessKeyId=codabench-prod&Signature=XNfZDPLZS1%2BmH8eas6EeXbH6cTk%3D&Expires=1798454574",
   "terms": "# Terms\n\nCourse competition for CENG466 (METU). Groups of two students, one Codabench account per group; no code sharing\nbetween groups. Recovering the true regions of the test images from any outside source, or any attempt to get\naround the sandbox, is cheating.",
   "pages": [
     {
@@ -423,8 +423,8 @@
     }
   ],
   "description": "CENG466 THE3: write an image codec. The tampered region must survive bit-exactly, the rest may be lossy; the annotation of the region is imperfect. Beat the baseline.",
-  "participants_count": 3,
-  "submissions_count": 6,
+  "participants_count": 5,
+  "submissions_count": 8,
   "docker_image": "umutozdemir93/ceng466-the3:1.0",
   "competition_type": "competition",
   "reward": "",

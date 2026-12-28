@@ -1,33 +1,4 @@
 {
-  "18790": {
-    "id": 18790,
-    "title": "HEARTBEAT Track 2 · Video Test",
-    "description": "HEARTBEAT Track 2 Video Test submissions are open. Register with the email address used for your official HEARTBEAT registration. Once approved, upload your predictions under My Submissions.",
-    "description_zh": "",
-    "created_by": "zihangliu",
-    "created_when": "2026-12-02T05:13:45.611828Z",
-    "logo": null,
-    "participants_count": 27,
-    "submissions_count": 103,
-    "first_phase_start": null,
-    "phases": [
-      {
-        "id": 31729,
-        "name": "Test submissions",
-        "start": "2026-12-01T00:00:00Z",
-        "end": "2026-12-27T04:00:00Z",
-        "max_submissions_per_day": 3
-      }
-    ],
-    "pages": [
-      {
-        "index": 0,
-        "title": "Registration",
-        "content": "Test submissions are open for HEARTBEAT Track 2 Video.\n\n**Register.** Sign in to Codabench with the same email address you used for official HEARTBEAT registration. Open **My Submissions → Register** on this Test leaderboard. Organizers approve applications after matching email addresses.\n\n**Submit.** Once approved, open **My Submissions** and upload a ZIP containing a single predictions.jsonl or predictions.txt file at its root. Both filenames use UTF-8 JSON Lines. You may submit up to three times per day on this leaderboard.\n\n[Submission format and examples](https://github.com/heartbeat-challenge/HEARTBEAT_challenge_baseline/blob/main/Track%202/README.md#codabench) · [Video Dev leaderboard](https://www.codabench.org/competitions/18748/).",
-        "content_zh": ""
-      }
-    ]
-  },
   "18798": {
     "id": 18798,
     "title": "[CS419][24A] Final Project - Composed Image Retrieval",
@@ -35,9 +6,9 @@
     "description_zh": null,
     "created_by": "trnthienphc2003",
     "created_when": "2026-12-03T03:13:12.779927Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-03-1796267592/54631de48d98/b63d679e-8e33-499e-bf87-42dee00dc3a.jpg?AWSAccessKeyId=codabench-prod&Signature=xxlJp3RZDr9YHZqSmz9YidvK6os%3D&Expires=1798367202",
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-03-1796267592/54631de48d98/b63d679e-8e33-499e-bf87-42dee00dc3a.jpg?AWSAccessKeyId=codabench-prod&Signature=%2FClRz30BOpi%2F6lbQiICt%2B0CFojc%3D&Expires=1798454576",
     "participants_count": 20,
-    "submissions_count": 308,
+    "submissions_count": 341,
     "first_phase_start": null,
     "phases": [
       {
@@ -71,7 +42,7 @@
     "description_zh": "一个第一人称视角交互理解基准，要求模型从第一人称图像和交互查询中生成连贯的文本分析和细粒度像素级定位掩码。",
     "created_by": "yuggie",
     "created_when": "2026-10-15T07:00:56.003732Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-15-1792047656/84bafd5e11ad/Picture_1.png?AWSAccessKeyId=codabench-prod&Signature=S21m268uQBr6cgSQEW3Fo%2FkMhSI%3D&Expires=1798367235",
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-15-1792047656/84bafd5e11ad/Picture_1.png?AWSAccessKeyId=codabench-prod&Signature=pZSUhEKwLz%2BGQR4Yzb5c%2FBsR43g%3D&Expires=1798454590",
     "participants_count": 4,
     "submissions_count": 3,
     "first_phase_start": null,
@@ -106,7 +77,7 @@
     "description_zh": "CT影像中的泛癌分割：RECIST-to-3D",
     "created_by": "junma",
     "created_when": "2026-07-23T23:48:29.876032Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-07-23-1784850509/a8c79d87015f/logo-pan-cancer.png?AWSAccessKeyId=codabench-prod&Signature=EJOilmWx2ReC6%2F4bKQ2iNIJiqzc%3D&Expires=1798367291",
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-07-23-1784850509/a8c79d87015f/logo-pan-cancer.png?AWSAccessKeyId=codabench-prod&Signature=UcSNluSvdY97QafD%2BUN2EktUVsw%3D&Expires=1798454610",
     "participants_count": 26,
     "submissions_count": 117,
     "first_phase_start": null,
@@ -165,7 +136,7 @@
     "description_zh": "一个每类20张训练图像和5张测试图像的迷你MNIST挑战。",
     "created_by": "njuwallspider",
     "created_when": "2026-05-30T09:06:38.492134Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-05-30-1780131998/18c01880de0c/logo.png?AWSAccessKeyId=codabench-prod&Signature=Wd92MNamzpYQUBfQsiM7xSC4SxM%3D&Expires=1798367392",
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-05-30-1780131998/18c01880de0c/logo.png?AWSAccessKeyId=codabench-prod&Signature=oqotG8xWo9nb8uF9jdJg%2FzsZNTs%3D&Expires=1798454639",
     "participants_count": 6,
     "submissions_count": 17,
     "first_phase_start": null,
@@ -200,7 +171,7 @@
     "description_zh": null,
     "created_by": "yi_wang",
     "created_when": "2026-01-18T12:37:00.098380Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-01-18-1768739820/5c3c3fc18e26/logo.png?AWSAccessKeyId=codabench-prod&Signature=%2B7%2BbPyXe9vRspiNsBLDDzmXIz5c%3D&Expires=1798367624",
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-01-18-1768739820/5c3c3fc18e26/logo.png?AWSAccessKeyId=codabench-prod&Signature=lMLxVEiI%2BtqHBfeUbp3lsJ2SXVA%3D&Expires=1798454739",
     "participants_count": 102,
     "submissions_count": 664,
     "first_phase_start": null,
@@ -248,7 +219,7 @@
     "description_zh": null,
     "created_by": "yi_wang",
     "created_when": "2026-01-18T11:54:22.128818Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-01-18-1768737262/c0eaaa3d0732/logo.png?AWSAccessKeyId=codabench-prod&Signature=uVdjuqY%2FuaXYkL%2B7%2FH3cjOHVazU%3D&Expires=1798367625",
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-01-18-1768737262/c0eaaa3d0732/logo.png?AWSAccessKeyId=codabench-prod&Signature=wwp7Ma50lBh7NhFLuc7A4tB4GdY%3D&Expires=1798454740",
     "participants_count": 102,
     "submissions_count": 278,
     "first_phase_start": null,
@@ -296,9 +267,9 @@
     "description_zh": "CENG466 THE3：编写图像编解码器。被篡改区域必须逐比特精确保留，其余部分可有损压缩；区域标注不完美。击败基准。",
     "created_by": "ozdemirumut_metu",
     "created_when": "2026-12-19T14:33:11.917999Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-19-1797690791/0f6cdf6f8883/pages/logo.png?AWSAccessKeyId=codabench-prod&Signature=waDxjaiqWvV6kVTz3aQ2e79MVO0%3D&Expires=1798367202",
-    "participants_count": 3,
-    "submissions_count": 6,
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-19-1797690791/0f6cdf6f8883/pages/logo.png?AWSAccessKeyId=codabench-prod&Signature=Bes33GBk8rvV8qUG832xR3urn%2BU%3D&Expires=1798454574",
+    "participants_count": 5,
+    "submissions_count": 8,
     "first_phase_start": null,
     "phases": [
       {
@@ -350,9 +321,9 @@
     "description_zh": "仅给定一幅艺术品图像和一种目标语言，预测该语言标注者中给出积极回应的比例。按画作内部文化对比度排序：系统是否能识别哪些文化对同一图像的解读比其他文化更为积极。",
     "created_by": "isab7070",
     "created_when": "2026-10-27T16:38:06.540156Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793119086/01e743c6f40a/logo.png?AWSAccessKeyId=codabench-prod&Signature=%2BG7hCinM9ODPYzQom2DmjIZdlFs%3D&Expires=1798367217",
-    "participants_count": 88,
-    "submissions_count": 218,
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793119086/01e743c6f40a/logo.png?AWSAccessKeyId=codabench-prod&Signature=7nJyVbUi9ocBg2R8CCuysriVNaw%3D&Expires=1798454592",
+    "participants_count": 90,
+    "submissions_count": 223,
     "first_phase_start": null,
     "phases": [
       {
@@ -404,7 +375,7 @@
     "description_zh": "参赛选手在本地训练模型，只上传最终预测 CSV；Codabench 使用隐藏测试标签自动计算 Accuracy 并排名。",
     "created_by": "junfengyang",
     "created_when": "2026-12-01T07:54:26.574802Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-01-1796111666/7851ba4e941f/logo.png?AWSAccessKeyId=codabench-prod&Signature=tRNUfHJ%2BawA2bq5icxLhGX%2BxVe4%3D&Expires=1798367204",
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-01-1796111666/7851ba4e941f/logo.png?AWSAccessKeyId=codabench-prod&Signature=qH3kCyB5PnvNSv4cZ5Zu4LL0Jxg%3D&Expires=1798454576",
     "participants_count": 84,
     "submissions_count": 209,
     "first_phase_start": null,
@@ -445,7 +416,7 @@
     "description_zh": "训练集不变。测试改为另一来源的实拍水果图，选手只上传预测 CSV，Codabench 计算 Accuracy。",
     "created_by": "junfengyang",
     "created_when": "2026-12-08T13:38:40.611824Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-08-1796737120/57973b96a86a/logo.png?AWSAccessKeyId=codabench-prod&Signature=%2BJXYH5eVjRBmIMz8%2FefA1eegJ9M%3D&Expires=1798367202",
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-08-1796737120/57973b96a86a/logo.png?AWSAccessKeyId=codabench-prod&Signature=c6turtLu36K6nelAIm6Y3cTnATs%3D&Expires=1798454585",
     "participants_count": 82,
     "submissions_count": 483,
     "first_phase_start": null,
@@ -479,65 +450,6 @@
       }
     ]
   },
-  "18461": {
-    "id": 18461,
-    "title": "SemEval 2027 Task 8 - StereoQueerEval: Subtask A - Stereotype Detection",
-    "description": "StereoQueerEval: Identification of Stereotypes and Hate Speech Targeting the LGBTQIA+ Community",
-    "description_zh": "StereoQueerEval：识别针对LGBTQIA+群体的刻板印象与仇恨言论",
-    "created_by": "stereoqueereval",
-    "created_when": "2026-10-27T13:14:02.331216Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793106842/d0915380bb4d/stereoqueereval-marchio-nero.png?AWSAccessKeyId=codabench-prod&Signature=atCguuy8bL%2FdDFipZFm8prV7bqg%3D&Expires=1798367225",
-    "participants_count": 101,
-    "submissions_count": 0,
-    "first_phase_start": null,
-    "phases": [
-      {
-        "id": 31121,
-        "name": "TEST",
-        "start": "2027-01-10T11:00:00Z",
-        "end": "2027-01-31T10:59:00Z",
-        "max_submissions_per_day": 10
-      }
-    ],
-    "pages": [
-      {
-        "index": 0,
-        "title": "Overview",
-        "content": "# 🏳️‍🌈 SemEval 2027 Task 8\n\n## StereoQueerEval: Identification of Stereotypes and Hate Speech Targeting the LGBTQIA+ Community\n\nWelcome to  StereoQueerEval, the first shared task on Identification of Stereotypes and Hate Speech Targeting the LGBTQIA+  Community at SemEval 2027.\n\nThe StereoQueerEval shared task focuses on the identification of stereotypes and hate speech targeting people belonging to the LGBTQIA+ community in online discourse. The task is based on comments collected from YouTube. Importantly, the comment should be interpreted together with the corresponding video title and description, which provide contextual information that may be necessary to determine whether a comment contains a stereotype or hateful content.\n\nThe data cover four languages:\n\n* **English (EN)**\n* **Italian (IT)**\n* **Dutch (NL)**\n* **Persian (FA)** *(development and test sets only)*\n\nFor each language, comments were collected from selected news and media channels using a set of LGBTQIA+-related keywords. The keywords were manually translated and culturally adapted for each language. Each instance consists of three textual fields:\n\n* `yt_title`: the title of the YouTube video;\n* `yt_description`: the description of the video;\n* `yt_comment`: the user-generated YouTube comment.\n\n⚠️ **Important:** Titles, descriptions and comments may contain newlines (`\"\\n\"`) inside quoted fields. We recommend reading the files with a proper TSV parser.\n\n## All Subtasks\n\n[Subtask A](https://www.codabench.org/competitions/18461/)  \n[Subtask B](https://www.codabench.org/competitions/18462/)  \n[Subtask C](https://www.codabench.org/competitions/18463/)  \n\n[Task Webpage](https://stereoqueereval.github.io/)  \n[GitHub Repository](https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027)\n\n\n## Subtask A – Stereotype Detection\n\nParticipants must determine whether a YouTube comment contains a stereotype targeting the LGBTQIA+ community. This is a binary classification task.\n\nThe following two labels are used:\n\n- **yes**: the comment contains a stereotype targeting LGBTQIA+ people;\n- **no**: the comment does not contain such a stereotype.\n\nA stereotype is understood as a generalized, oversimplified, or fixed belief about a group of people. In this task, the focus is on stereotypes targeting people belonging to the LGBTQIA+ community.\n\n\n## Evaluation\n\nThe primary evaluation metric for the shared task is the **macro-averaged F1-score**.\n\nFor Subtask A, performance is evaluated using macro-averaged F1 over the two stereotype classes (yes / no).\n\nThe official score is:\n\n$$\n\\mathrm{Macro\\text{-}F1} =\n\\frac{F1_{\\text{yes}} + F1_{\\text{no}}}{2}\n$$",
-        "content_zh": "# 🏳️‍🌈 SemEval 2027 任务 8\n\n## StereoQueerEval：识别针对 LGBTQIA+ 社区的刻板印象与仇恨言论\n\n欢迎来到 StereoQueerEval，这是 SemEval 2027 上首个专注于识别针对 LGBTQIA+ 社区的刻板印象与仇恨言论的共享任务。\n\nStereoQueerEval 共享任务聚焦于识别网络言论中针对 LGBTQIA+ 群体的刻板印象与仇恨言论。该任务基于从 YouTube 收集的评论。重要的是，评论需要结合相应的视频标题和描述进行理解，这些上下文信息对于判断评论是否包含刻板印象或仇恨内容至关重要。\n\n数据涵盖四种语言：\n\n* **英语 (EN)**\n* **意大利语 (IT)**\n* **荷兰语 (NL)**\n* **波斯语 (FA)** *(仅开发集和测试集)*\n\n针对每种语言，我们使用一组与 LGBTQIA+ 相关的关键词，从选定的新闻和媒体频道收集了评论。这些关键词经过人工翻译，并针对各语言进行了文化适配。每个样本包含三个文本字段：\n\n* `yt_title`：YouTube 视频的标题；\n* `yt_description`：视频的描述；\n* `yt_comment`：用户生成的 YouTube 评论。\n\n⚠️ **重要提示：** 标题、描述和评论可能包含引号字段内的换行符（`\"\\n\"`）。建议使用适当的 TSV 解析器读取文件。\n\n## 所有子任务\n\n[子任务 A](https://www.codabench.org/competitions/18461/)  \n[子任务 B](https://www.codabench.org/competitions/18462/)  \n[子任务 C](https://www.codabench.org/competitions/18463/)  \n\n[任务网页](https://stereoqueereval.github.io/)  \n[GitHub 仓库](https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027)\n\n\n## 子任务 A – 刻板印象检测\n\n参与者需要判断 YouTube 评论是否包含针对 LGBTQIA+ 社区的刻板印象。这是一个二元分类任务。\n\n使用以下两个标签：\n\n- **yes**：评论包含针对 LGBTQIA+ 群体的刻板印象；\n- **no**：评论不包含此类刻板印象。\n\n刻板印象被理解为对某一群体的泛化、过度简化或固化的看法。本任务重点关注针对 LGBTQIA+ 群体的刻板印象。\n\n\n## 评估\n\n该共享任务的主要评估指标是**宏平均 F1 分数**。\n\n对于子任务 A，性能通过两个刻板印象类别（yes / no）上的宏平均 F1 进行评估。\n\n官方分数为：\n\n$$\n\\mathrm{Macro\\text{-}F1} =\n\\frac{F1_{\\text{yes}} + F1_{\\text{no}}}{2}\n$$"
-      },
-      {
-        "index": 1,
-        "title": "How to Participate",
-        "content": "## How to Participate\n\nIf you would like to take part in the Identification of Stereotypes and Hate Speech Targeting the LGBTQIA+ Community (StereoQueerEval) at SemEval 2027 shared task and obtain the data:\n\n### 1. Register\n\nTeam Registration and Submission Guidelines:\n\n1. **Individual Registration:** Each team member must register individually on Codabench using their organization email address.\n\n2. **Team Creation:** Each team must designate one team leader. The team leader is responsible for creating the organization on Codabench and inviting all other team members. The team leader must be assigned the **Manager** role. All other team members must be assigned the **Member** role (not Participant).\n\n3. **Organization Name:** The Codabench organization name must match **exactly** the team name registered in the Google Form.\n\n4. **Team Submissions:** All submissions must be made using the **team leader’s Codabench account**, on behalf of the team’s organization, and under the registered team name. No other team member is authorized to submit using their own account.\n\n5. **One Submission Account per Team:** Each team must use exactly one submission account, which must belong to the designated team leader.\n\n6. **Fixed Team Membership:** Team membership must remain unchanged once the evaluation period begins. No members may be added, removed, or transferred between teams after this point.\n\n7. **One Team per Participant:** Each participant may belong to only one team. Any exception must be requested from and explicitly approved by the organizers **before the evaluation phase begins**.\n\n\n### 2. Choose Your Subtask\n\nDecide which subtask(s) you want to participate in:\n\n- Subtask A\n- Subtask B\n- Subtask C\n\nYou may participate in one, two, or all three subtasks.\n\n### 3. Download the Data\n\nPlease complete the [**Data Usage Agreement**](https://docs.google.com/forms/d/e/1FAIpQLSdhFf10vC6pQk5n4l7vFwHwTS2CIecfHCcDKOkhnvdhHAglHw/viewform). You will be added to the Google Group within 24 hours and will receive the password for the data ZIP archive. Then, download the data from [**GitHub**](https://github.com/StereoQueerEval/StereoQueerEval_Shared_Task), together with the guidelines.\n\n\n### 4. Submit Your System\n\nSubmit your predictions through the Codabench platform and wait for your submission to be processed. You can check whether it was successful or encountered an error. If needed, consult the error log and fix any issues with your submission. The results will **not be immediately visible**. Scores will be made available after the evaluation period concludes.",
-        "content_zh": "## 如何参与\n\n如果您希望参加针对LGBTQIA+群体的刻板印象和仇恨言论识别（StereoQueerEval）SemEval 2027共享任务并获取数据：\n\n### 1. 注册\n\n团队注册与提交指南：\n\n1. **个人注册：** 每位团队成员必须使用其机构邮箱地址在Codabench上单独注册。\n\n2. **团队创建：** 每个团队必须指定一名团队负责人。团队负责人负责在Codabench上创建组织并邀请其他所有团队成员。团队负责人必须被分配**管理员（Manager）**角色。所有其他团队成员必须被分配**成员（Member）**角色（而非参与者）。\n\n3. **组织名称：** Codabench上的组织名称必须与在Google表单中注册的团队名称**完全一致**。\n\n4. **团队提交：** 所有提交必须使用**团队负责人的Codabench账户**进行，代表团队的组织，并在注册的团队名称下提交。其他任何团队成员无权使用自己的账户提交。\n\n5. **每队一个提交账户：** 每个团队必须使用且仅使用一个提交账户，该账户必须属于指定的团队负责人。\n\n6. **固定团队成员：** 一旦评估期开始，团队成员必须保持不变。在此之后，不得添加、删除或在团队之间转移成员。\n\n7. **每人一队：** 每位参与者只能属于一个团队。任何例外情况必须在**评估阶段开始之前**向组织者申请并获得明确批准。\n\n### 2. 选择子任务\n\n决定您要参与哪些子任务：\n\n- 子任务A\n- 子任务B\n- 子任务C\n\n您可以参与一个、两个或全部三个子任务。\n\n### 3. 下载数据\n\n请填写[**数据使用协议**](https://docs.google.com/forms/d/e/1FAIpQLSdhFf10vC6pQk5n4l7vFwHwTS2CIecfHCcDKOkhnvdhHAglHw/viewform)。您将在24小时内被添加到Google群组，并收到数据ZIP压缩包的密码。随后，请从[**GitHub**](https://github.com/StereoQueerEval/StereoQueerEval_Shared_Task)下载数据及相关指南。\n\n### 4. 提交系统\n\n通过Codabench平台提交您的预测结果，并等待提交处理完成。您可以检查提交是否成功或是否遇到错误。如有需要，请查阅错误日志并修复提交中的任何问题。结果**不会立即显示**。分数将在评估期结束后公布。"
-      },
-      {
-        "index": 2,
-        "title": "Important Dates",
-        "content": "# Important Dates\n\n| Date | Event |\n|---|---|\n| ~~18 Sep 2026~~ | ~~Training data available (training period starts)~~ |\n| ~~07 Oct 2026~~ | ~~Development data (Persian) available~~ |\n| ~~27 Oct 2026~~ | ~~Codabench platform launched~~ |\n| 10 Jan 2027 | Test data (EN + IT + NL + FA) available + evaluation period starts |\n| 31 Jan 2027 | Evaluation period ends |\n| Feb 2027 | Paper submission due |\n| Mar 2027 | Notification to authors |\n| Apr 2027 | Camera-ready due |\n| Summer 2027 | SemEval 2027 Workshop (co-located with *CL conference) |\n\n## Task Phases and Timeline\n\nThe task consists of a single evaluation phase. Below is an overview of the phase and its timeline.\n\n### Evaluation Phase\n\n**Timeline:** 10 January 2027 – 31 January 2027\n\n- Test data (without gold labels) will be released for this phase.\n- Participants will submit their predictions on the test data.\n- Leaderboard: Disabled during this phase. Results will be made available after the evaluation period ends.\n- Submission Limit: Up to 100 submissions allowed.\n\n\n### Paper Submission\n\n**Timeline:** February 2027\n\n- Teams can submit system description papers describing their approaches, experiments, and results.\n- Papers will be reviewed according to the SemEval 2027 publication process.\n\n### Workshop\n\n**Timeline:** Summer 2027\n\n- Presentation of results and discussion of findings at the SemEval 2027 Workshop, co-located with the *CL conference.\n\n> ⚠️ **Important:** To be included in the official task ranking, participants must submit a system description paper by the paper submission deadline in February 2027.",
-        "content_zh": "# 重要日期\n\n| 日期 | 事件 |\n|---|---|\n| ~~2026年9月18日~~ | ~~训练数据发布（训练阶段开始）~~ |\n| ~~2026年10月7日~~ | ~~开发数据（波斯语）发布~~ |\n| ~~2026年10月27日~~ | ~~Codabench平台上线~~ |\n| 2027年1月10日 | 测试数据（英语、意大利语、荷兰语、波斯语）发布 + 评估阶段开始 |\n| 2027年1月31日 | 评估阶段结束 |\n| 2027年2月 | 论文提交截止 |\n| 2027年3月 | 通知作者 |\n| 2027年4月 | 最终稿提交截止 |\n| 2027年夏季 | SemEval 2027研讨会（与*CL会议联合举办） |\n\n## 任务阶段与时间安排\n\n本任务包含单个评估阶段。以下是该阶段及其时间安排的概述。\n\n### 评估阶段\n\n**时间安排：** 2027年1月10日 – 2027年1月31日\n\n- 本阶段将发布测试数据（不含黄金标签）。\n- 参与者将提交对测试数据的预测结果。\n- 排行榜：本阶段关闭。评估阶段结束后将公布结果。\n- 提交限制：最多允许100次提交。\n\n### 论文提交\n\n**时间安排：** 2027年2月\n\n- 各团队可以提交系统描述论文，介绍其方法、实验和结果。\n- 论文将按照SemEval 2027的出版流程进行评审。\n\n### 研讨会\n\n**时间安排：** 2027年夏季\n\n- 在SemEval 2027研讨会上展示结果并讨论研究发现，该研讨会与*CL会议联合举办。\n\n> ⚠️ **重要提示：** 要纳入官方任务排名，参与者必须在2027年2月的论文提交截止日期前提交系统描述论文。"
-      },
-      {
-        "index": 3,
-        "title": "Submission Instructions",
-        "content": "## Submission Format\n\nParticipants must submit predictions for the test instances on the dedicated Codabench website, which will be online in October 2026. There will be a separate submission for each subtask.\n\nThe submission must contain the identifier of each test instance and the corresponding prediction. The test instance identifiers must be copied **exactly** from the provided test file.\n\n> ⚠️ **Important:** The text of the comment, video title, or video description must **not** be included in the prediction file.\n\n### Submission for Subtask A\n\nFor Subtask A, each line must contain:\n```text\nStereoQueerEval_id    stereotype\n```\n\nwhere `stereotype` must be either `yes` or `no`.\n\nFor example:\n```text\nEN_0001    yes\nEN_0002    no\nEN_0003    no\nEN_0004    yes\n```\n\n### General Submission Requirements\n\n- Prediction files must contain one prediction for every required test instance.\n- The first line of the prediction files must be the headers.\n- `StereoQueerEval_id` must exactly match the identifier in the test set.\n- Do not modify or reorder the identifiers.\n- Do not include comments, video titles, or video descriptions in the submission.\n- Label strings must exactly match the labels defined in the task guidelines.\n\n### Submission Package\n\nWhen submitting your predictions on the Codabench subtask page:\n\n- Submit your predictions as a **single ZIP file** containing only the prediction files.\n- Name each prediction file using the format `pred_[lang].tsv`, where `[lang]` is the corresponding language code.\n- Each prediction file must be tab-separated (TSV).\n- If submitting predictions for multiple languages, include **one prediction file per language** and ensure that each file follows the required naming convention.\n\nFor example, a submission containing predictions for multiple languages in Subtask A should have the following structure:\n\n```text\nsubtask_1.zip\n├── pred_EN.tsv\n├── pred_IT.tsv\n└── pred_NL.tsv\n```\n\n### Important Instructions for Submitting Predictions on Codabench\n\nTo ensure that all your scores remain visible on the leaderboard, please follow these guidelines:\n\n1. New submissions overwrite previous scores\n\n   Each new submission will overwrite your previous scores on the leaderboard.\n\n   If your new submission does not include predictions for a language you submitted previously, the score for that language will be overwritten and displayed as `n/a`.\n\n Example: If you submit predictions for English, the English score will appear on the leaderboard. However, if your next submission contains predictions for Italian and Dutch but does not include `pred_EN.tsv`, the previous English score will be replaced by `n/a`.\n\n2. Include all languages in every submission\n\n   To ensure that all your scores remain visible on the leaderboard, always include prediction files for every language you want to appear on the leaderboard in each submission, even if you have already submitted predictions for those languages in an earlier submission.\n\n> ⚠️ **Important:** Before submitting, double-check that your submission folder contains prediction files for **all languages** you want to be evaluated and displayed on the leaderboard.\n\n### Additional Resources\n\nFor sample submission files and additional information, please visit the [StereoQueerEval GitHub repository](https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027).",
-        "content_zh": "## 提交格式\n\n参赛者必须在专用的 Codabench 网站上提交对测试样本的预测结果，该网站将于2026年10月上线。每个子任务需要单独提交。\n\n提交内容必须包含每个测试样本的标识符及其对应的预测结果。测试样本标识符必须从提供的测试文件中**准确**复制。\n\n> ⚠️ **重要提示：** 预测文件中**不得**包含评论文本、视频标题或视频描述。\n\n### 子任务 A 的提交\n\n对于子任务 A，每行必须包含：\n```text\nStereoQueerEval_id    stereotype\n```\n\n其中 `stereotype` 必须是 `yes` 或 `no`。\n\n例如：\n```text\nEN_0001    yes\nEN_0002    no\nEN_0003    no\nEN_0004    yes\n```\n\n### 通用提交要求\n\n- 预测文件必须为每个必需的测试样本包含一条预测结果。\n- 预测文件的第一行必须是表头。\n- `StereoQueerEval_id` 必须与测试集中的标识符完全匹配。\n- 不得修改或重新排序标识符。\n- 提交内容中不得包含评论、视频标题或视频描述。\n- 标签字符串必须与任务指南中定义的标签完全一致。\n\n### 提交包\n\n在 Codabench 子任务页面提交预测结果时：\n\n- 将预测结果提交为仅包含预测文件的**单个 ZIP 文件**。\n- 每个预测文件的命名格式为 `pred_[lang].tsv`，其中 `[lang]` 为对应的语言代码。\n- 每个预测文件必须为制表符分隔格式（TSV）。\n- 如果提交多种语言的预测结果，需为**每种语言包含一个预测文件**，并确保每个文件遵循要求的命名规范。\n\n例如，包含子任务 A 多语言预测结果的提交应具有以下结构：\n\n```text\nsubtask_1.zip\n├── pred_EN.tsv\n├── pred_IT.tsv\n└── pred_NL.tsv\n```\n\n### 在 Codabench 上提交预测的重要说明\n\n为确保您的所有分数在排行榜上保持可见，请遵循以下指南：\n\n1. 新提交会覆盖之前的分数\n\n   每次新提交都会覆盖您在排行榜上的先前分数。\n\n   如果新提交不包含您之前提交过的某种语言的预测结果，该语言的分数将被覆盖并显示为 `n/a`。\n\n   示例：如果您提交了英语预测结果，英语分数将显示在排行榜上。但是，如果您的下一次提交包含意大利语和荷兰语的预测结果但不包含 `pred_EN.tsv`，则之前的英语分数将被替换为 `n/a`。\n\n2. 每次提交都需包含所有语言\n\n   为确保您的所有分数在排行榜上保持可见，每次提交时都必须包含您希望在排行榜上显示的所有语言的预测文件，即使您已在之前的提交中提交过这些语言的预测结果。\n\n> ⚠️ **重要提示：** 提交前，请仔细检查您的提交文件夹是否包含您希望被评估并显示在排行榜上的**所有语言**的预测文件。\n\n### 其他资源\n\n有关示例提交文件和更多信息，请访问 [StereoQueerEval GitHub 仓库](https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027)。"
-      },
-      {
-        "index": 4,
-        "title": "Communication",
-        "content": "# Communication\n\nHave a question, want to discuss the task, or need help getting started? Here are the main ways to get in touch with the StereoQueerEval community and organizers: \n**[Subscribe to our Google Group](https://docs.google.com/forms/d/1YrHwCmxqvu63d97JsEW8-BkfXR0U6OBPfuY76gdrxjs/edit)**\n\n### Contact the Organizers\n\nYou can also reach out to the StereoQueerEval organizers directly:\n\n**[stereoqueereval@gmail.com](mailto:stereoqueereval@gmail.com)**",
-        "content_zh": "联系方式\n\n如有疑问、想讨论任务，或需要入门帮助？以下是与StereoQueerEval社区和组织者联系的主要方式：\n**[订阅我们的Google Group](https://docs.google.com/forms/d/1YrHwCmxqvu63d97JsEW8-BkfXR0U6OBPfuY76gdrxjs/edit)**\n\n### 联系组织者\n\n您也可以直接联系StereoQueerEval组织者：\n**[stereoqueereval@gmail.com](mailto:stereoqueereval@gmail.com)**"
-      },
-      {
-        "index": 5,
-        "title": "Organizers",
-        "content": "## Task Organizers\n\nMeet the organizers of the StereoQueerEval Shared Task:\n\n| **Organizer** | **Affiliation** | **Contact** |\n|:---|:---:|:---:|\n| **Alessandra Teresa Cignarella** | Ghent University (Belgium) | [🔗](https://alessandrateresacignarella.github.io/) |\n| **Marta Marchiori Manerba** | University of Turin (Italy) | [🔗](https://martamarchiori.github.io/) |\n| **Marzieh Abdolmaleki** | Ghent University (Belgium) | [🔗](https://lt3.ugent.be/people/marzieh-abdolmaleki/) |\n| **Greta Damo** | Université Côte d’Azur (France) | [🔗](https://grexit-d.github.io/damo.greta.github.io/) |\n| **Els Lefever** | Ghent University (Belgium) | [🔗](https://research.flw.ugent.be/en/els.lefever/) |\n| **Debora Nozza** | Bocconi University (Italy) | [🔗](https://www.deboranozza.com/) |",
-        "content_zh": "## 任务组织者\n\n认识StereoQueerEval共享任务的组织者：\n\n| **组织者** | **所属机构** | **联系方式** |\n|:---|:---:|:---:|\n| **Alessandra Teresa Cignarella** | 根特大学（比利时） | [🔗](https://alessandrateresacignarella.github.io/) |\n| **Marta Marchiori Manerba** | 都灵大学（意大利） | [🔗](https://martamarchiori.github.io/) |\n| **Marzieh Abdolmaleki** | 根特大学（比利时） | [🔗](https://lt3.ugent.be/people/marzieh-abdolmaleki/) |\n| **Greta Damo** | 蔚蓝海岸大学（法国） | [🔗](https://grexit-d.github.io/damo.greta.github.io/) |\n| **Els Lefever** | 根特大学（比利时） | [🔗](https://research.flw.ugent.be/en/els.lefever/) |\n| **Debora Nozza** | 博科尼大学（意大利） | [🔗](https://www.deboranozza.com/) |"
-      }
-    ]
-  },
   "18463": {
     "id": 18463,
     "title": "SemEval 2027 Task 8 - StereoQueerEval: Subtask C - Target & Identity Identification",
@@ -545,7 +457,7 @@
     "description_zh": "StereoQueerEval：识别针对LGBTQIA+群体的刻板印象与仇恨言论",
     "created_by": "stereoqueereval",
     "created_when": "2026-10-27T13:17:49.417775Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793107069/921465a0a668/stereoqueereval-marchio-nero.png?AWSAccessKeyId=codabench-prod&Signature=EiniaUl6ZW0u6rp3%2B1jOVgbg4F8%3D&Expires=1798367231",
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793107069/921465a0a668/stereoqueereval-marchio-nero.png?AWSAccessKeyId=codabench-prod&Signature=aFF8XX3XeTeqSJTcs9jlRreX%2F0o%3D&Expires=1798454587",
     "participants_count": 68,
     "submissions_count": 0,
     "first_phase_start": null,
@@ -597,6 +509,113 @@
       }
     ]
   },
+  "18461": {
+    "id": 18461,
+    "title": "SemEval 2027 Task 8 - StereoQueerEval: Subtask A - Stereotype Detection",
+    "description": "StereoQueerEval: Identification of Stereotypes and Hate Speech Targeting the LGBTQIA+ Community",
+    "description_zh": "StereoQueerEval：识别针对LGBTQIA+群体的刻板印象与仇恨言论",
+    "created_by": "stereoqueereval",
+    "created_when": "2026-10-27T13:14:02.331216Z",
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793106842/d0915380bb4d/stereoqueereval-marchio-nero.png?AWSAccessKeyId=codabench-prod&Signature=mnUbY6IXLDfQQB%2BIzID9oUpQROE%3D&Expires=1798454588",
+    "participants_count": 101,
+    "submissions_count": 0,
+    "first_phase_start": null,
+    "phases": [
+      {
+        "id": 31121,
+        "name": "TEST",
+        "start": "2027-01-10T11:00:00Z",
+        "end": "2027-01-31T10:59:00Z",
+        "max_submissions_per_day": 10
+      }
+    ],
+    "pages": [
+      {
+        "index": 0,
+        "title": "Overview",
+        "content": "# 🏳️‍🌈 SemEval 2027 Task 8\n\n## StereoQueerEval: Identification of Stereotypes and Hate Speech Targeting the LGBTQIA+ Community\n\nWelcome to  StereoQueerEval, the first shared task on Identification of Stereotypes and Hate Speech Targeting the LGBTQIA+  Community at SemEval 2027.\n\nThe StereoQueerEval shared task focuses on the identification of stereotypes and hate speech targeting people belonging to the LGBTQIA+ community in online discourse. The task is based on comments collected from YouTube. Importantly, the comment should be interpreted together with the corresponding video title and description, which provide contextual information that may be necessary to determine whether a comment contains a stereotype or hateful content.\n\nThe data cover four languages:\n\n* **English (EN)**\n* **Italian (IT)**\n* **Dutch (NL)**\n* **Persian (FA)** *(development and test sets only)*\n\nFor each language, comments were collected from selected news and media channels using a set of LGBTQIA+-related keywords. The keywords were manually translated and culturally adapted for each language. Each instance consists of three textual fields:\n\n* `yt_title`: the title of the YouTube video;\n* `yt_description`: the description of the video;\n* `yt_comment`: the user-generated YouTube comment.\n\n⚠️ **Important:** Titles, descriptions and comments may contain newlines (`\"\\n\"`) inside quoted fields. We recommend reading the files with a proper TSV parser.\n\n## All Subtasks\n\n[Subtask A](https://www.codabench.org/competitions/18461/)  \n[Subtask B](https://www.codabench.org/competitions/18462/)  \n[Subtask C](https://www.codabench.org/competitions/18463/)  \n\n[Task Webpage](https://stereoqueereval.github.io/)  \n[GitHub Repository](https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027)\n\n\n## Subtask A – Stereotype Detection\n\nParticipants must determine whether a YouTube comment contains a stereotype targeting the LGBTQIA+ community. This is a binary classification task.\n\nThe following two labels are used:\n\n- **yes**: the comment contains a stereotype targeting LGBTQIA+ people;\n- **no**: the comment does not contain such a stereotype.\n\nA stereotype is understood as a generalized, oversimplified, or fixed belief about a group of people. In this task, the focus is on stereotypes targeting people belonging to the LGBTQIA+ community.\n\n\n## Evaluation\n\nThe primary evaluation metric for the shared task is the **macro-averaged F1-score**.\n\nFor Subtask A, performance is evaluated using macro-averaged F1 over the two stereotype classes (yes / no).\n\nThe official score is:\n\n$$\n\\mathrm{Macro\\text{-}F1} =\n\\frac{F1_{\\text{yes}} + F1_{\\text{no}}}{2}\n$$",
+        "content_zh": "# 🏳️‍🌈 SemEval 2027 任务 8\n\n## StereoQueerEval：识别针对 LGBTQIA+ 社区的刻板印象与仇恨言论\n\n欢迎来到 StereoQueerEval，这是 SemEval 2027 上首个专注于识别针对 LGBTQIA+ 社区的刻板印象与仇恨言论的共享任务。\n\nStereoQueerEval 共享任务聚焦于识别网络言论中针对 LGBTQIA+ 群体的刻板印象与仇恨言论。该任务基于从 YouTube 收集的评论。重要的是，评论需要结合相应的视频标题和描述进行理解，这些上下文信息对于判断评论是否包含刻板印象或仇恨内容至关重要。\n\n数据涵盖四种语言：\n\n* **英语 (EN)**\n* **意大利语 (IT)**\n* **荷兰语 (NL)**\n* **波斯语 (FA)** *(仅开发集和测试集)*\n\n针对每种语言，我们使用一组与 LGBTQIA+ 相关的关键词，从选定的新闻和媒体频道收集了评论。这些关键词经过人工翻译，并针对各语言进行了文化适配。每个样本包含三个文本字段：\n\n* `yt_title`：YouTube 视频的标题；\n* `yt_description`：视频的描述；\n* `yt_comment`：用户生成的 YouTube 评论。\n\n⚠️ **重要提示：** 标题、描述和评论可能包含引号字段内的换行符（`\"\\n\"`）。建议使用适当的 TSV 解析器读取文件。\n\n## 所有子任务\n\n[子任务 A](https://www.codabench.org/competitions/18461/)  \n[子任务 B](https://www.codabench.org/competitions/18462/)  \n[子任务 C](https://www.codabench.org/competitions/18463/)  \n\n[任务网页](https://stereoqueereval.github.io/)  \n[GitHub 仓库](https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027)\n\n\n## 子任务 A – 刻板印象检测\n\n参与者需要判断 YouTube 评论是否包含针对 LGBTQIA+ 社区的刻板印象。这是一个二元分类任务。\n\n使用以下两个标签：\n\n- **yes**：评论包含针对 LGBTQIA+ 群体的刻板印象；\n- **no**：评论不包含此类刻板印象。\n\n刻板印象被理解为对某一群体的泛化、过度简化或固化的看法。本任务重点关注针对 LGBTQIA+ 群体的刻板印象。\n\n\n## 评估\n\n该共享任务的主要评估指标是**宏平均 F1 分数**。\n\n对于子任务 A，性能通过两个刻板印象类别（yes / no）上的宏平均 F1 进行评估。\n\n官方分数为：\n\n$$\n\\mathrm{Macro\\text{-}F1} =\n\\frac{F1_{\\text{yes}} + F1_{\\text{no}}}{2}\n$$"
+      },
+      {
+        "index": 1,
+        "title": "How to Participate",
+        "content": "## How to Participate\n\nIf you would like to take part in the Identification of Stereotypes and Hate Speech Targeting the LGBTQIA+ Community (StereoQueerEval) at SemEval 2027 shared task and obtain the data:\n\n### 1. Register\n\nTeam Registration and Submission Guidelines:\n\n1. **Individual Registration:** Each team member must register individually on Codabench using their organization email address.\n\n2. **Team Creation:** Each team must designate one team leader. The team leader is responsible for creating the organization on Codabench and inviting all other team members. The team leader must be assigned the **Manager** role. All other team members must be assigned the **Member** role (not Participant).\n\n3. **Organization Name:** The Codabench organization name must match **exactly** the team name registered in the Google Form.\n\n4. **Team Submissions:** All submissions must be made using the **team leader’s Codabench account**, on behalf of the team’s organization, and under the registered team name. No other team member is authorized to submit using their own account.\n\n5. **One Submission Account per Team:** Each team must use exactly one submission account, which must belong to the designated team leader.\n\n6. **Fixed Team Membership:** Team membership must remain unchanged once the evaluation period begins. No members may be added, removed, or transferred between teams after this point.\n\n7. **One Team per Participant:** Each participant may belong to only one team. Any exception must be requested from and explicitly approved by the organizers **before the evaluation phase begins**.\n\n\n### 2. Choose Your Subtask\n\nDecide which subtask(s) you want to participate in:\n\n- Subtask A\n- Subtask B\n- Subtask C\n\nYou may participate in one, two, or all three subtasks.\n\n### 3. Download the Data\n\nPlease complete the [**Data Usage Agreement**](https://docs.google.com/forms/d/e/1FAIpQLSdhFf10vC6pQk5n4l7vFwHwTS2CIecfHCcDKOkhnvdhHAglHw/viewform). You will be added to the Google Group within 24 hours and will receive the password for the data ZIP archive. Then, download the data from [**GitHub**](https://github.com/StereoQueerEval/StereoQueerEval_Shared_Task), together with the guidelines.\n\n\n### 4. Submit Your System\n\nSubmit your predictions through the Codabench platform and wait for your submission to be processed. You can check whether it was successful or encountered an error. If needed, consult the error log and fix any issues with your submission. The results will **not be immediately visible**. Scores will be made available after the evaluation period concludes.",
+        "content_zh": "## 如何参与\n\n如果您希望参加针对LGBTQIA+群体的刻板印象和仇恨言论识别（StereoQueerEval）SemEval 2027共享任务并获取数据：\n\n### 1. 注册\n\n团队注册与提交指南：\n\n1. **个人注册：** 每位团队成员必须使用其机构邮箱地址在Codabench上单独注册。\n\n2. **团队创建：** 每个团队必须指定一名团队负责人。团队负责人负责在Codabench上创建组织并邀请其他所有团队成员。团队负责人必须被分配**管理员（Manager）**角色。所有其他团队成员必须被分配**成员（Member）**角色（而非参与者）。\n\n3. **组织名称：** Codabench上的组织名称必须与在Google表单中注册的团队名称**完全一致**。\n\n4. **团队提交：** 所有提交必须使用**团队负责人的Codabench账户**进行，代表团队的组织，并在注册的团队名称下提交。其他任何团队成员无权使用自己的账户提交。\n\n5. **每队一个提交账户：** 每个团队必须使用且仅使用一个提交账户，该账户必须属于指定的团队负责人。\n\n6. **固定团队成员：** 一旦评估期开始，团队成员必须保持不变。在此之后，不得添加、删除或在团队之间转移成员。\n\n7. **每人一队：** 每位参与者只能属于一个团队。任何例外情况必须在**评估阶段开始之前**向组织者申请并获得明确批准。\n\n### 2. 选择子任务\n\n决定您要参与哪些子任务：\n\n- 子任务A\n- 子任务B\n- 子任务C\n\n您可以参与一个、两个或全部三个子任务。\n\n### 3. 下载数据\n\n请填写[**数据使用协议**](https://docs.google.com/forms/d/e/1FAIpQLSdhFf10vC6pQk5n4l7vFwHwTS2CIecfHCcDKOkhnvdhHAglHw/viewform)。您将在24小时内被添加到Google群组，并收到数据ZIP压缩包的密码。随后，请从[**GitHub**](https://github.com/StereoQueerEval/StereoQueerEval_Shared_Task)下载数据及相关指南。\n\n### 4. 提交系统\n\n通过Codabench平台提交您的预测结果，并等待提交处理完成。您可以检查提交是否成功或是否遇到错误。如有需要，请查阅错误日志并修复提交中的任何问题。结果**不会立即显示**。分数将在评估期结束后公布。"
+      },
+      {
+        "index": 2,
+        "title": "Important Dates",
+        "content": "# Important Dates\n\n| Date | Event |\n|---|---|\n| ~~18 Sep 2026~~ | ~~Training data available (training period starts)~~ |\n| ~~07 Oct 2026~~ | ~~Development data (Persian) available~~ |\n| ~~27 Oct 2026~~ | ~~Codabench platform launched~~ |\n| 10 Jan 2027 | Test data (EN + IT + NL + FA) available + evaluation period starts |\n| 31 Jan 2027 | Evaluation period ends |\n| Feb 2027 | Paper submission due |\n| Mar 2027 | Notification to authors |\n| Apr 2027 | Camera-ready due |\n| Summer 2027 | SemEval 2027 Workshop (co-located with *CL conference) |\n\n## Task Phases and Timeline\n\nThe task consists of a single evaluation phase. Below is an overview of the phase and its timeline.\n\n### Evaluation Phase\n\n**Timeline:** 10 January 2027 – 31 January 2027\n\n- Test data (without gold labels) will be released for this phase.\n- Participants will submit their predictions on the test data.\n- Leaderboard: Disabled during this phase. Results will be made available after the evaluation period ends.\n- Submission Limit: Up to 100 submissions allowed.\n\n\n### Paper Submission\n\n**Timeline:** February 2027\n\n- Teams can submit system description papers describing their approaches, experiments, and results.\n- Papers will be reviewed according to the SemEval 2027 publication process.\n\n### Workshop\n\n**Timeline:** Summer 2027\n\n- Presentation of results and discussion of findings at the SemEval 2027 Workshop, co-located with the *CL conference.\n\n> ⚠️ **Important:** To be included in the official task ranking, participants must submit a system description paper by the paper submission deadline in February 2027.",
+        "content_zh": "# 重要日期\n\n| 日期 | 事件 |\n|---|---|\n| ~~2026年9月18日~~ | ~~训练数据发布（训练阶段开始）~~ |\n| ~~2026年10月7日~~ | ~~开发数据（波斯语）发布~~ |\n| ~~2026年10月27日~~ | ~~Codabench平台上线~~ |\n| 2027年1月10日 | 测试数据（英语、意大利语、荷兰语、波斯语）发布 + 评估阶段开始 |\n| 2027年1月31日 | 评估阶段结束 |\n| 2027年2月 | 论文提交截止 |\n| 2027年3月 | 通知作者 |\n| 2027年4月 | 最终稿提交截止 |\n| 2027年夏季 | SemEval 2027研讨会（与*CL会议联合举办） |\n\n## 任务阶段与时间安排\n\n本任务包含单个评估阶段。以下是该阶段及其时间安排的概述。\n\n### 评估阶段\n\n**时间安排：** 2027年1月10日 – 2027年1月31日\n\n- 本阶段将发布测试数据（不含黄金标签）。\n- 参与者将提交对测试数据的预测结果。\n- 排行榜：本阶段关闭。评估阶段结束后将公布结果。\n- 提交限制：最多允许100次提交。\n\n### 论文提交\n\n**时间安排：** 2027年2月\n\n- 各团队可以提交系统描述论文，介绍其方法、实验和结果。\n- 论文将按照SemEval 2027的出版流程进行评审。\n\n### 研讨会\n\n**时间安排：** 2027年夏季\n\n- 在SemEval 2027研讨会上展示结果并讨论研究发现，该研讨会与*CL会议联合举办。\n\n> ⚠️ **重要提示：** 要纳入官方任务排名，参与者必须在2027年2月的论文提交截止日期前提交系统描述论文。"
+      },
+      {
+        "index": 3,
+        "title": "Submission Instructions",
+        "content": "## Submission Format\n\nParticipants must submit predictions for the test instances on the dedicated Codabench website, which will be online in October 2026. There will be a separate submission for each subtask.\n\nThe submission must contain the identifier of each test instance and the corresponding prediction. The test instance identifiers must be copied **exactly** from the provided test file.\n\n> ⚠️ **Important:** The text of the comment, video title, or video description must **not** be included in the prediction file.\n\n### Submission for Subtask A\n\nFor Subtask A, each line must contain:\n```text\nStereoQueerEval_id    stereotype\n```\n\nwhere `stereotype` must be either `yes` or `no`.\n\nFor example:\n```text\nEN_0001    yes\nEN_0002    no\nEN_0003    no\nEN_0004    yes\n```\n\n### General Submission Requirements\n\n- Prediction files must contain one prediction for every required test instance.\n- The first line of the prediction files must be the headers.\n- `StereoQueerEval_id` must exactly match the identifier in the test set.\n- Do not modify or reorder the identifiers.\n- Do not include comments, video titles, or video descriptions in the submission.\n- Label strings must exactly match the labels defined in the task guidelines.\n\n### Submission Package\n\nWhen submitting your predictions on the Codabench subtask page:\n\n- Submit your predictions as a **single ZIP file** containing only the prediction files.\n- Name each prediction file using the format `pred_[lang].tsv`, where `[lang]` is the corresponding language code.\n- Each prediction file must be tab-separated (TSV).\n- If submitting predictions for multiple languages, include **one prediction file per language** and ensure that each file follows the required naming convention.\n\nFor example, a submission containing predictions for multiple languages in Subtask A should have the following structure:\n\n```text\nsubtask_1.zip\n├── pred_EN.tsv\n├── pred_IT.tsv\n└── pred_NL.tsv\n```\n\n### Important Instructions for Submitting Predictions on Codabench\n\nTo ensure that all your scores remain visible on the leaderboard, please follow these guidelines:\n\n1. New submissions overwrite previous scores\n\n   Each new submission will overwrite your previous scores on the leaderboard.\n\n   If your new submission does not include predictions for a language you submitted previously, the score for that language will be overwritten and displayed as `n/a`.\n\n Example: If you submit predictions for English, the English score will appear on the leaderboard. However, if your next submission contains predictions for Italian and Dutch but does not include `pred_EN.tsv`, the previous English score will be replaced by `n/a`.\n\n2. Include all languages in every submission\n\n   To ensure that all your scores remain visible on the leaderboard, always include prediction files for every language you want to appear on the leaderboard in each submission, even if you have already submitted predictions for those languages in an earlier submission.\n\n> ⚠️ **Important:** Before submitting, double-check that your submission folder contains prediction files for **all languages** you want to be evaluated and displayed on the leaderboard.\n\n### Additional Resources\n\nFor sample submission files and additional information, please visit the [StereoQueerEval GitHub repository](https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027).",
+        "content_zh": "## 提交格式\n\n参赛者必须在专用的 Codabench 网站上提交对测试样本的预测结果，该网站将于2026年10月上线。每个子任务需要单独提交。\n\n提交内容必须包含每个测试样本的标识符及其对应的预测结果。测试样本标识符必须从提供的测试文件中**准确**复制。\n\n> ⚠️ **重要提示：** 预测文件中**不得**包含评论文本、视频标题或视频描述。\n\n### 子任务 A 的提交\n\n对于子任务 A，每行必须包含：\n```text\nStereoQueerEval_id    stereotype\n```\n\n其中 `stereotype` 必须是 `yes` 或 `no`。\n\n例如：\n```text\nEN_0001    yes\nEN_0002    no\nEN_0003    no\nEN_0004    yes\n```\n\n### 通用提交要求\n\n- 预测文件必须为每个必需的测试样本包含一条预测结果。\n- 预测文件的第一行必须是表头。\n- `StereoQueerEval_id` 必须与测试集中的标识符完全匹配。\n- 不得修改或重新排序标识符。\n- 提交内容中不得包含评论、视频标题或视频描述。\n- 标签字符串必须与任务指南中定义的标签完全一致。\n\n### 提交包\n\n在 Codabench 子任务页面提交预测结果时：\n\n- 将预测结果提交为仅包含预测文件的**单个 ZIP 文件**。\n- 每个预测文件的命名格式为 `pred_[lang].tsv`，其中 `[lang]` 为对应的语言代码。\n- 每个预测文件必须为制表符分隔格式（TSV）。\n- 如果提交多种语言的预测结果，需为**每种语言包含一个预测文件**，并确保每个文件遵循要求的命名规范。\n\n例如，包含子任务 A 多语言预测结果的提交应具有以下结构：\n\n```text\nsubtask_1.zip\n├── pred_EN.tsv\n├── pred_IT.tsv\n└── pred_NL.tsv\n```\n\n### 在 Codabench 上提交预测的重要说明\n\n为确保您的所有分数在排行榜上保持可见，请遵循以下指南：\n\n1. 新提交会覆盖之前的分数\n\n   每次新提交都会覆盖您在排行榜上的先前分数。\n\n   如果新提交不包含您之前提交过的某种语言的预测结果，该语言的分数将被覆盖并显示为 `n/a`。\n\n   示例：如果您提交了英语预测结果，英语分数将显示在排行榜上。但是，如果您的下一次提交包含意大利语和荷兰语的预测结果但不包含 `pred_EN.tsv`，则之前的英语分数将被替换为 `n/a`。\n\n2. 每次提交都需包含所有语言\n\n   为确保您的所有分数在排行榜上保持可见，每次提交时都必须包含您希望在排行榜上显示的所有语言的预测文件，即使您已在之前的提交中提交过这些语言的预测结果。\n\n> ⚠️ **重要提示：** 提交前，请仔细检查您的提交文件夹是否包含您希望被评估并显示在排行榜上的**所有语言**的预测文件。\n\n### 其他资源\n\n有关示例提交文件和更多信息，请访问 [StereoQueerEval GitHub 仓库](https://github.com/StereoQueerEval/StereoQueerEval_SemEval-2027)。"
+      },
+      {
+        "index": 4,
+        "title": "Communication",
+        "content": "# Communication\n\nHave a question, want to discuss the task, or need help getting started? Here are the main ways to get in touch with the StereoQueerEval community and organizers: \n**[Subscribe to our Google Group](https://docs.google.com/forms/d/1YrHwCmxqvu63d97JsEW8-BkfXR0U6OBPfuY76gdrxjs/edit)**\n\n### Contact the Organizers\n\nYou can also reach out to the StereoQueerEval organizers directly:\n\n**[stereoqueereval@gmail.com](mailto:stereoqueereval@gmail.com)**",
+        "content_zh": "联系方式\n\n如有疑问、想讨论任务，或需要入门帮助？以下是与StereoQueerEval社区和组织者联系的主要方式：\n**[订阅我们的Google Group](https://docs.google.com/forms/d/1YrHwCmxqvu63d97JsEW8-BkfXR0U6OBPfuY76gdrxjs/edit)**\n\n### 联系组织者\n\n您也可以直接联系StereoQueerEval组织者：\n**[stereoqueereval@gmail.com](mailto:stereoqueereval@gmail.com)**"
+      },
+      {
+        "index": 5,
+        "title": "Organizers",
+        "content": "## Task Organizers\n\nMeet the organizers of the StereoQueerEval Shared Task:\n\n| **Organizer** | **Affiliation** | **Contact** |\n|:---|:---:|:---:|\n| **Alessandra Teresa Cignarella** | Ghent University (Belgium) | [🔗](https://alessandrateresacignarella.github.io/) |\n| **Marta Marchiori Manerba** | University of Turin (Italy) | [🔗](https://martamarchiori.github.io/) |\n| **Marzieh Abdolmaleki** | Ghent University (Belgium) | [🔗](https://lt3.ugent.be/people/marzieh-abdolmaleki/) |\n| **Greta Damo** | Université Côte d’Azur (France) | [🔗](https://grexit-d.github.io/damo.greta.github.io/) |\n| **Els Lefever** | Ghent University (Belgium) | [🔗](https://research.flw.ugent.be/en/els.lefever/) |\n| **Debora Nozza** | Bocconi University (Italy) | [🔗](https://www.deboranozza.com/) |",
+        "content_zh": "## 任务组织者\n\n认识StereoQueerEval共享任务的组织者：\n\n| **组织者** | **所属机构** | **联系方式** |\n|:---|:---:|:---:|\n| **Alessandra Teresa Cignarella** | 根特大学（比利时） | [🔗](https://alessandrateresacignarella.github.io/) |\n| **Marta Marchiori Manerba** | 都灵大学（意大利） | [🔗](https://martamarchiori.github.io/) |\n| **Marzieh Abdolmaleki** | 根特大学（比利时） | [🔗](https://lt3.ugent.be/people/marzieh-abdolmaleki/) |\n| **Greta Damo** | 蔚蓝海岸大学（法国） | [🔗](https://grexit-d.github.io/damo.greta.github.io/) |\n| **Els Lefever** | 根特大学（比利时） | [🔗](https://research.flw.ugent.be/en/els.lefever/) |\n| **Debora Nozza** | 博科尼大学（意大利） | [🔗](https://www.deboranozza.com/) |"
+      }
+    ]
+  },
+  "18295": {
+    "id": 18295,
+    "title": "FOR-wood Competition",
+    "description": "Sensor and platform agnostic detection of whorls and their positions from tree point clouds as well as stem profile estimation.",
+    "description_zh": "与传感器和平台无关的树木点云枝轮及其位置检测，以及树干轮廓估计。",
+    "created_by": "philiphlundberg",
+    "created_when": "2026-10-01T08:34:40.806624Z",
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-01-1790843680/12b54e67550f/whorl_logo.png?AWSAccessKeyId=codabench-prod&Signature=Ef6cqcuCtkprlDpXSOMuug6Q5Hc%3D&Expires=1798454593",
+    "participants_count": 32,
+    "submissions_count": 192,
+    "first_phase_start": null,
+    "phases": [
+      {
+        "id": 30869,
+        "name": "Benchmark Phase",
+        "start": "2026-09-28T00:00:00Z",
+        "end": "2026-12-31T00:00:00Z",
+        "max_submissions_per_day": 1
+      },
+      {
+        "id": 30870,
+        "name": "Review Phase",
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-01-31T00:00:00Z",
+        "max_submissions_per_day": 1
+      }
+    ],
+    "pages": [
+      {
+        "index": 0,
+        "title": "Participation",
+        "content": "<p align=\"center\">\n  <img src=\"https://github.com/philiphlundberg/FOR-wood-assets/raw/main/ST PRINCIPAL COLOR.png\" width=\"500\">\n</p>\n<br>\n<br>\n\n## SingleTree Project\n\nThe SingleTree project aims to create a smarter forestry system by focusing \non individual trees. This approach will help forests adapt to climate change, \nbecome more resilient, and allow for more sustainable use of wood resources. \nSingleTree will develop advanced methods to monitor forests based on artificial \nintelligence and remote sensing, adaptive single-tree level management solutions, \nintelligent machines for implementing single-tree operations, and improved \ntraceability and ability to predict wood quality early in the value chain as a \nfoundation for optimised biomass supply.\n\nTo read more, visit https://singletree.eu/\n\n\n<br>\n\n## Update 2026-11-09\nParticipants reported errors in the reference labels, and we have updated the competition in accordance. Thank you for the report!\n\n* **New dataset version:** FOR-wood v2 is on Zenodo (https://doi.org/10.5281/zenodo.24083541) with corrected whorl and stem labels. The trees, the train/test split and the point clouds are unchanged, so you only need the new training labels. Re-train if you used the v1 labels.\n* **New scoring rules:** whorl detection is now ranked by **Skill**, and both tasks have stricter rules for missing trees and heights. See [Evaluation](#evaluation) below.\n* **Leaderboard rescored:** all existing submissions have been rerun on the corrected test labels with the new scorer, so scores and ranks may have changed. You don't need to resubmit.\n* **Co-authorship:** the top 2 by whorl Skill and the top 2 by stem RMSE are invited and one more team is invited depending on the task with the most unique team submissions, ranked separately. See [Prize](#prize).\n* **More submissions:** because of this update, we decided to increase the number of submissions per day to **4** and the total number of submissions to **50**. \n\n# Objective of the benchmark\nThe objective of this benchmark is to gather and evaluate the performance \nof sensor- and platform-agnostic whorl detection and stem profile algorithms. \nThe result will provide the SingleTree project with methods that can be used \nfurther down the project chain.\n\n# Prize\nFive teams will have the opportunity to co-author an article about this benchmark. Each team can nominate up to two people as co-authors. The places are given per task:\n\n* the **top 2** teams by **Skill** (whorl detection), and\n* the **top 2** teams by **RMSE (Stem)** (stem profile estimation).\n* one more team from the task that gets the most unique team submissions\n\nThe two tasks are ranked separately, so you can compete in one or both. A team that places in both counts once, and the next team on the stem ranking moves up. Ranks are taken from the leaderboard at the end of the Benchmark Phase, among submissions that follow the terms. Teams in co-authorship positions will be contacted at the start of the Review Phase and asked to provide a GitHub repository for their method (see Terms).\n\n# How to participate\n\n## Read the terms for entering\nGo to the terms tab under Get Started and read the terms for entering. \nIf you fail to follow these terms, you will be removed from the competition.\nIn your submission, you MUST provide name, affiliation (with contact information) \nand a short description of the method with a link to a GitHub repository. \n\n## Download the dataset\nThe dataset, **FOR-wood**, is available for download from \nZenodo: https://doi.org/10.5281/zenodo.24083541\n\nThe dataset were updated on 2026-11-09 to version 2.0\n\n## Benchmarking\nFor evaluation the participant should use their model on the downloaded test set \nto predict either whorl-positions relative to the ground, the stem profile diameter, \nor both and output two tables \n(*.csv) containing predictions for all trees in the test data set.\n\nFor the whorl detection task, submit a `branch_references.csv` table with the\nfollowing columns and capitalization:\n\n`TreeID`, `Z`, `whorl_number`\n\nThe scorer matches predictions using `TreeID` and `Z`, where `Z` is the whorl height in\nmetres and `whorl_number` identifies the whorl order.\n\n|TreeID|Z|whorl_number|\n|---|---|---|\n|221|10.8434|1|\n|221|11.2577|2|\n|221|11.5477|3|\n|n|...|...|\n\n\nFor the stem profile prediction task, submit a `stem_references.csv` table with the\nfollowing columns and capitalization:\n\n`TreeID`, `Z`, `D`\n\n`Z` is the height in metres and `D` is the predicted stem diameter in metres.\nProvide values at 0.6 m, 1.3 m, 2 m, and then every metre up the length of the\ntree. If values are not provided exactly at the evaluation heights, the scorer\nlinearly interpolates the submitted profile. \n\n|TreeID|Z|D|\n|---|---|---|\n|313|0.4903|0.30539|\n|313|1.1375|0.29004|\n|313|1.8426|0.27856|\n|313|4.8407|0.25084|\n|n|...|...|\n\nMake sure that the column names are exactly the same as stated here. The zip\narchive itself can be named anything, but it may contain either or both CSV\nfiles, and each included file must use its exact corresponding filename:\n\n```text\nyour_submission.zip\n├── branch_references.csv\n└── stem_references.csv\n```\n\n# Evaluation\n\nEvery tree in the test set is scored, in both tasks. A tree that is missing from your submission counts as a complete miss, so submit predictions for all test trees.\n\n## Whorl detection\nFor each tree, your predicted whorl heights (`Z`) are matched one-to-one with the reference whorls. A prediction counts as correct (a true positive) if it lies within **±5 cm** of a reference whorl; the matching finds the largest possible number of such pairs. From this, each tree gets a precision, recall and F1 score. When several pairings are possible, the scorer first finds the largest number of pairs within ±5 cm, and among those the one with the smallest total height error, so adding or removing one prediction cannot shift the other pairs.\n\n* **Above the tree's top label:** predictions more than 5 cm above a tree's highest reference whorl are ignored, because the trees are only labelled up to that height.\n* **Below:** there is no lower limit, so predictions below the lowest reference whorl count as false positives.\n\nThe leaderboard ranks whorl detection by **Skill**, the improvement over a blind baseline:\n\nSkill = (F1 − F1<sub>comb</sub>) / (1 − F1<sub>comb</sub>)\n\n* **The comb** is a guess that ignores the point cloud: whorls evenly spaced from a fixed start height to the top of the tree, with the spacing and start height tuned per source on the training data.\n* **What Skill means:** a comb scores **0**, a perfect submission scores **1**, and a submission worse than the comb is negative. It shows how much better than guessing a method is, independent of how easy a source is to guess.\n* **Per source:** Skill is computed for each data source (**FI**, **NO**, **SE**) from the mean F1 over that source's trees. The leaderboard's **Skill** is the mean of the three, so each source counts equally however many trees it has. You can tell the source from the tree ID: numbers only = FI, `plot…` = NO, all others = SE.\n\n**Precision**, **Recall** and **MAE** (mean absolute height error of the matched whorls, in meters) are shown for information. They are averages over all test trees.\n\n## Stem profile\nDiameters are compared at **0.6 m, 1.3 m, 2 m, 3 m, …**, every meter, within the height range of each tree's reference profile. Your profile is linearly interpolated to these heights, but it is **not extended** beyond your lowest and highest submitted values: at an evaluation height your profile doesn't cover, your diameter counts as **0**, so the error is the full reference diameter. Submit profiles from the ground up to the top of the stem.\n\n* **RMSE (Stem)** is the root mean square diameter error (m) over all evaluation heights of all trees. It ranks the stem task.\n* **Bias (Stem)** is the mean of predicted minus reference diameter (m). A positive value means too thick. It is shown for information, and 0 is ideal.\n\n\n## Submission limits\nYou may submit up to 4 times per day (50 total for the phase). This limit is increased in the new update. from the original 2 per day and 20 total.\n\n## Viewing your results\nAfter submitting, publish your result to the leaderboard from your submissions\npanel. The leaderboard is sorted by Skill (whorl detection) by default - if you\nonly submitted stem profile predictions, click on a stem profile column\nheader (e.g. RMSE (Stem)) to sort the leaderboard by that metric instead and\nsee where your submission ranks.\n\n<br>\n<br>\n\n<p align=\"left\">\n  <img src=\"https://github.com/philiphlundberg/FOR-wood-assets/raw/main/Picture6.png\" width=\"600\">\n</p>\n\nFunded by the European Union. Views and opinions expressed are however those \nof the author(s) only and do not necessarily reflect those of the European Union \nor CBE JU. Neither the European Union nor the CBE JU can be held responsible \nfor them. Grant agreement N.º 101157488.",
+        "content_zh": "<p align=\"center\">\n  <img src=\"https://github.com/philiphlundberg/FOR-wood-assets/raw/main/ST PRINCIPAL COLOR.png\" width=\"500\">\n</p>\n<br>\n<br>\n\n## SingleTree项目\n\nSingleTree项目旨在通过关注单株树木来创建更智能的林业系统。这种方法将帮助森林适应气候变化、变得更具韧性，并实现木材资源的更可持续利用。SingleTree将开发基于人工智能和遥感的先进森林监测方法、自适应单株级管理解决方案、用于实施单株作业的智能机械，以及在价值链早期提高可追溯性和预测木材质量的能力，作为优化生物质供应的基础。\n\n欲了解更多信息，请访问 https://singletree.eu/\n\n\n<br>\n\n# 基准测试目标\n本基准测试的目标是收集和评估传感器与平台无关的节疤检测和干形算法的性能。结果将为SingleTree项目提供可在项目链下游使用的方法。\n\n# 奖项\n排名前五的参与者将有机会共同撰写一篇关于本基准测试的论文。每个团队可提名最多两人作为共同作者注册。\n\n# 如何参与\n\n## 阅读参赛条款\n进入\"开始使用\"下的条款选项卡，阅读参赛条款。如果您未能遵守这些条款，将被取消参赛资格。\n在您的提交材料中，**必须**提供姓名、所属机构（含联系信息）以及方法的简短描述，并附上GitHub仓库链接。\n\n## 下载数据集\n数据集 **FOR-wood** 可从Zenodo下载：https://doi.org/10.5281/zenodo.23012506\n\n## 基准测试\n为进行评估，参与者应使用其模型对下载的测试集进行预测，预测相对于地面的节疤位置、干形直径，或两者兼而有之，并输出两个包含测试数据集中所有树木预测的表格（*.csv）。\n\n对于节疤检测任务，提交包含以下列及大小写的 `branch_references.csv` 表格：\n\n`TreeID`、`Z`、`whorl_number`\n\n评分器使用 `TreeID` 和 `Z` 进行预测匹配，其中 `Z` 为节疤高度（米），`whorl_number` 标识节疤序号。\n\n|TreeID|Z|whorl_number|\n|---|---|---|\n|221|10.8434|1|\n|221|11.2577|2|\n|221|11.5477|3|\n|n|...|...|\n\n\n对于干形预测任务，提交包含以下列及大小写的 `stem_references.csv` 表格：\n\n`TreeID`、`Z`、`D`\n\n`Z` 为高度（米），`D` 为预测的树干直径（米）。\n请在 0.6 米、1.3 米、2 米处提供数值，然后沿树高每米提供一个数值。如果未在评估高度处精确提供数值，评分器将对提交的轮廓进行线性插值。\n\n|TreeID|Z|D|\n|---|---|---|\n|313|0.4903|0.30539|\n|313|1.1375|0.29004|\n|313|1.8426|0.27856|\n|313|4.8407|0.25084|\n|n|...|...|\n\n确保列名与此处所述完全一致。zip压缩包本身可以任意命名，但可以包含一个或两个CSV文件，且每个包含的文件必须使用其确切对应的文件名：\n\n```text\nyour_submission.zip\n├── branch_references.csv\n└── stem_references.csv\n```\n\n## 提交限制\n您每天最多可提交 2 次（本阶段共 20 次）。每日限制设为 2 次而非 1 次，是为了防止提交出错（如命名或列不匹配）时，您仍有机会在当天修复并重新提交。\n\n## 查看结果\n提交后，从您的提交面板将结果发布到排行榜。排行榜默认按 F1（节疤检测）排序——如果您仅提交了干形预测，请点击干形列标题（如 RMSE（树干））以按该指标排序排行榜并查看您的排名。\n\n<br>\n<br>\n\n<p align=\"left\">\n  <img src=\"https://github.com/"
+      },
+      {
+        "index": 1,
+        "title": "Dataset",
+        "content": "# Dataset\nFor this benchmark, we have assembled a dataset consisting of indivdual tree point clouds together with annotations describing whorl positions along the stem as well as stem taper. The data has been pooled from Sweden, Finland and Norway and consists mainly of Scott's Pine trees with a smaller proportion Norway Spruce. \n\nThe dataset, **FOR-wood**, is available for download from Zenodo: https://doi.org/10.5281/zenodo.24083541\n\nThe data consist of:\n* **Training data**: tree point clouds (laz files) with whorl and taper annotations (`branch_references.csv`, `stem_references.csv`)\n* **Test data**: only tree point clouds (laz files), no annotations\n\n**License:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (Attribution-ShareAlike). You may share and adapt the dataset, even commercially, as long as you give appropriate credit and license any derivative datasets under the same terms.",
+        "content_zh": "# 数据集\n针对本基准测试，我们构建了一个包含单株树木点云的数据集，并附有描述树干上轮生枝位置及树干削度的标注。数据汇集自瑞典、芬兰和挪威，主要由欧洲赤松组成，并包含少量挪威云杉。\n\n该数据集**FOR-wood**可从Zenodo下载：https://doi.org/10.5281/zenodo.23012506\n\n数据组成包括：\n* **训练数据**：树木点云（laz格式文件）以及轮生枝和削度标注（`branch_references.csv`、`stem_references.csv`）\n* **测试数据**：仅包含树木点云（laz格式文件），无标注\n\n**许可证：** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)（署名-相同方式共享）。您可以共享和改编该数据集，包括用于商业用途，但须给予适当的署名，并以相同条款许可任何衍生数据集。"
+      },
+      {
+        "index": 2,
+        "title": "Terms",
+        "content": "# Terms and Conditions\n\n1. All participants should register for this benchmark with their real names, affiliations (including department, full name of university/institute/company, country), and affiliation E-mails. Incomplete and redundant registrations will be removed without notice. Each team can have at most six people.\n\n2. All participant must provide a GitHub repository at the beginning of the Review phase. If your method isn't possible to replicate using the repository it will not be eligible for co-authorship. \n\n3. All participants agree to make the results of the benchmark public.\n\n4. The dataset is shared under the Creative Common Attribution-ShareAlike 4.0 International License. You can read the full license in the LICENSE.md when downloading the dataset.\n\nIf the competition manager suspect cheating, the participant will be removed from the competition.",
+        "content_zh": "# 条款与条件\n\n1. 所有参赛者应使用真实姓名、所属机构（包括院系、大学/研究所/公司全称、国家）及机构邮箱注册本基准测试。不完整和重复的注册将被删除，恕不另行通知。每支队伍最多可有六人。\n\n2. 所有参赛者必须提供GitHub仓库。如果无法通过该仓库复现您的方法，将被移除。\n\n3. 所有参赛者同意将基准测试结果公开。\n\n4. 数据集采用知识共享署名-相同方式共享4.0国际许可协议（CC BY-SA 4.0）共享。下载数据集时可在LICENSE.md中阅读完整许可证。\n\n如竞赛管理员怀疑作弊，该参赛者将被移除出竞赛。"
+      }
+    ]
+  },
   "18462": {
     "id": 18462,
     "title": "SemEval 2027 Task 8 - StereoQueerEval: Subtask B - Hate Speech Classification",
@@ -604,7 +623,7 @@
     "description_zh": "StereoQueerEval：针对 LGBTQIA+ 群体的刻板印象与仇恨言论识别",
     "created_by": "stereoqueereval",
     "created_when": "2026-10-27T13:17:21.175111Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793107041/38495404ea45/stereoqueereval-marchio-nero.png?AWSAccessKeyId=codabench-prod&Signature=cDNQy4TFFe3Ha6%2B%2BsEMlO9bPnMc%3D&Expires=1798367233",
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793107041/38495404ea45/stereoqueereval-marchio-nero.png?AWSAccessKeyId=codabench-prod&Signature=9vj9lwQCJYi34hKUBXmp2YWD000%3D&Expires=1798454595",
     "participants_count": 84,
     "submissions_count": 0,
     "first_phase_start": null,
@@ -656,54 +675,6 @@
       }
     ]
   },
-  "18295": {
-    "id": 18295,
-    "title": "FOR-wood Competition",
-    "description": "Sensor and platform agnostic detection of whorls and their positions from tree point clouds as well as stem profile estimation.",
-    "description_zh": "与传感器和平台无关的树木点云枝轮及其位置检测，以及树干轮廓估计。",
-    "created_by": "philiphlundberg",
-    "created_when": "2026-10-01T08:34:40.806624Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-01-1790843680/12b54e67550f/whorl_logo.png?AWSAccessKeyId=codabench-prod&Signature=jZ9%2FkMoLgCorIiXYowkMoTlFzn4%3D&Expires=1798367257",
-    "participants_count": 30,
-    "submissions_count": 184,
-    "first_phase_start": null,
-    "phases": [
-      {
-        "id": 30869,
-        "name": "Benchmark Phase",
-        "start": "2026-09-28T00:00:00Z",
-        "end": "2026-12-31T00:00:00Z",
-        "max_submissions_per_day": 1
-      },
-      {
-        "id": 30870,
-        "name": "Review Phase",
-        "start": "2027-01-01T00:00:00Z",
-        "end": "2027-01-31T00:00:00Z",
-        "max_submissions_per_day": 1
-      }
-    ],
-    "pages": [
-      {
-        "index": 0,
-        "title": "Participation",
-        "content": "<p align=\"center\">\n  <img src=\"https://github.com/philiphlundberg/FOR-wood-assets/raw/main/ST PRINCIPAL COLOR.png\" width=\"500\">\n</p>\n<br>\n<br>\n\n## SingleTree Project\n\nThe SingleTree project aims to create a smarter forestry system by focusing \non individual trees. This approach will help forests adapt to climate change, \nbecome more resilient, and allow for more sustainable use of wood resources. \nSingleTree will develop advanced methods to monitor forests based on artificial \nintelligence and remote sensing, adaptive single-tree level management solutions, \nintelligent machines for implementing single-tree operations, and improved \ntraceability and ability to predict wood quality early in the value chain as a \nfoundation for optimised biomass supply.\n\nTo read more, visit https://singletree.eu/\n\n\n<br>\n\n## Update 2026-11-09\nParticipants reported errors in the reference labels, and we have updated the competition in accordance. Thank you for the report!\n\n* **New dataset version:** FOR-wood v2 is on Zenodo (https://doi.org/10.5281/zenodo.24083541) with corrected whorl and stem labels. The trees, the train/test split and the point clouds are unchanged, so you only need the new training labels. Re-train if you used the v1 labels.\n* **New scoring rules:** whorl detection is now ranked by **Skill**, and both tasks have stricter rules for missing trees and heights. See [Evaluation](#evaluation) below.\n* **Leaderboard rescored:** all existing submissions have been rerun on the corrected test labels with the new scorer, so scores and ranks may have changed. You don't need to resubmit.\n* **Co-authorship:** the top 2 by whorl Skill and the top 2 by stem RMSE are invited and one more team is invited depending on the task with the most unique team submissions, ranked separately. See [Prize](#prize).\n* **More submissions:** because of this update, we decided to increase the number of submissions per day to **4** and the total number of submissions to **50**. \n\n# Objective of the benchmark\nThe objective of this benchmark is to gather and evaluate the performance \nof sensor- and platform-agnostic whorl detection and stem profile algorithms. \nThe result will provide the SingleTree project with methods that can be used \nfurther down the project chain.\n\n# Prize\nFive teams will have the opportunity to co-author an article about this benchmark. Each team can nominate up to two people as co-authors. The places are given per task:\n\n* the **top 2** teams by **Skill** (whorl detection), and\n* the **top 2** teams by **RMSE (Stem)** (stem profile estimation).\n* one more team from the task that gets the most unique team submissions\n\nThe two tasks are ranked separately, so you can compete in one or both. A team that places in both counts once, and the next team on the stem ranking moves up. Ranks are taken from the leaderboard at the end of the Benchmark Phase, among submissions that follow the terms. Teams in co-authorship positions will be contacted at the start of the Review Phase and asked to provide a GitHub repository for their method (see Terms).\n\n# How to participate\n\n## Read the terms for entering\nGo to the terms tab under Get Started and read the terms for entering. \nIf you fail to follow these terms, you will be removed from the competition.\nIn your submission, you MUST provide name, affiliation (with contact information) \nand a short description of the method with a link to a GitHub repository. \n\n## Download the dataset\nThe dataset, **FOR-wood**, is available for download from \nZenodo: https://doi.org/10.5281/zenodo.24083541\n\nThe dataset were updated on 2026-11-09 to version 2.0\n\n## Benchmarking\nFor evaluation the participant should use their model on the downloaded test set \nto predict either whorl-positions relative to the ground, the stem profile diameter, \nor both and output two tables \n(*.csv) containing predictions for all trees in the test data set.\n\nFor the whorl detection task, submit a `branch_references.csv` table with the\nfollowing columns and capitalization:\n\n`TreeID`, `Z`, `whorl_number`\n\nThe scorer matches predictions using `TreeID` and `Z`, where `Z` is the whorl height in\nmetres and `whorl_number` identifies the whorl order.\n\n|TreeID|Z|whorl_number|\n|---|---|---|\n|221|10.8434|1|\n|221|11.2577|2|\n|221|11.5477|3|\n|n|...|...|\n\n\nFor the stem profile prediction task, submit a `stem_references.csv` table with the\nfollowing columns and capitalization:\n\n`TreeID`, `Z`, `D`\n\n`Z` is the height in metres and `D` is the predicted stem diameter in metres.\nProvide values at 0.6 m, 1.3 m, 2 m, and then every metre up the length of the\ntree. If values are not provided exactly at the evaluation heights, the scorer\nlinearly interpolates the submitted profile. \n\n|TreeID|Z|D|\n|---|---|---|\n|313|0.4903|0.30539|\n|313|1.1375|0.29004|\n|313|1.8426|0.27856|\n|313|4.8407|0.25084|\n|n|...|...|\n\nMake sure that the column names are exactly the same as stated here. The zip\narchive itself can be named anything, but it may contain either or both CSV\nfiles, and each included file must use its exact corresponding filename:\n\n```text\nyour_submission.zip\n├── branch_references.csv\n└── stem_references.csv\n```\n\n# Evaluation\n\nEvery tree in the test set is scored, in both tasks. A tree that is missing from your submission counts as a complete miss, so submit predictions for all test trees.\n\n## Whorl detection\nFor each tree, your predicted whorl heights (`Z`) are matched one-to-one with the reference whorls. A prediction counts as correct (a true positive) if it lies within **±5 cm** of a reference whorl; the matching finds the largest possible number of such pairs. From this, each tree gets a precision, recall and F1 score. When several pairings are possible, the scorer first finds the largest number of pairs within ±5 cm, and among those the one with the smallest total height error, so adding or removing one prediction cannot shift the other pairs.\n\n* **Above the tree's top label:** predictions more than 5 cm above a tree's highest reference whorl are ignored, because the trees are only labelled up to that height.\n* **Below:** there is no lower limit, so predictions below the lowest reference whorl count as false positives.\n\nThe leaderboard ranks whorl detection by **Skill**, the improvement over a blind baseline:\n\nSkill = (F1 − F1<sub>comb</sub>) / (1 − F1<sub>comb</sub>)\n\n* **The comb** is a guess that ignores the point cloud: whorls evenly spaced from a fixed start height to the top of the tree, with the spacing and start height tuned per source on the training data.\n* **What Skill means:** a comb scores **0**, a perfect submission scores **1**, and a submission worse than the comb is negative. It shows how much better than guessing a method is, independent of how easy a source is to guess.\n* **Per source:** Skill is computed for each data source (**FI**, **NO**, **SE**) from the mean F1 over that source's trees. The leaderboard's **Skill** is the mean of the three, so each source counts equally however many trees it has. You can tell the source from the tree ID: numbers only = FI, `plot…` = NO, all others = SE.\n\n**Precision**, **Recall** and **MAE** (mean absolute height error of the matched whorls, in meters) are shown for information. They are averages over all test trees.\n\n## Stem profile\nDiameters are compared at **0.6 m, 1.3 m, 2 m, 3 m, …**, every meter, within the height range of each tree's reference profile. Your profile is linearly interpolated to these heights, but it is **not extended** beyond your lowest and highest submitted values: at an evaluation height your profile doesn't cover, your diameter counts as **0**, so the error is the full reference diameter. Submit profiles from the ground up to the top of the stem.\n\n* **RMSE (Stem)** is the root mean square diameter error (m) over all evaluation heights of all trees. It ranks the stem task.\n* **Bias (Stem)** is the mean of predicted minus reference diameter (m). A positive value means too thick. It is shown for information, and 0 is ideal.\n\n\n## Submission limits\nYou may submit up to 4 times per day (50 total for the phase). This limit is increased in the new update. from the original 2 per day and 20 total.\n\n## Viewing your results\nAfter submitting, publish your result to the leaderboard from your submissions\npanel. The leaderboard is sorted by Skill (whorl detection) by default - if you\nonly submitted stem profile predictions, click on a stem profile column\nheader (e.g. RMSE (Stem)) to sort the leaderboard by that metric instead and\nsee where your submission ranks.\n\n<br>\n<br>\n\n<p align=\"left\">\n  <img src=\"https://github.com/philiphlundberg/FOR-wood-assets/raw/main/Picture6.png\" width=\"600\">\n</p>\n\nFunded by the European Union. Views and opinions expressed are however those \nof the author(s) only and do not necessarily reflect those of the European Union \nor CBE JU. Neither the European Union nor the CBE JU can be held responsible \nfor them. Grant agreement N.º 101157488.",
-        "content_zh": "<p align=\"center\">\n  <img src=\"https://github.com/philiphlundberg/FOR-wood-assets/raw/main/ST PRINCIPAL COLOR.png\" width=\"500\">\n</p>\n<br>\n<br>\n\n## SingleTree项目\n\nSingleTree项目旨在通过关注单株树木来创建更智能的林业系统。这种方法将帮助森林适应气候变化、变得更具韧性，并实现木材资源的更可持续利用。SingleTree将开发基于人工智能和遥感的先进森林监测方法、自适应单株级管理解决方案、用于实施单株作业的智能机械，以及在价值链早期提高可追溯性和预测木材质量的能力，作为优化生物质供应的基础。\n\n欲了解更多信息，请访问 https://singletree.eu/\n\n\n<br>\n\n# 基准测试目标\n本基准测试的目标是收集和评估传感器与平台无关的节疤检测和干形算法的性能。结果将为SingleTree项目提供可在项目链下游使用的方法。\n\n# 奖项\n排名前五的参与者将有机会共同撰写一篇关于本基准测试的论文。每个团队可提名最多两人作为共同作者注册。\n\n# 如何参与\n\n## 阅读参赛条款\n进入\"开始使用\"下的条款选项卡，阅读参赛条款。如果您未能遵守这些条款，将被取消参赛资格。\n在您的提交材料中，**必须**提供姓名、所属机构（含联系信息）以及方法的简短描述，并附上GitHub仓库链接。\n\n## 下载数据集\n数据集 **FOR-wood** 可从Zenodo下载：https://doi.org/10.5281/zenodo.23012506\n\n## 基准测试\n为进行评估，参与者应使用其模型对下载的测试集进行预测，预测相对于地面的节疤位置、干形直径，或两者兼而有之，并输出两个包含测试数据集中所有树木预测的表格（*.csv）。\n\n对于节疤检测任务，提交包含以下列及大小写的 `branch_references.csv` 表格：\n\n`TreeID`、`Z`、`whorl_number`\n\n评分器使用 `TreeID` 和 `Z` 进行预测匹配，其中 `Z` 为节疤高度（米），`whorl_number` 标识节疤序号。\n\n|TreeID|Z|whorl_number|\n|---|---|---|\n|221|10.8434|1|\n|221|11.2577|2|\n|221|11.5477|3|\n|n|...|...|\n\n\n对于干形预测任务，提交包含以下列及大小写的 `stem_references.csv` 表格：\n\n`TreeID`、`Z`、`D`\n\n`Z` 为高度（米），`D` 为预测的树干直径（米）。\n请在 0.6 米、1.3 米、2 米处提供数值，然后沿树高每米提供一个数值。如果未在评估高度处精确提供数值，评分器将对提交的轮廓进行线性插值。\n\n|TreeID|Z|D|\n|---|---|---|\n|313|0.4903|0.30539|\n|313|1.1375|0.29004|\n|313|1.8426|0.27856|\n|313|4.8407|0.25084|\n|n|...|...|\n\n确保列名与此处所述完全一致。zip压缩包本身可以任意命名，但可以包含一个或两个CSV文件，且每个包含的文件必须使用其确切对应的文件名：\n\n```text\nyour_submission.zip\n├── branch_references.csv\n└── stem_references.csv\n```\n\n## 提交限制\n您每天最多可提交 2 次（本阶段共 20 次）。每日限制设为 2 次而非 1 次，是为了防止提交出错（如命名或列不匹配）时，您仍有机会在当天修复并重新提交。\n\n## 查看结果\n提交后，从您的提交面板将结果发布到排行榜。排行榜默认按 F1（节疤检测）排序——如果您仅提交了干形预测，请点击干形列标题（如 RMSE（树干））以按该指标排序排行榜并查看您的排名。\n\n<br>\n<br>\n\n<p align=\"left\">\n  <img src=\"https://github.com/"
-      },
-      {
-        "index": 1,
-        "title": "Dataset",
-        "content": "# Dataset\nFor this benchmark, we have assembled a dataset consisting of indivdual tree point clouds together with annotations describing whorl positions along the stem as well as stem taper. The data has been pooled from Sweden, Finland and Norway and consists mainly of Scott's Pine trees with a smaller proportion Norway Spruce. \n\nThe dataset, **FOR-wood**, is available for download from Zenodo: https://doi.org/10.5281/zenodo.24083541\n\nThe data consist of:\n* **Training data**: tree point clouds (laz files) with whorl and taper annotations (`branch_references.csv`, `stem_references.csv`)\n* **Test data**: only tree point clouds (laz files), no annotations\n\n**License:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (Attribution-ShareAlike). You may share and adapt the dataset, even commercially, as long as you give appropriate credit and license any derivative datasets under the same terms.",
-        "content_zh": "# 数据集\n针对本基准测试，我们构建了一个包含单株树木点云的数据集，并附有描述树干上轮生枝位置及树干削度的标注。数据汇集自瑞典、芬兰和挪威，主要由欧洲赤松组成，并包含少量挪威云杉。\n\n该数据集**FOR-wood**可从Zenodo下载：https://doi.org/10.5281/zenodo.23012506\n\n数据组成包括：\n* **训练数据**：树木点云（laz格式文件）以及轮生枝和削度标注（`branch_references.csv`、`stem_references.csv`）\n* **测试数据**：仅包含树木点云（laz格式文件），无标注\n\n**许可证：** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)（署名-相同方式共享）。您可以共享和改编该数据集，包括用于商业用途，但须给予适当的署名，并以相同条款许可任何衍生数据集。"
-      },
-      {
-        "index": 2,
-        "title": "Terms",
-        "content": "# Terms and Conditions\n\n1. All participants should register for this benchmark with their real names, affiliations (including department, full name of university/institute/company, country), and affiliation E-mails. Incomplete and redundant registrations will be removed without notice. Each team can have at most six people.\n\n2. All participant must provide a GitHub repository at the beginning of the Review phase. If your method isn't possible to replicate using the repository it will not be eligible for co-authorship. \n\n3. All participants agree to make the results of the benchmark public.\n\n4. The dataset is shared under the Creative Common Attribution-ShareAlike 4.0 International License. You can read the full license in the LICENSE.md when downloading the dataset.\n\nIf the competition manager suspect cheating, the participant will be removed from the competition.",
-        "content_zh": "# 条款与条件\n\n1. 所有参赛者应使用真实姓名、所属机构（包括院系、大学/研究所/公司全称、国家）及机构邮箱注册本基准测试。不完整和重复的注册将被删除，恕不另行通知。每支队伍最多可有六人。\n\n2. 所有参赛者必须提供GitHub仓库。如果无法通过该仓库复现您的方法，将被移除。\n\n3. 所有参赛者同意将基准测试结果公开。\n\n4. 数据集采用知识共享署名-相同方式共享4.0国际许可协议（CC BY-SA 4.0）共享。下载数据集时可在LICENSE.md中阅读完整许可证。\n\n如竞赛管理员怀疑作弊，该参赛者将被移除出竞赛。"
-      }
-    ]
-  },
   "18466": {
     "id": 18466,
     "title": "SemEval 2027 Task 12 - ArtEmotion-28: Subtask 1 - Cross-Cultural Emotion Prediction",
@@ -711,9 +682,9 @@
     "description_zh": "给定一幅艺术作品图像及母语人士用目标语言撰写的描述，预测该描述表达了八种情绪中的哪一种。参与者需同时提交纯文本运行和多模态运行结果，涵盖28种语言。",
     "created_by": "isab7070",
     "created_when": "2026-10-27T16:33:15.278979Z",
-    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793118795/6d42552072fd/logo.png?AWSAccessKeyId=codabench-prod&Signature=ZrILbWwSQfDEi%2F%2FoktFr3I1Nyts%3D&Expires=1798367219",
-    "participants_count": 100,
-    "submissions_count": 253,
+    "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793118795/6d42552072fd/logo.png?AWSAccessKeyId=codabench-prod&Signature=0vYcPxoBSgkfmdJwhYzb3%2F35j5Y%3D&Expires=1798454592",
+    "participants_count": 103,
+    "submissions_count": 261,
     "first_phase_start": null,
     "phases": [
       {

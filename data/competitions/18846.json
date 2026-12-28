@@ -5,7 +5,7 @@
   "description_zh": "训练集不变。测试改为另一来源的实拍水果图，选手只上传预测 CSV，Codabench 计算 Accuracy。",
   "created_by": "junfengyang",
   "created_when": "2026-12-08T13:38:40.611824Z",
-  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-08-1796737120/57973b96a86a/logo.png?AWSAccessKeyId=codabench-prod&Signature=%2BJXYH5eVjRBmIMz8%2FefA1eegJ9M%3D&Expires=1798367202",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-08-1796737120/57973b96a86a/logo.png?AWSAccessKeyId=codabench-prod&Signature=c6turtLu36K6nelAIm6Y3cTnATs%3D&Expires=1798454585",
   "participants_count": 82,
   "submissions_count": 483,
   "first_phase_start": null,

@@ -5,9 +5,9 @@
   "description_zh": "给定一幅艺术作品图像及母语人士用目标语言撰写的描述，预测该描述表达了八种情绪中的哪一种。参与者需同时提交纯文本运行和多模态运行结果，涵盖28种语言。",
   "created_by": "isab7070",
   "created_when": "2026-10-27T16:33:15.278979Z",
-  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793118795/6d42552072fd/logo.png?AWSAccessKeyId=codabench-prod&Signature=ZrILbWwSQfDEi%2F%2FoktFr3I1Nyts%3D&Expires=1798367219",
-  "participants_count": 100,
-  "submissions_count": 253,
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793118795/6d42552072fd/logo.png?AWSAccessKeyId=codabench-prod&Signature=0vYcPxoBSgkfmdJwhYzb3%2F35j5Y%3D&Expires=1798454592",
+  "participants_count": 103,
+  "submissions_count": 261,
   "first_phase_start": null,
   "phases": [
     {
