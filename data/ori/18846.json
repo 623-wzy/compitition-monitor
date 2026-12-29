@@ -5,8 +5,8 @@
   "created_by": "junfengyang",
   "owner_display_name": "junfengyang",
   "created_when": "2026-12-08T13:38:40.611824Z",
-  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-08-1796737120/57973b96a86a/logo.png?AWSAccessKeyId=codabench-prod&Signature=c6turtLu36K6nelAIm6Y3cTnATs%3D&Expires=1798454585",
-  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-08-1796737120/57973b96a86a/logo_icon.png?AWSAccessKeyId=codabench-prod&Signature=tbFzi0fLQh58lDF6GLr5ZmZIU4Y%3D&Expires=1798454585",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-08-1796737120/57973b96a86a/logo.png?AWSAccessKeyId=codabench-prod&Signature=3ET%2BrXd2akE8TO0RFnp5wX4Ogrk%3D&Expires=1798541417",
+  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-08-1796737120/57973b96a86a/logo_icon.png?AWSAccessKeyId=codabench-prod&Signature=HWWy3ukYwVdhi9eXvFbZ5tCK80A%3D&Expires=1798541417",
   "terms": "# 参赛条款\n\n1. 选手应独立完成模型训练与预测，不得抄袭其他选手的预测结果或代码。\n2. 不得尝试攻击评分服务器、窃取隐藏答案或干扰比赛正常运行。\n3. 选手提交的预测结果仅用于本课程教学评分与排名。\n4. 教师和助教可以核查异常高分、重复提交和疑似作弊行为；确认违规者按课程纪律处理。\n5. 比赛时间、提交次数和成绩认定以课程通知及 Codabench 页面公告为准。",
   "pages": [
     {
