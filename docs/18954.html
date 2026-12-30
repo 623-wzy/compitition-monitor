@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PBVS2027 - UPPET Challenge @ CVPR 2027 - Track 3: Thermal Pose Estimation, End-to-End Detection and Pose — Codabench 竞赛监测</title>
+<style>
+:root {
+    --bg: #0f1117;
+    --card-bg: #1a1d2e;
+    --border: #2d3152;
+    --accent: #6c8fff;
+    --accent2: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dev: #34d399;
+    --test: #f59e0b;
+    --other: #94a3b8;
+    --ended: #ef4444;
+    --urgent: #f59e0b;
+    --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Header ── */
+.site-header { background: linear-gradient(135deg, #1a1d2e 0%, #0f1117 100%); border-bottom: 1px solid var(--border); padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.site-header h1 { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+.site-header .meta { color: var(--muted); font-size: .875rem; }
+
+/* ── Grid ── */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; padding: 32px; max-width: 1600px; margin: 0 auto; }
+
+/* ── Card ── */
+.card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; transition: border-color .2s, transform .2s; }
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-title { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.card-title a { color: var(--text); }
+.card-title a:hover { color: var(--accent); text-decoration: none; }
+.card-id { font-size: .75rem; color: var(--muted); white-space: nowrap; }
+.card-desc { font-size: .85rem; color: var(--muted); line-height: 1.6; flex: 1; }
+.card-phases { display: flex; flex-direction: column; gap: 6px; }
+.phase-row { display: flex; align-items: center; gap: 8px; font-size: .8rem; }
+.phase-label { font-weight: 600; width: 38px; }
+.phase-dates { color: var(--muted); }
+.card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border); font-size: .8rem; }
+.participants { color: var(--muted); }
+.participants span { color: var(--text); font-weight: 600; }
+
+/* ── Badges ── */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: .75rem; font-weight: 600; }
+.badge-dev { background: rgba(52,211,153,.15); color: var(--dev); }
+.badge-test { background: rgba(245,158,11,.15); color: var(--test); }
+.badge-other { background: rgba(148,163,184,.1); color: var(--other); }
+
+/* ── Status labels ── */
+.ended { color: var(--ended); font-size: .75rem; }
+.urgent { color: var(--urgent); font-size: .75rem; }
+.normal { color: var(--dev); font-size: .75rem; }
+
+/* ── Detail page ── */
+.detail-wrap { max-width: 960px; margin: 0 auto; padding: 32px; }
+.detail-wrap h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.detail-meta { color: var(--muted); font-size: .875rem; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 16px; }
+.section { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; }
+.section h3 { font-size: 1rem; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+table.phases-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+table.phases-table th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+table.phases-table td { padding: 8px 10px; border-bottom: 1px solid rgba(45,49,82,.5); }
+.page-content { font-size: .875rem; line-height: 1.8; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+.kv-grid { display: grid; grid-template-columns: 160px 1fr; gap: 8px 16px; font-size: .875rem; }
+.kv-key { color: var(--muted); }
+.kv-val { color: var(--text); }
+.no-data { color: var(--muted); font-size: .85rem; }
+.back-link { display: inline-block; margin-bottom: 20px; color: var(--muted); font-size: .875rem; }
+.back-link:hover { color: var(--accent); }
+.ext-link { font-size: .8rem; color: var(--accent); }
+
+/* ── Update page ── */
+.update-wrap { max-width: 960px; margin: 0 auto; padding: 32px; }
+.update-section { margin-bottom: 32px; }
+.update-section h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.update-section h2.new { color: #34d399; }
+.update-section h2.changed { color: #f59e0b; }
+.update-section h2.expired { color: #ef4444; }
+.update-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }
+.update-item .item-title { font-weight: 600; margin-bottom: 4px; }
+.update-item .item-detail { font-size: .85rem; color: var(--muted); }
+.update-empty { color: var(--muted); font-size: .875rem; font-style: italic; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <h1>Codabench 竞赛监测</h1>
+  <div class="meta"><a href="index.html" style="color:var(--muted)">← 返回目录</a></div>
+</header>
+<div class="detail-wrap">
+  <a class="back-link" href="index.html">← 返回竞赛目录</a>
+  <h2>PBVS2027 - UPPET Challenge @ CVPR 2027 - Track 3: Thermal Pose Estimation, End-to-End Detection and Pose</h2>
+  <div class="detail-meta">
+    <span>ID: 18954</span>
+    <span>创建者: mcormier</span>
+    <span>创建时间: 2026-12-16</span>
+    <span>参与人数: 4</span>
+    <span>提交次数: 0</span>
+    <a class="ext-link" href="https://www.codabench.org/competitions/18954/" target="_blank" rel="noopener">在 Codabench 查看 ↗</a>
+  </div>
+
+  <div class="section">
+    <h3>竞赛描述</h3>
+    <div class="page-content">Multi-person 2D human pose estimation on thermal images without ground-truth boxes, trained on all four UPPET datasets and evaluated on UPPET and a hidden thermal test set. Code submission with a strict runtime budget.</div>
+  </div>
+
+  <div class="section">
+    <h3>竞赛阶段</h3>
+    <table class="phases-table">
+      <thead><tr><th>阶段</th><th>开始</th><th>截止</th><th>每日提交上限</th></tr></thead>
+      <tbody><tr><td><span class='badge badge-dev'>开发</span> Development</td><td>2026-12-28</td><td>2027-02-24</td><td>5</td></tr><tr><td><span class='badge badge-test'>测试</span> Final</td><td>2027-02-24</td><td>2027-02-27</td><td>1</td></tr></tbody>
+    </table>
+  </div>
+
+<div class='section'><h3>Overview</h3><div class='page-content'># PBVS2027 - UPPET Challenge @ CVPR 2027 - Track 3: Thermal Pose Estimation, End-to-End Detection and Pose
+
+**PBVS2027 - UPPET Challenge @ CVPR 2027** (Perception Beyond the Visible Spectrum workshop)
+
+Human pose estimation (HPE) on thermal infrared (TIR) imagery is key for privacy-friendly, around-the-clock surveillance and safety applications, but thermal datasets are small and sensors differ widely in resolution, viewpoint and thermal contrast. The UPPET benchmark [1] unifies four thermal pedestrian pose datasets (LLVIP-Pose, OpenThermalPose, CAMEL-P, TPE) under a common annotation format.
+
+This challenge asks for **lightweight pose estimators that generalize**: every submission is code, run by the organizers on a fixed GPU (NVIDIA A10) under a strict prediction-time budget that targets real-time capable models, and the final ranking uses a **new, hidden thermal test set recorded with other camera setups, viewpoints and scenes**, never released to participants.
+
+## The three tracks
+
+| Track | Task | Training data | Person boxes at test time |
+|---|---|---|---|
+| 1 - Single-source domain generalization | top-down 2D HPE | four models, each trained on **one** UPPET dataset only | given |
+| 2 - Specialization | top-down 2D HPE | all four UPPET training sets | given |
+| 3 - Detection and pose estimation | multi-person 2D HPE | all four UPPET training sets | **not given** |
+
+You are on the page of **Track 3: Detection and pose estimation**.
+
+In Track 3 you submit **one system** trained on the union of the four UPPET training sets that finds every person itself: a person detector followed by a top-down pose estimator, or a one-stage / single-stage model. No ground-truth boxes are given.
+
+## Phases
+
+| Phase | Dates | Data | Submissions |
+|---|---|---|---|
+| Development (validation) | 28 Dec 2026 - 23 Feb 2027 (AoE) | subset of the public UPPET test split | 5 per day, 100 in total |
+| Final (test) | 24 - 26 Feb 2027 (AoE) | UPPET subset + hidden thermal test set | 1 per day, 3 in total; the **last** one counts |
+
+**Teams:** one Codabench account per team and track; no separate team registration. The top five teams of the final ranking declare their members, affiliations and accounts in the fact sheet (Terms, Sec. 4 and 5).
+
+The development phase uses public ground truth: its leaderboard is for checking your pipeline, runtime and format, not for ranking. The development and final phases run the **same pipeline with the same speed requirement** (prediction time per image or person) and evaluation sets of similar size, so a submission that runs in the development phase also runs in the final phase.
+
+## Important dates
+
+| | |
+|---|---|
+| Challenge opens, development phase | 28 Dec 2026 |
+| Development phase ends, registration closes | 23 Feb 2027, AoE |
+| Final phase starts | 24 Feb 2027, AoE |
+| Final submission deadline | 26 Feb 2027, AoE |
+| Top five: code, weights and fact sheet (method description with a pipeline figure); code verification starts | 1 Mar 2027, AoE |
+| Participant papers ready for review (PBVS) | 5 Mar 2027, see Publication |
+| PBVS workshop, results and awards | June 2027, CVPR 2027 |
+
+## Organizers
+
+Dr.-Ing. Mickael Cormier, Fraunhofer IOSB, Karlsruhe, Germany (see the Organizers page).
+
+**Contact: pbvs.uppet.challenge@gmail.com.** Please always write to this challenge address, not to an organizer&#x27;s personal or work address: all organizers read it, so someone can answer even when one of us is unavailable.
+
+## Reference
+
+[1] M. Cormier, A. Specker, J. Beyerer. *UPPET: Unified Pedestrian Pose Estimation in Thermal Imaging.* CVPR Workshops (PBVS), 2025. Code: https://github.com/MickaelCormier/uppet · Data: https://huggingface.co/datasets/MCormier-KA/uppet_dataset
+
+If you use the data, cite UPPET **and its component datasets** (BibTeX on the Data page).
+
+**Starting kit:** https://github.com/MickaelCormier/pbvs-2027-uppet-challenge-track-3-starter-kit (also in the Files tab).</div></div><div class='section'><h3>Data</h3><div class='page-content'># Data
+
+## Training data: UPPET v1.1
+
+The challenge uses **UPPET v1.1** in every track (current release v1.1.1, which only completes the category metadata of four TPE files; changes since v1.0: see the Hugging Face page). Download it from Hugging Face: https://huggingface.co/datasets/MCormier-KA/uppet_dataset and run its preparation script (it fetches CAMEL, LLVIP and OpenThermalPose from their original sources).
+
+| Dataset | Train images | Train poses | Test images | Test poses |
+|:---|---:|---:|---:|---:|
+| LLVIP-Pose | 6,854 | 18,633 | 3,463 | 7,500 |
+| OpenThermalPose (OTP) | 4,511 | 10,537 | 1,579 | 3,740 |
+| CAMEL-P | 2,151 | 18,259 | 775 | 7,692 |
+| TPE | 9,775 | 38,887 | 4,546 | 13,676 |
+| **All** | **23,291** | **86,316** | **10,363** | **32,608** |
+
+Poses: persons with keypoints. UPPET v1.1 also contains persons with a box but without keypoints (see below).
+
+**Track 3 training file:** `annotations/specialization/train_uppet_all.json` (boxes and keypoints; train your detector on these boxes).
+
+Keypoints follow the PoseTrack18 topology, 17 entries: `nose, head_bottom, head_top, left_ear, right_ear, left/right shoulder, elbow, wrist, hip, knee, ankle`. **The ears are never labelled** (visibility 0), so 15 keypoints are evaluated.
+
+**Persons without keypoints:** in the evaluation they are part of the ground truth in every track and are ignored by the keypoint AP. Detecting them is neither rewarded nor penalised. For training, use them as boxes (detector, single-stage) and skip them in the keypoint loss.
+
+The UPPET test split is public. **Using UPPET test images in any form of training (including self-training, pseudo-labels, domain adaptation or calibration) is forbidden** (see Terms).
+
+## Evaluation data
+
+- **Development phase:** 2,476 images drawn at random from the UPPET test split (about 2,000 poses per dataset), renamed and shuffled.
+- **Final phase:** a further UPPET test subset plus a **hidden thermal test set** recorded at other sites and in other seasons, with other camera setups (lenses, camera settings, 640×480 and 800×600), viewpoints (including elevated and top-down views) and scenes (pedestrians, seated groups, cyclists, e-scooter riders). It is never released.
+
+## Licences
+
+UPPET annotations are released under CC BY-NC-SA 3.0; the images keep the terms of their sources (LLVIP: non-commercial research; CAMEL; OpenThermalPose; TPE: see the dataset README). The challenge is for **non-commercial research only**.
+
+## Citation
+
+If you use the data, cite UPPET and its component datasets:
+
+```bibtex
+@InProceedings{Cormier_2025_CVPR,
+    author    = {Cormier, Mickael and Specker, Andreas and Beyerer, J\&quot;urgen},
+    title     = {UPPET: Unified Pedestrian Pose Estimation in Thermal Imaging},
+    booktitle = {Proceedings of the Computer Vision and Pattern Recognition Conference (CVPR) Workshops},
+    month     = {June},
+    year      = {2025},
+    pages     = {4551-4560}
+}
+
+@InProceedings{Cormier_2024_ACCV,
+    author    = {Cormier, Mickael and Ng Zhi Yi, Caleb and Specker, Andreas and Bla{\ss}, Benjamin and Heizmann, Michael and Beyerer, J{\&quot;u}rgen},
+    title     = {Leveraging Thermal Imaging for Robust Human Pose Estimation in Low-Light Vision},
+    booktitle = {Proceedings of the Asian Conference on Computer Vision (ACCV) Workshops},
+    month     = {December},
+    year      = {2024}
+}
+
+@InProceedings{jia2021llvip,
+    author    = {Jia, Xinyu and Zhu, Chuang and Li, Minzhen and Tang, Wenqi and Zhou, Wenli},
+    title     = {LLVIP: A visible-infrared paired dataset for low-light vision},
+    booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision},
+    pages     = {3496--3504},
+    year      = {2021}
+}
+
+@InProceedings{kuzdeuov2014,
+    author    = {Kuzdeuov, Askat and Taratynova, Darya and Tleuliyev, Alim and Varol, Huseyin Atakan},
+    title     = {OpenThermalPose: An Open-Source Annotated Thermal Human Pose Dataset and Initial YOLOv8-Pose Baselines},
+    booktitle = {2024 18th IEEE International Conference on Automatic Face and Gesture Recognition (FG)},
+    year      = {2024},
+    doi       = {10.1109/FG59268.2024.10581992}
+}
+
+@InProceedings{gebhardt2018camel,
+    author    = {Gebhardt, Evan and Wolf, Marilyn},
+    title     = {Camel dataset for visual and thermal infrared multiple object detection and tracking},
+    booktitle = {2018 15th IEEE international conference on advanced video and signal based surveillance (AVSS)},
+    year      = {2018}
+}
+```</div></div><div class='section'><h3>Evaluation</h3><div class='page-content'># Evaluation
+
+## Metric
+
+COCO keypoint **AP** (mean over OKS thresholds 0.50:0.05:0.95), computed with `pycocotools` `COCOeval(iouType=&quot;keypoints&quot;)`:
+
+- **15 keypoints are evaluated**: the PoseTrack18 topology without the ears (see the Data page). Predictions still have 17 entries per person; the two ear entries are never labelled and are ignored.
+- **Per-keypoint OKS sigmas**: the COCO values, except for the two PoseTrack head keypoints, which get the shoulder value
+  `.079` instead of the COCO eye value `.025`. *Head top* and *head bottom* are less precisely defined than eyes, and at
+  thermal resolutions they cannot be located to eye precision; the challenge targets poses usable for downstream activity
+  recognition, where the head position matters more than its exact landmark:
+  `nose .026, head_bottom .079, head_top .079, left_ear .035, right_ear .035 (not evaluated), shoulders .079, elbows .072, wrists .062, hips .107, knees .087, ankles .089`.
+  (The UPPET paper used `.025` for both head keypoints; AP with the paper sigmas is listed in the detailed results.)
+- Object scale: the area of the ground-truth annotation; up to **100** predictions per image count (`maxDets = 100`, the highest-scoring ones; COCO uses 20, crowded surveillance frames can hold more persons).
+- Your **per-person score matters**: predictions are ranked by it across the whole dataset.
+
+AP is computed **separately for each dataset** and combined as a weighted mean:
+
+- **Development phase: Score = (AP_llvip + AP_otp + AP_camel + AP_tpe) / 4**, so the small datasets count as much as the large ones.
+- **Final phase: Score = ½ · (AP_llvip + AP_otp + AP_camel + AP_tpe) / 4 + ½ · AP_hidden.** The hidden test set decides half of the ranking; the UPPET part keeps the ranking comparable with the UPPET benchmark.
+
+The leaderboard shows the score, AP per dataset, AP hard, the AP on the hidden test set (*Hidden set*, final phase only; empty in the development phase) and the **runtime**. The detailed results of every submission add AP50, AP75, AR, AP per dataset, and four numbers that are **never ranked**:
+
+- **AP body**: AP without the head keypoints (nose, head bottom, head top, ears), weighted like the score. Skeleton-based activity recognition relies mostly on the body.
+- **AP easy / medium / hard**: AP per crowd level of the person, with the CrowdPose crowd index computed per person: keypoints of all other persons inside the person&#x27;s box divided by its own labelled keypoints (easy &lt; 0.1 &lt;= medium &lt; 0.8 &lt;= hard). Each prediction belongs to the person of its image with the highest OKS; a level is evaluated on its persons and their predictions (predictions belonging to nobody stay false positives). Pooled over all images (per dataset, the hard level is too small).
+
+The detailed results of each submission list all numbers per dataset.
+
+**Ties:** final scores that differ by less than 0.002 (0.2 AP points, about two standard deviations of the score difference of two similar models on the final evaluation set) count as a tie. Tied submissions are ranked by their lower prediction time.
+
+## Hardware and time limits
+
+Submissions run on a single **NVIDIA A10 (24 GB)** whose graphics clock is **fixed at 1,050 MHz**, so that every submission runs at the same speed, inside the challenge Docker image (see Submission), without network access.
+
+The challenge targets **real-time capable models**. Three limits apply:
+
+| Limit | Measures | Value | When exceeded |
+|---|---|---|---|
+| **Prediction budget** (ingestion program) | the time spent in `predict_batch` / `predict_image`: reading the images, preprocessing, inference and decoding | **30 s** on the development set (2,476 images, 2,476 images), i.e. 12.1 ms per image | the ingestion stops with &quot;prediction budget exceeded&quot; and the submission scores nothing |
+| **`load_model` limit** (ingestion program) | importing `run.py` and `load_model` (engine building, compilation, INT8 calibration, warm-up), per model | 15 min per model | the ingestion stops and the submission scores nothing |
+| **Codabench execution time limit** (platform) | the whole job: container start, data copy, ingestion and scoring | 30 min | the platform kills the job; not reached by submissions within the two limits above |
+
+The final phase applies the **same rate** (12.1 ms per image) to the final evaluation set. Not counted anywhere: pulling the image, starting the container, copying the data, turning your returned poses into the predictions file, and the scoring. Return numpy arrays or plain lists: anything else (e.g. objects that compute on conversion) is converted inside your call and counted. In the development phase, the ingestion log of every submission lists the time per stage (import, `load_model`, prediction), the model time per image (warm-up calls and steady state) and the peak GPU memory, so you can check your margin. In the final phase, logs are hidden (the hidden test set is never shown).
+
+**What fits.** The budget was calibrated on this A10 at 1,050 MHz with TensorRT FP16 engines and a straightforward Python pipeline (development set of Track 2, 2,476 images, 8,359 persons; times include reading the images; the single-stage rows use the starter-kit recipes of Track 3):
+
+| Model | Prediction time | Fits the Track 2 budget (18 s) |
+|---|---|---|
+| ViTPose-B, 256x192 | 10.8 s | yes |
+| ViTPose-B with flip test | 20 s | no (flip test doubles the compute) |
+| ViTPose-L, 256x192 | about 23.5 s (stopped after 1,920 of 2,476 images) | no |
+| ViTPose-L with flip test | 57 s | no |
+| YOLO26m-pose, 640 (single-stage, Track 3) | 12.5 s | budget of Track 3: 30 s, yes |
+| RF-DETR-Keypoint, DINOv2-S, 576 (single-stage, Track 3, 100 persons per image) | 18.5 s | budget of Track 3: 30 s, yes |
+
+An unmodified ViTPose-L does not fit, even with an optimal pipeline (its engine alone needs 20 s); a ViTPose-B does. Models between B and L fit with pruning, distillation, quantization (e.g. INT8), token reduction or careful engineering, which are part of the task. Heavy ensembles are deliberately out of scope.
+
+The leaderboard column *Runtime* is the prediction time in seconds (not ranked; it only breaks ties).</div></div><div class='section'><h3>Submission</h3><div class='page-content'># Submission
+
+This is a **code submission** challenge. Upload a zip whose root contains `run.py` (plus your weights and code). The organizers&#x27; ingestion program imports it and calls it on every evaluation image.
+
+## Interface
+
+```python
+# run.py
+def load_model():
+    &quot;&quot;&quot;Optional. Called once before the first image.&quot;&quot;&quot;
+
+def predict_image(sample):
+    &quot;&quot;&quot;sample = {
+        &quot;image_id&quot;: int, &quot;file_name&quot;: str, &quot;image_path&quot;: str,   # read the image yourself
+        &quot;width&quot;: int, &quot;height&quot;: int,
+    }&quot;&quot;&quot;
+    # every person you find (no boxes are given):
+    return [{&quot;keypoints&quot;: kps,     # (17, 3): x, y, confidence in image pixels
+             &quot;score&quot;: s}, ...]     # per-person score: used to rank detections
+    # or: {&quot;keypoints&quot;: (N, 17, 3), &quot;scores&quot;: (N,)}
+    # at most 100 persons per image are kept and scored (maxDets = 100).
+
+# Optional, recommended for speed: if defined, it is used INSTEAD of predict_image and is
+# called with up to 32 samples at a time, so you can batch the crops of several images.
+def predict_batch(samples):
+    return [predict_image(s) for s in samples]   # one result per sample, in order
+```
+
+Numpy arrays, torch tensors and nested lists are all accepted. Images are 8-bit thermal images stored as 3-channel JPEG/PNG; their file names are anonymous.
+
+## Environment
+
+Your code runs in the public Docker image **`ghcr.io/mickaelcormier/uppet27-runtime:0.2`** (the same image runs the scoring), on one **NVIDIA A10 (24 GB, Ampere, sm_86, graphics clock fixed at 1,050 MHz)** in a virtual machine with **20 CPU cores and 40 GB RAM**, **without network access**. One submission runs at a time.
+
+| Component | Version |
+|---|---|
+| OS | Ubuntu 22.04 |
+| Python | 3.11.14 |
+| PyTorch / torchvision | 2.9.1 / 0.24.1 (CUDA 12.8, cuDNN 9.10) |
+| TensorRT (Python package `tensorrt-cu12`) | 10.13.3 |
+| ONNX / ONNX Runtime GPU | 1.19.1 / 1.23.2 (TensorRT, CUDA and CPU execution providers) |
+| NumPy, SciPy, OpenCV (headless), Pillow | 2.3.4, 1.16.3, 4.14, 11.3 |
+| timm, einops | 1.0.32, 0.8.2 |
+| pycocotools, faster-coco-eval | 2.0.11, 1.8.1 |
+
+The complete package list is `image_packages.txt` in the starting kit. Test locally with exactly this image:
+
+```bash
+docker pull ghcr.io/mickaelcormier/uppet27-runtime:0.2
+docker run --rm --gpus all --network none -v $PWD/my_submission:/sub ghcr.io/mickaelcormier/uppet27-runtime:0.2 \
+    python -c &quot;import sys; sys.path.insert(0, &#x27;/sub&#x27;); import run&quot;   # your run.py imports without errors
+```
+
+The starting kit README shows how to check your `run.py` in this image (output format and speed) before submitting.
+
+- **Extra packages** (e.g. MMPose, Ultralytics, RF-DETR are *not* in the image): ship them inside your zip and add them to `sys.path` in `run.py` (pure Python, or compiled for Python 3.11 / x86_64 / CUDA 12.8). `pip install` at run time is not possible (no network) and not allowed.
+- **Files:** your working directory is the root of your unzipped submission; the input data are read-only. Write temporary files (e.g. TensorRT engines built at run time) to `/tmp`. Nothing persists between evaluations: every evaluation starts from your zip.
+
+## TensorRT, INT8 and warm-up
+
+Preparing a fast model is part of the task. Allowed:
+
+- **Offline (before submitting):** ONNX export, TensorRT engines, INT8 post-training quantization (PTQ), quantization-aware training, pruning. Ship the engines, ONNX files or calibration caches in your zip. Engines are GPU- and version-specific: build them for the A10 (sm_86) or with hardware compatibility `AMPERE_PLUS`, with TensorRT **10.13.3** as in the image.
+- **At evaluation time, in `load_model`:** building engines, `torch.compile`, autotuning, INT8 calibration (&quot;PTQ on the fly&quot;) and warm-up runs. This time counts against the **`load_model` limit (15 min per model)**, not against the prediction budget.
+- **Calibration data** (offline or in `load_model`): only UPPET **training** images of your track shipped in your zip, a calibration cache computed from them, or synthetic inputs. Never the evaluation images: `load_model` must not read them, and no calibration, adaptation or statistics may be computed on them during prediction (Terms, Sec. 1 and 3).
+
+## Starting kit
+
+The starting kit (https://github.com/MickaelCormier/pbvs-2027-uppet-challenge-track-3-starter-kit, also in the Files tab) contains a format example (`run.py`), starter recipes with allow-listed weights (simple, complete pipelines to show how to participate; they are not the organizers&#x27; baselines of Terms, Sec. 5), the fact-sheet template, `make_local_task.py`, which converts the public UPPET test annotations into the task layout used on the server, and `check_submission.py`, which runs your `run.py` on it as the server does and checks the output format and the speed (no scoring: scores come from the development leaderboard):
+
+```bash
+python make_local_task.py --uppet-root /path/to/uppet_dataset/data --track 3 \
+       --poses-per-dataset 2000 --time-budget 30 --out local_task
+python check_submission.py --task local_task --submission my_submission --images 500
+```
+
+## Limits
+
+| Phase | per day | in total | counts |
+|---|---|---|---|
+| Development | 5 | 100 | - |
+| Final | 1 | 3 | the **last** successfully scored submission |
+
+**One account per team in this track.** A team may use a different account in each track (useful for the storage quota below), but within a track all submissions come from one account (the top five teams name it in the fact sheet). Submitting from several accounts in a track leads to the disqualification of all accounts of the team (Terms, Sec. 4).
+
+**Storage quota:** every Codabench user has 15 GB of storage, and every uploaded submission counts against it. The organizers cannot raise it. Keep submissions small (weights in FP16 / INT8 without optimizer states, no training data, no duplicate model formats) and delete old development submissions under *Resources -&gt; Quota and Cleanup* when needed, but **never delete your final-phase submissions** (the last one counts and is used for the code verification).</div></div><div class='section'><h3>FAQ</h3><div class='page-content'># FAQ
+
+Short answers with examples. The **Terms** and **Evaluation** pages are binding; this page only illustrates them. Missing a case? Remember that **anything the Terms do not explicitly allow is forbidden**. If you still need an answer, write to pbvs.uppet.challenge@gmail.com; answers are added here for everyone. Please use this challenge address, not an organizer&#x27;s personal or work address, so that another organizer can answer when one is unavailable.
+
+## Data and training
+
+**Can I choose the best checkpoint by evaluating on the UPPET test annotations?**
+Yes. Choosing among models you trained (epoch, hyperparameters, thresholds) is *selection* and may use any UPPET split, including the public test annotations and the development leaderboard. The final ranking also uses a hidden test set, where this does not help.
+
+**Can I fine-tune, pseudo-label or calibrate INT8 on UPPET test images?**
+No. That is *learning*: anything computed from images that ends up in your submission (weights, batch-norm statistics, quantization calibration, pseudo-labels) uses only the UPPET training data of your track.
+
+**Can I use the visible-light images of LLVIP, unlabelled frames of the TPE videos, or synthetic thermal images?**
+No. No external data of any kind, including unused parts of the source datasets.
+
+**Can I run self-supervised pretraining (MAE, DINO, ...) on the UPPET training images?**
+Yes, starting from an allowed checkpoint (or from scratch), on the UPPET training data of your track only.
+
+**Can I distill from a large teacher?**
+Yes, if you train the teacher yourself under the same rules (allowed initialisation, same training data) and hand it in with your code.
+
+## Pretrained weights
+
+| Example | Allowed? |
+|---|---|
+| timm ViT-B ImageNet-21k, ConvNeXt ImageNet-1k, torchvision ResNet-50 | yes |
+| Official MAE ViT-L, official DINOv2 ViT-B/14 (with or without registers) | yes |
+| A DINOv2 model you continued pretraining on other data | no |
+| ViTPose, RTMPose, HRNet COCO-keypoint checkpoints | no |
+| CLIP, SigLIP, SAM, EVA or other models not on the list | no |
+| YOLO / YOLO-pose architecture initialised from ImageNet-1k **classification** weights (e.g. `yolo26m-cls.pt`) | yes |
+| RF-DETR / RF-DETR-keypoint architecture with the official **DINOv2** weights in the encoder, decoder trained from scratch | yes |
+| YOLO-pose, RTMO, RF-DETR-keypoint **keypoint checkpoints** (trained on COCO keypoints) | no |
+| Any **detection** or segmentation checkpoint (e.g. `yolo26m.pt`, `rf-detr-medium.pth`, COCO / Objects365 weights) | no |
+
+**Can I load an allowed checkpoint from timm, Hugging Face or another library instead of the original release?**
+Yes, if it is the same network: identical to the official file (e.g. Meta&#x27;s DINOv2, FAIR&#x27;s MAE) up to an exact, lossless re-parameterisation (renamed tensors, unused tensors dropped, a position embedding folded into a token as timm does for DINOv2). File hashes cannot match across formats, so check it by reconstructing the official tensors from your copy, and keep that check for the fact sheet. Copies that differ are not allowed: for example, OpenMMLab&#x27;s `mae_pretrain_vit_huge_20230913.pth` has a 16×16 patch embedding that does not match the official 14×14 MAE ViT-H weights (use the official file, or timm&#x27;s `vit_huge_patch14_224.mae`, which is identical to it).
+
+**Can I remove blocks from an allowed backbone, prune it or change its patch size?**
+Yes. Truncating (e.g. keeping the first blocks of a ViT-L), pruning, resizing the patch embedding or interpolating position embeddings are adaptations of an allowed checkpoint, not a new pretrained model.
+
+**My library downloaded weights by itself. Is that a problem?**
+Yes, if they are not on the allow-list: a forbidden checkpoint must never be loaded, not even briefly. Known traps: Ultralytics&#x27; AMP self-check downloads the COCO detector `yolo26n.pt` (switch it off, as the starting kit does); `YOLO(&quot;yolo26m-pose.pt&quot;)` loads COCO keypoints; RF-DETR models load COCO / Objects365 weights unless `pretrain_weights` points to your own start file with the official DINOv2 encoder; MMPose&#x27;s ViTPose configs point `init_cfg` to the OpenMMLab MAE files (the ViT-H one is not allowed, see above), and fine-tuning configs set `load_from` to COCO checkpoints. The starting-kit recipes handle these cases.
+
+
+## Evaluation
+
+**Which keypoints count?** 15: the PoseTrack18 keypoints without the ears, with the per-keypoint sigmas on the Evaluation page. Your output still has 17 entries per person (PoseTrack18 order); the ears are never labelled and are ignored, so predict any value for them.
+
+**Does my person score matter?** Yes. AP ranks all predictions of a dataset by score; a good score orders correct poses before poor ones.
+
+**How many poses do I return?** Up to 100 per image are kept and count for the metric (`maxDets = 100`). Missing persons cost recall; extra detections with low scores cost little.
+
+**Some persons have a box but no keypoints. Am I punished for detecting them?** No. UPPET v1.1 annotates them as persons without keypoints; the keypoint AP ignores them, so poses predicted for them count neither as correct nor as false positives.
+
+**Which submission counts in the final phase?** Your last successfully scored one, not your best.
+
+**What counts against the prediction budget?** Only the time spent in `predict_batch` / `predict_image`: reading the images, preprocessing, inference and decoding. Turning the returned poses into the predictions file is not counted (return numpy arrays or plain lists). Development phase: **30 s**, i.e. 12.1 ms per image. Loading the model, building engines, compiling, INT8 calibration and warm-up in `load_model` are not counted there; they have their own limit of 15 min per model. Exceeding either limit means no score.
+
+**Will a ViTPose-L fit?** Not unmodified: on the A10 it needs 24 s for the Track 2 development set (budget 18 s), and its engine alone already 20 s. A ViTPose-B needs 11 s. Models between B and L fit with pruning, distillation, quantization or token reduction (see the table on the Evaluation page).
+
+**Should I warm up the model?** Yes, in `load_model` (a few dummy batches): warm-up there counts against the `load_model` limit, whereas slow first calls in `predict_batch` count against the prediction budget.
+
+**Can I build TensorRT engines or calibrate INT8 (&quot;PTQ on the fly&quot;) during the evaluation?**
+Yes, in `load_model`; the time counts against the `load_model` limit (15 min per model), not against the prediction budget. Calibration data: UPPET training images of your track shipped in your zip, a calibration cache, or synthetic inputs (random noise or augmented training images, not generated images). Never the evaluation images.
+
+**Can I ship prebuilt engines instead?**
+Yes, it shortens `load_model`. Build them with TensorRT 10.13.3 (as in the image) for the A10 (sm_86) or with hardware compatibility `AMPERE_PLUS`. An engine built in one evaluation is not kept for the next one: every evaluation starts from your zip.
+
+**A library I need (MMPose, Ultralytics, RF-DETR, ...) is not in the image. What can I do?**
+Ship it inside your zip and add it to `sys.path` in `run.py` (pure Python, or compiled for Python 3.11 / x86_64 / CUDA 12.8). There is no network, so `pip install` at run time does not work.
+
+**Can I use test-time augmentation or several models?** Yes, within the prediction budget. Each image is processed on its own: no tracking or statistics across evaluation images.
+
+**Codabench says my storage is full. What can I do?**
+Every Codabench user has a 15 GB quota, which the organizers cannot change. Delete old development submissions under *Resources -&gt; Quota and Cleanup* (never your final-phase submissions) and keep your zips small: weights in FP16 or INT8 without optimizer states, no training data, one model format.
+
+**Can I submit from a second account to get more submissions?**
+No. Within a track, each team submits from one account. On evidence of several accounts, all accounts of the team are disqualified.
+
+**Can our team use a different account in each track?**
+Yes, one account per track (for example to keep each track within the 15 GB storage quota). If your team is among the top five, the fact sheet of each track names the account used in that track.
+
+**Can I see the validation images?** They are a subset of the public UPPET test split. The hidden final test set is never released.</div></div><div class='section'><h3>Publication</h3><div class='page-content'># Publication Opportunities
+
+All participants are warmly invited to prepare and submit a full research paper describing their methods, findings and contributions developed within the scope of this challenge. Accepted papers will be published in the official proceedings of the **CVPR 2027 workshops**.
+
+Manuscripts must follow the **CVPR 2027 Author Guidelines**. All submissions undergo a **double-blind peer review**. Challenge papers must be **ready for review by 5 March 2027**; submission details: [PBVS website](https://pbvs-workshop.github.io/).
+
+- Please give the submission ID of your paper in the fact sheet; if your paper is not submitted yet, send the ID by e-mail as soon as you have it.
+- The organizers&#x27; challenge summary paper describes the verified top methods and cites the accepted participant papers.</div></div><div class='section'><h3>Organizers</h3><div class='page-content'># Organizers
+
+**Dr.-Ing. Mickael Cormier**, Fraunhofer IOSB, Karlsruhe, Germany
+
+## Contact
+
+For any questions, please contact Dr.-Ing. Mickael Cormier at **pbvs.uppet.challenge@gmail.com**.
+
+Please always write to this challenge address, not to an organizer&#x27;s personal or work address: all organizers read it, so someone can answer even when one of us is unavailable.
+
+Questions about the rules: check the FAQ first; anything the Terms do not explicitly allow is forbidden. Answers to new questions are published for everyone in the FAQ.</div></div>
+
+</div>
+</body>
+</html>
