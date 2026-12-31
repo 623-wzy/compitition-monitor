@@ -5,9 +5,9 @@
   "description_zh": "仅给定一幅艺术品图像和一种目标语言，预测该语言标注者中给出积极回应的比例。按画作内部文化对比度排序：系统是否能识别哪些文化对同一图像的解读比其他文化更为积极。",
   "created_by": "isab7070",
   "created_when": "2026-10-27T16:38:06.540156Z",
-  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793119086/01e743c6f40a/logo.png?AWSAccessKeyId=codabench-prod&Signature=odPyavzpUi4FweTDqlY3xDQOi6A%3D&Expires=1798628621",
-  "participants_count": 94,
-  "submissions_count": 237,
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793119086/01e743c6f40a/logo.png?AWSAccessKeyId=codabench-prod&Signature=QTZcoJTbuM4SWCPWjaLR75luDXA%3D&Expires=1798716144",
+  "participants_count": 97,
+  "submissions_count": 245,
   "first_phase_start": null,
   "phases": [
     {

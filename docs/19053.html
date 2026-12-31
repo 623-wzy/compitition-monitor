@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2nd Mars Landslide Segmentation (Mars-LS) Challenge — Codabench 竞赛监测</title>
+<style>
+:root {
+    --bg: #0f1117;
+    --card-bg: #1a1d2e;
+    --border: #2d3152;
+    --accent: #6c8fff;
+    --accent2: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --dev: #34d399;
+    --test: #f59e0b;
+    --other: #94a3b8;
+    --ended: #ef4444;
+    --urgent: #f59e0b;
+    --radius: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Header ── */
+.site-header { background: linear-gradient(135deg, #1a1d2e 0%, #0f1117 100%); border-bottom: 1px solid var(--border); padding: 24px 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.site-header h1 { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+.site-header .meta { color: var(--muted); font-size: .875rem; }
+
+/* ── Grid ── */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; padding: 32px; max-width: 1600px; margin: 0 auto; }
+
+/* ── Card ── */
+.card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; transition: border-color .2s, transform .2s; }
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-title { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.card-title a { color: var(--text); }
+.card-title a:hover { color: var(--accent); text-decoration: none; }
+.card-id { font-size: .75rem; color: var(--muted); white-space: nowrap; }
+.card-desc { font-size: .85rem; color: var(--muted); line-height: 1.6; flex: 1; }
+.card-phases { display: flex; flex-direction: column; gap: 6px; }
+.phase-row { display: flex; align-items: center; gap: 8px; font-size: .8rem; }
+.phase-label { font-weight: 600; width: 38px; }
+.phase-dates { color: var(--muted); }
+.card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border); font-size: .8rem; }
+.participants { color: var(--muted); }
+.participants span { color: var(--text); font-weight: 600; }
+
+/* ── Badges ── */
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: .75rem; font-weight: 600; }
+.badge-dev { background: rgba(52,211,153,.15); color: var(--dev); }
+.badge-test { background: rgba(245,158,11,.15); color: var(--test); }
+.badge-other { background: rgba(148,163,184,.1); color: var(--other); }
+
+/* ── Status labels ── */
+.ended { color: var(--ended); font-size: .75rem; }
+.urgent { color: var(--urgent); font-size: .75rem; }
+.normal { color: var(--dev); font-size: .75rem; }
+
+/* ── Detail page ── */
+.detail-wrap { max-width: 960px; margin: 0 auto; padding: 32px; }
+.detail-wrap h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
+.detail-meta { color: var(--muted); font-size: .875rem; margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 16px; }
+.section { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; }
+.section h3 { font-size: 1rem; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+table.phases-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+table.phases-table th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+table.phases-table td { padding: 8px 10px; border-bottom: 1px solid rgba(45,49,82,.5); }
+.page-content { font-size: .875rem; line-height: 1.8; color: var(--muted); white-space: pre-wrap; word-break: break-word; }
+.kv-grid { display: grid; grid-template-columns: 160px 1fr; gap: 8px 16px; font-size: .875rem; }
+.kv-key { color: var(--muted); }
+.kv-val { color: var(--text); }
+.no-data { color: var(--muted); font-size: .85rem; }
+.back-link { display: inline-block; margin-bottom: 20px; color: var(--muted); font-size: .875rem; }
+.back-link:hover { color: var(--accent); }
+.ext-link { font-size: .8rem; color: var(--accent); }
+
+/* ── Update page ── */
+.update-wrap { max-width: 960px; margin: 0 auto; padding: 32px; }
+.update-section { margin-bottom: 32px; }
+.update-section h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.update-section h2.new { color: #34d399; }
+.update-section h2.changed { color: #f59e0b; }
+.update-section h2.expired { color: #ef4444; }
+.update-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }
+.update-item .item-title { font-weight: 600; margin-bottom: 4px; }
+.update-item .item-detail { font-size: .85rem; color: var(--muted); }
+.update-empty { color: var(--muted); font-size: .875rem; font-style: italic; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <h1>Codabench 竞赛监测</h1>
+  <div class="meta"><a href="index.html" style="color:var(--muted)">← 返回目录</a></div>
+</header>
+<div class="detail-wrap">
+  <a class="back-link" href="index.html">← 返回竞赛目录</a>
+  <h2>2nd Mars Landslide Segmentation (Mars-LS) Challenge</h2>
+  <div class="detail-meta">
+    <span>ID: 19053</span>
+    <span>创建者: pbvs_mars</span>
+    <span>创建时间: 2026-12-26</span>
+    <span>参与人数: 5</span>
+    <span>提交次数: 0</span>
+    <a class="ext-link" href="https://www.codabench.org/competitions/19053/" target="_blank" rel="noopener">在 Codabench 查看 ↗</a>
+  </div>
+
+  <div class="section">
+    <h3>竞赛描述</h3>
+    <div class="page-content">Binary segmentation of Martian surface structures from multimodal imagery.</div>
+  </div>
+
+  <div class="section">
+    <h3>竞赛阶段</h3>
+    <table class="phases-table">
+      <thead><tr><th>阶段</th><th>开始</th><th>截止</th><th>每日提交上限</th></tr></thead>
+      <tbody><tr><td><span class='badge badge-dev'>开发</span> Development phase</td><td>2026-12-27</td><td>2027-02-23</td><td>5</td></tr><tr><td><span class='badge badge-test'>测试</span> Final testing phase</td><td>2027-02-23</td><td>2027-02-25</td><td>5</td></tr></tbody>
+    </table>
+  </div>
+
+<div class='section'><h3>Overview</h3><div class='page-content'># 2nd Mars Landslide Segmentation (Mars-LS) Challenge
+
+### Important dates
+
+All times are in **Central European Time (CET, UTC+1)**.
+
+| Event | Date and time (CET) |
+|---|---|
+| Challenge and development phase open | 28 December 2026, 00:00 |
+| Development phase closes | 23 February 2027, 23:59 |
+| Test set released and final submissions open | 24 February 2027, 00:00 |
+| Final submission deadline | 26 February 2027, 00:00 |
+| Deadline for winners&#x27; reports | 1 March 2027 |
+
+### Overview
+
+Martian landslides are important geomorphological features that provide insights into the geological evolution and surface dynamics of Mars. Accurate delineation of landslide regions from planetary imagery is a challenging task due to heterogeneous terrain, multimodal data sources, and limited availability of annotated datasets. Recent advances in deep learning have shown promising results for semantic segmentation in Earth observation and planetary science, motivating further research in this direction.
+
+The **Mars Landslide Segmentation (Mars-LS) Challenge** focuses on **binary semantic segmentation of Martian landslides** using multimodal planetary imagery. Participants are required to predict pixel-wise segmentation masks identifying landslide regions in unseen test images. The challenge is organized as part of the *Perception Beyond the Visible Spectrum (PBVS)* workshop at CVPR 2027.
+
+### Dataset
+
+The challenge is based on the **Multi-modal Martian LandSlide (MMLS) dataset**. It is a curated multimodal dataset of Martian surface imagery with pixel-wise annotations for landslide regions. The dataset is designed for binary semantic segmentation and is provided in multi-band TIFF format.
+
+Each image contains multiple aligned modalities describing the Martian surface, and each annotated sample includes a corresponding binary segmentation mask, where landslide regions are labeled as foreground and all other areas as background.
+
+### Challenge setup
+
+The 2027 challenge runs in two phases. **Final testing is the only evaluation phase.**
+
+- **Development phase.** Participants can download the labeled training and validation sets to train and tune their models locally. Submissions are closed during this phase.
+- **Final testing phase.** A **new test set of 365 images from three regions of Mars** is released when submissions open. Participants have 48 hours to submit their predicted segmentation masks. The ground truth masks remain private and are used to score and rank submissions.
+
+The goal of the challenge is to encourage robust and generalizable segmentation methods capable of effectively exploiting multimodal planetary data, while providing a fair and reproducible benchmark for Martian landslide mapping.</div></div><div class='section'><h3>Dataset</h3><div class='page-content'>## Dataset
+
+### Dataset availability
+
+- Train and validation splits can be downloaded from the **&quot;Files&quot;** tab in this repository, under the **&quot;mmlsv2_2027_development&quot;** option.
+
+- Test images will also be available in the same tab when the final testing phase begins under the **&quot;mmlsv2_2027_test_images&quot;** option.
+
+### Description
+
+The Mars Landslide Segmentation Challenge is based on the **Multi-modal Martian LandSlide (MMLS) dataset**, a benchmark dataset designed for binary semantic segmentation of landslide regions on the Martian surface. The dataset integrates multiple complementary data modalities derived from different Mars missions.
+
+Each sample is a fixed-size image patch of **128 × 128 pixels**. The binary segmentation masks label landslide regions as foreground and the remaining areas as background.
+
+All input data are provided as **multi-band TIFF files**, where each band represents a different modality describing the Martian surface. The modalities are spatially aligned and stacked into a single file per sample. Ground truth segmentation masks are also provided as TIFF files with the same spatial resolution.
+
+The MMLS dataset includes the following modalities:
+
+- Thermal inertia data derived from THEMIS observations (band 1)
+- Slope maps computed from the DEM (band 2)
+- Digital Elevation Model (DEM) (band 3)
+- Grayscale imagery (band 4)
+- RGB imagery derived from Viking mission data (bands 5, 6, 7)
+
+### Dataset splits
+
+The 2027 edition introduces a **new test set spanning three geographic regions on Mars** for the final evaluation.
+
+- **Training set:** 465 image-mask pairs
+
+- **Validation set:** 66 image-mask pairs
+
+- **Testing set:** 365 images. Ground truth masks are kept private.
+
+Test images use neutral IDs. The organizers keep the mapping from image IDs to regions private and use it to calculate the regional scores.
+
+Ground truth masks are provided only for the training and validation sets. Annotations for the test set are withheld and used exclusively for final evaluation on the Codabench platform.
+
+### Data format and organization
+
+All input images are provided as **multi-band TIFF files**, where each band corresponds to a different data modality. The modalities are spatially aligned and stacked into a single file per sample.
+
+For the training and validation splits, each sample consists of:
+- One multi-band TIFF image
+- One binary segmentation mask stored as a TIFF file
+
+For the test split:
+- Only the multi-band TIFF images are provided
+- Participants must submit predicted binary segmentation masks following the submission format specified in the competition instructions
+
+### Usage notes
+
+- The training set may be used freely for model development and training.
+- The validation set is intended for local evaluation and model tuning and should not be used for final reporting.
+- The test set must not be used for training, as its annotations are not released.
+- Participants are expected to use only the data provided within the scope of this challenge, in accordance with the terms and conditions.</div></div><div class='section'><h3>Evaluation</h3><div class='page-content'>## Evaluation
+
+The challenge has a single evaluation phase. Participants submit predictions during the final testing phase, and the predictions are evaluated against the hidden test masks. **Please note: Each participant is limited to a maximum of 5 submissions per day.**
+ 
+### Ranking score
+
+For each region (VM, OM, and ZC), the foreground IoU is calculated from pixel counts pooled across all test patches in that region.
+
+Submissions are ranked by the **harmonic mean of the three regional foreground IoUs**.
+
+&gt; `Score = 3 / (1 / IoU_VM + 1 / IoU_OM + 1 / IoU_ZC)`
+
+If any regional foreground IoU is zero, the ranking score is zero.
+
+### Global mean Intersection over Union (mIoU)
+
+The global mIoU is reported for the full test set. Foreground and background IoU are calculated by pooling pixel counts across all test images. The two values are then averaged.
+
+### Precision, Recall, and F1 score
+
+Precision, recall, and F1 score are reported for the foreground class across the full test set. Precision measures the proportion of correctly predicted landslide pixels among all pixels predicted as landslides. Recall measures the proportion of correctly predicted landslide pixels among all ground truth landslide pixels. The F1 score is defined as the harmonic mean of precision and recall.
+
+These metrics complement the ranking score by providing additional insight into model performance on the landslide class.
+
+### Reproducibility and code availability (mandatory)
+
+To ensure transparency, fairness, and scientific rigor, **all participating teams are required to make their full source code publicly available**, preferably through a **GitHub repository**.
+
+The released code **must include everything necessary to reproduce the reported results**, including but not limited to:
+- training and evaluation scripts,
+- model architectures and configurations,
+- dataset handling and preprocessing steps,
+- environment specifications (for example, `requirements.txt`, `environment.yml`, or Docker files),
+- clear instructions describing how to run the code end to end.
+
+**The challenge organization will independently train all submitted methods from scratch in order to verify the reported results.**  
+**This verification step will directly influence the final ranking.**
+
+Teams that **do not provide their source code**, or that **fail to include sufficient instructions or resources to reproduce their results**, will be **immediately disqualified from the challenge**.</div></div><div class='section'><h3>Submission</h3><div class='page-content'>## Submission format
+
+Participants must submit their predictions following the instructions below. Submissions that do not comply with these rules may be rejected or scored incorrectly. **Please note: Each participant is limited to a maximum of 5 submissions per day.**
+
+### File name and packaging
+
+- The submission must be uploaded as a single **ZIP** file **submission.zip**
+- The ZIP file must contain all 365 predicted masks directly at its root level. **Subfolders are not allowed**.
+
+  **Correct structure:**
+	
+		submission.zip/
+		├── 0001.tif
+		├── 0002.tif
+		├── 0003.tif
+		├── …
+		└── 0365.tif
+
+
+### File naming convention
+
+- Each predicted mask must have **exactly the same file name** as its corresponding input test image.
+- File names are case-sensitive.
+- For example, if the input image is named **0001.tif** then the corresponding predicted mask must also be named as **0001.tif**
+
+### Mask format
+
+- Predicted masks must be provided as **TIFF (.tif) files**.
+- Masks must be **binary {0, 1}**, where:
+    * foreground pixels (**1**) correspond to landslide regions,
+    * background pixels (**0**) correspond to non-landslide regions.
+- The spatial resolution of each mask must match the corresponding input image (**128 × 128 pixels**).
+
+### Additional notes
+
+- Only one submission file (`submission.zip`) is allowed per submission.
+- Do not include ground truth masks, scripts, or additional files in the ZIP archive.
+- Submissions that do not follow the specified format may lead to evaluation errors or disqualification.
+- Participants are strongly encouraged to validate the structure and contents of their submission before uploading to the Codabench platform.</div></div><div class='section'><h3>Publication</h3><div class='page-content'># Publication Oportunities
+
+All participants are warmly invited to prepare and submit a **full research paper** describing their methods, findings, and contributions developed within the scope of this challenge. Accepted papers will be published in the **official proceedings of the CVPR 2027 workshop**.
+
+Manuscripts must follow the **[CVPR 2027 Author Guidelines](https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines)**. All submissions will undergo a **double-blindpeer review process.** More information at [PBVS website](https://pbvs-workshop.github.io/) .</div></div><div class='section'><h3>Organizers</h3><div class='page-content'>## Organizers
+
+The Mars Landslide Segmentation Challenge is organized as part of the Perception Beyond the Visible Spectrum (PBVS) workshop.
+
+The contact persons and organizers of the challenge are:
+
+- **Sidike Paheding**  
+  Fairfield University  
+  spaheding [at] fairfield.edu
+
+- **Angel D. Sappa**  
+  Computer Vision Center (CVC) / ESPOL  
+  sappa [at] ieee.org
+
+- **Abel Reyes Angulo**  
+  Michigan Technological University  
+	areyesan [at] mtu.edu
+
+- **Leo Thomas Ramos**  
+  Computer Vision Center (CVC), Universitat Autònoma de Barcelona  
+	ltramos [at] cvc.uab.cat
+
+- **Dr. Sajin Kumar K.S.**  
+	University of Kerala  
+  sajinks [@] keralauniversity.ac.in
+
+- **Rajaneesh A**  
+	University of Kerala  
+  rajaneesh [@] keralauniversity.ac.in
+
+- **Dr. Thomas Oommen**  
+	University of Mississippi  
+  toommen [@] olemiss.edu
+
+Should you have any questions, please don&#x27;t hesitate to contact us.</div></div>
+
+</div>
+</body>
+</html>

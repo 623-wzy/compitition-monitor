@@ -1,0 +1,365 @@
+{
+  "id": 19053,
+  "title": "2nd Mars Landslide Segmentation (Mars-LS) Challenge",
+  "published": true,
+  "created_by": "pbvs_mars",
+  "owner_display_name": "pbvs_mars",
+  "created_when": "2026-12-26T18:40:09.454437Z",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-26-1798310409/21e4097725e2/masr_lsc_logo.jpeg?AWSAccessKeyId=codabench-prod&Signature=tWUj1RgyCusPAqURDMjIRc4JRJs%3D&Expires=1798716124",
+  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-26-1798310409/21e4097725e2/masr_lsc_logo_icon.jpeg?AWSAccessKeyId=codabench-prod&Signature=qsNgXMyaBvAW%2BQ0n7YdwZVTPVX8%3D&Expires=1798716124",
+  "terms": "# Perception Beyond the Visible Spectrum (PBVS) workshop and challenges @ CVPR 2027 Terms and Conditions\n\n## Mars Landslide Segmentation (Mars-LS) Challenge\n\nThese are the official rules (terms and conditions) that govern how the PBVS challenge on Mars Landslide Segmentation will operate. This challenge will be referred to as the \"challenge\" or the \"contest\" throughout the remaining part of these rules and may be named as \"PBVS\" or \"Mars-LS\" benchmark, challenge, or contest, elsewhere (our webpage, our documentation, other publications).\n\nIn these rules, \"we\", \"our\", and \"us\" refer to the organizers (Paheding Sidike (spaheding [at] fairfield.edu), Sappa Angel (asappa [at] ieee.org)) of PBVS challenge and \"you\", \"yourself\" and \"team\" refer to an eligible contest participant.\n\nNote that these official rules can change during the contest until the start of the submission phase. Suppose at any point during the contest the registered participant considers that they can not meet the eligibility criteria or disagree with the changes in the official terms and conditions. In that case, it is the participant's responsibility to send an email to the organizers such that to be removed from all the records. Once the contest is over, no change is possible in the status of the registered participants and their entries.\n\n### 1. Contest description\n\nThis is a skill-based contest. Chance plays no part in the determination of the winners.\n\nThe goal of the contest is to perform **binary semantic segmentation of Martian landslides** from planetary imagery. Participants are required to generate pixel-wise segmentation masks identifying landslide regions in unseen test images.\n\nA dataset adapted to the specific needs of this challenge will be provided. The images cover a wide diversity of Martian surface structures and acquisition conditions. The dataset is divided into training, validation, and test splits. Ground truth annotations are provided only for the training and validation sets.\n\nParticipants will not have access to the ground truth masks of the test data. Rankings are determined exclusively by quantitative evaluation of segmentation performance on the hidden test set. Evaluation metrics focus on segmentation accuracy with respect to the reference ground truth.\n\nParticipants may be requested to provide a brief description of their method, including information about model architecture, computational complexity, training setup, and any additional data used. Winners are determined based on their submitted results and compliance with the contest rules.\n\n### 2. Tentative contest schedule\n\nThe registered participants will be notified by email if any changes are made to the schedule. The schedule is available on the PBVS workshop webpage and on the Overview of the Codabench competition.\n\n### 3. Eligibility\n\nYou are eligible to register and compete in this contest only if you meet all the following requirements:\n\n* You are an individual or a team of people willing to contribute to the open tasks, who accepts to follow the rules of this contest.\n* You are not an PBVS challenge organizer or an employee of PBVS challenge organizers.  \n* You are not involved in any part of the administration and execution of this contest.  \n* You are not a first-degree relative, partner, household member of an employee or an organizer of PBVS challenge, or a person involved in any part of the administration and execution of this contest.\n\nThis contest is void wherever it is prohibited by law.\n\nEntries submitted but not qualified to enter the contest are considered voluntary. You submit PBVS reserves the right to evaluate any entry for scientific purposes; however, under no circumstances will such entries qualify for sponsored prizes. If you are an employee affiliated with or representant of any PBVS challenge sponsors, you are allowed to enter the contest and get ranked; however, if you will rank among the winners with eligible entries, you will receive only a diploma award.\n\n### 4. Entry\n\nIn order to be eligible for judging, an entry must meet all the following requirements:\n\n**Entry contents:** the participants are required to submit image results. To be eligible for prizes, the top-ranking participants should publicly release their code or executables under a license of their choice, taken among popular OSI-approved licenses (http://opensource.org/licenses) and make their code or executables online accessible for not less than one year following the end of the challenge (applies only for top three ranked participants of the competition). The participants will need to fill out a survey (fact sheet) briefly describing their method to enter the final ranking. All the participants are also invited (not mandatory) to submit a paper for peer-reviewing and publication at the PBVS Workshop and Challenges (to be held online on 2027). To be eligible for prizes, the participant's score must improve the baseline performance provided by the challenge organizers.\n\n**Use of data provided:** all data provided by PBVS are freely available to the participants from the website of the challenge under license terms provided with the data. The data are available only for open research and educational purposes, within the scope of the challenge. PBVS and the organizers make no warranties regarding the database, including but not limited to warranties of non-infringement or fitness for a particular purpose. The copyright of the images remains in the property of their respective owners. By downloading and using the data, you accept full responsibility for using the data. You shall defend and indemnify PBVS and the organizers, including their employees, Trustees, officers, and agents, against any claims arising from your use of the data. You agree not to redistribute the data without this notice.\n\n* **Test data:** The organizers will use the test data for the final evaluation and ranking of the entries. The ground truth test data will not be made available.\n\n* **Training and validation data:** The organizers will provide participants with training and validation data and their ground truth masks. Registered participants will receive the test images when the submission phase opens.\n\n* **Post-challenge analyses:** the organizers may also perform additional post-challenge analyses using extra data, but without effect on the challenge ranking.\n\n* **Submission:** Participants submit predicted masks through Codabench during a single submission phase. The organizers evaluate the submissions against the hidden test masks. The final scores will be released after the challenge is over.\n\n* **Original work permissions:** In addition, by submitting your entry into this contest you confirm that to the best of your knowledge: a) your entry is your own original work; and b) your entry only includes material that you own, or that you have permission to use.\n\n### 5. Potential use of entry\n\nOther than what is set forth below, we are not claiming any ownership rights to your entry. However, by submitting your entry, you:\n\nAre granting us an irrevocable, worldwide right and license, in exchange for your opportunity to participate in the contest and potential prize awards, for the duration of the protection of the copyrights to:\n\n1. Use, review, assess, test, and otherwise analyze results submitted or produced by your code or executable and other material submitted by you in connection with this contest and any future research or contests by the organizers.  \n2. Feature your entry and all its content in connection with the promotion of this contest in all media (now known or later developed).\n\nAgree to sign any necessary documentation that may be required for us and our designees to make use of the rights you granted above.\n\nUnderstand and acknowledge that other entrants and we may have developed or commissioned materials similar or identical to your submission, and you waive any claims you may have resulting from any similarities to your entry.\n\nUnderstand that we cannot control the incoming information you will disclose to our representatives or our co-sponsor’s representatives in the course of entering, or what our representatives will remember about your entry. You also understand that we will not restrict the work assignments of representatives or our co-sponsor’s representatives who have had access to your entry. By entering this contest, you agree that the use of information in our representatives or our co-sponsor’s representatives unaided memories in the development or deployment of our products or services does not create liability for us under this agreement or copyright or trade secret law.\n\nUnderstand that you will not receive any compensation or credit for the use of your entry other than what is described in these official rules.\n\nIf you do not want to grant us these rights to your entry, please do not enter this contest.\n\n### 6. Submission of entries\n\nThe participants will follow the instructions on the Codabench website to submit entries.\n\nThe participants will be registered as mutually exclusive teams. Each team is allowed to submit only one single final entry. We are not responsible for entries that we do not receive for any reason or for entries that we receive but do not work properly.\n\nThe participants must follow the instructions and the rules. We will automatically disqualify incomplete or invalid entries.\n\n### 7. Judging the entries\n\nThe board of PBVS will select a panel of judges to judge the entries; all judges will be forbidden to enter the contest and will be experts in causality, statistics, machine learning, computer vision, or a related field, or experts in challenge organization. A list of the judges will be made available upon request. The judges will review all eligible entries received and select the winners for each or both of the competition tracks based on test data's prediction score. The judges will verify that the winners complied with the rules, including that they documented their method by filling out a fact sheet.\n\nThe decisions of these judges are final and binding. The distribution of prizes according to the decisions made by the judges will be made within three (3) months after completion of the last round of the contest. If we do not receive a sufficient number of entries meeting the entry requirements, we may, at our discretion based on the above criteria, not award any or all of the contest prizes below. In the event of a tie between any eligible entries, the tie will be broken by giving preference to the earliest submission, using the time stamp of the submission platform.\n\n### 8. Prizes and Awards\n\nThe financial sponsors of this contest are listed on PBVS workshop web page. There will be economic incentive prizes and travel grants for the winners (based on availability) to boost contest participation; these prizes will not require participants to enter into an IP agreement with any of the sponsors, disclose algorithms, or deliver source code to them. The participants affiliated with the industry sponsors agree not to receive any sponsored money, product, or travel grant if they are among the winners.\n\nIncentive Prizes for each track competitions (tentative, the prizes depend on attracted funds from the sponsors)\n\n### 9. Other Sponsored Events\n\nPublishing papers is optional and will not be a condition to entering the challenge or winning prizes. The top-ranking participants are invited to submit a paper following CVPR2027 author rules for peer-reviewing to the PBVS workshop.\n\nThe challenge results will be published together with PBVS 2027 workshop papers in the 2027 CVPR Workshops proceedings.\n\nThe top-ranked participants and participants contributing interesting and novel methods to the challenge will be invited to be co-authors of the challenge report paper, which will be published in the 2027 CVPR Workshops proceedings. A detailed description of the ranked solution, as well as the reproducibility of the results, are a must to be an eligible co-author. Winners participants should send their approach description, architecture and code in order to be considered as a co-author. Each team can have a maximum of three members.\n\nThe top-ranked participants and participants contributing interesting and novel methods to the challenge will be invited to be co-authors of the challenge report paper, which will be published in the 2027 CVPR Workshops proceedings. A detailed description of the ranked solution, as well as the reproducibility of the results, are a must to be an eligible co-author.\n\n### 10. Notifications\n\nIf there is any change to data, schedule, instructions of participation, or these rules, the registered participants will be notified on the competition page and/or at the email they provided with the registration.\n\nWithin seven days following the winners' determination, we will notify the potential winners. Suppose the notification that we send is returned as undeliverable, or you are otherwise unreachable for any reason. In that case, we may award the prize to an alternate winner, unless forbidden by applicable law.\n\nThe prize such as money, product, or travel grant will be delivered to the registered team leader given that the team is not affiliated with any of the sponsors. It is up to the team to share the prize. If this person becomes unavailable for any reason, the prize will be delivered to be the authorized account holder of the email address used to make the winning entry.\n\nIf you are a potential winner, we may require you to sign a declaration of eligibility, use, indemnity, and liability/publicity release and applicable tax forms. Suppose you are a potential winner and are a minor in your place of residence. In that case, we require that your parent or legal guardian will be designated as the winner, and we may require that they sign a declaration of eligibility, use, indemnity, and liability/publicity release on your behalf. Suppose you (or your parent/legal guardian, if applicable) do not sign and return these required forms within the period listed on the winner notification message. In that case, we may disqualify you (or the designated parent/legal guardian) and select an alternate selected winner.",
+  "pages": [
+    {
+      "id": 94141,
+      "title": "Overview",
+      "content": "# 2nd Mars Landslide Segmentation (Mars-LS) Challenge\n\n### Important dates\n\nAll times are in **Central European Time (CET, UTC+1)**.\n\n| Event | Date and time (CET) |\n|---|---|\n| Challenge and development phase open | 28 December 2026, 00:00 |\n| Development phase closes | 23 February 2027, 23:59 |\n| Test set released and final submissions open | 24 February 2027, 00:00 |\n| Final submission deadline | 26 February 2027, 00:00 |\n| Deadline for winners' reports | 1 March 2027 |\n\n### Overview\n\nMartian landslides are important geomorphological features that provide insights into the geological evolution and surface dynamics of Mars. Accurate delineation of landslide regions from planetary imagery is a challenging task due to heterogeneous terrain, multimodal data sources, and limited availability of annotated datasets. Recent advances in deep learning have shown promising results for semantic segmentation in Earth observation and planetary science, motivating further research in this direction.\n\nThe **Mars Landslide Segmentation (Mars-LS) Challenge** focuses on **binary semantic segmentation of Martian landslides** using multimodal planetary imagery. Participants are required to predict pixel-wise segmentation masks identifying landslide regions in unseen test images. The challenge is organized as part of the *Perception Beyond the Visible Spectrum (PBVS)* workshop at CVPR 2027.\n\n### Dataset\n\nThe challenge is based on the **Multi-modal Martian LandSlide (MMLS) dataset**. It is a curated multimodal dataset of Martian surface imagery with pixel-wise annotations for landslide regions. The dataset is designed for binary semantic segmentation and is provided in multi-band TIFF format.\n\nEach image contains multiple aligned modalities describing the Martian surface, and each annotated sample includes a corresponding binary segmentation mask, where landslide regions are labeled as foreground and all other areas as background.\n\n### Challenge setup\n\nThe 2027 challenge runs in two phases. **Final testing is the only evaluation phase.**\n\n- **Development phase.** Participants can download the labeled training and validation sets to train and tune their models locally. Submissions are closed during this phase.\n- **Final testing phase.** A **new test set of 365 images from three regions of Mars** is released when submissions open. Participants have 48 hours to submit their predicted segmentation masks. The ground truth masks remain private and are used to score and rank submissions.\n\nThe goal of the challenge is to encourage robust and generalizable segmentation methods capable of effectively exploiting multimodal planetary data, while providing a fair and reproducible benchmark for Martian landslide mapping.",
+      "index": 0
+    },
+    {
+      "id": 94258,
+      "title": "Dataset",
+      "content": "## Dataset\n\n### Dataset availability\n\n- Train and validation splits can be downloaded from the **\"Files\"** tab in this repository, under the **\"mmlsv2_2027_development\"** option.\n\n- Test images will also be available in the same tab when the final testing phase begins under the **\"mmlsv2_2027_test_images\"** option.\n\n### Description\n\nThe Mars Landslide Segmentation Challenge is based on the **Multi-modal Martian LandSlide (MMLS) dataset**, a benchmark dataset designed for binary semantic segmentation of landslide regions on the Martian surface. The dataset integrates multiple complementary data modalities derived from different Mars missions.\n\nEach sample is a fixed-size image patch of **128 × 128 pixels**. The binary segmentation masks label landslide regions as foreground and the remaining areas as background.\n\nAll input data are provided as **multi-band TIFF files**, where each band represents a different modality describing the Martian surface. The modalities are spatially aligned and stacked into a single file per sample. Ground truth segmentation masks are also provided as TIFF files with the same spatial resolution.\n\nThe MMLS dataset includes the following modalities:\n\n- Thermal inertia data derived from THEMIS observations (band 1)\n- Slope maps computed from the DEM (band 2)\n- Digital Elevation Model (DEM) (band 3)\n- Grayscale imagery (band 4)\n- RGB imagery derived from Viking mission data (bands 5, 6, 7)\n\n### Dataset splits\n\nThe 2027 edition introduces a **new test set spanning three geographic regions on Mars** for the final evaluation.\n\n- **Training set:** 465 image-mask pairs\n\n- **Validation set:** 66 image-mask pairs\n\n- **Testing set:** 365 images. Ground truth masks are kept private.\n\nTest images use neutral IDs. The organizers keep the mapping from image IDs to regions private and use it to calculate the regional scores.\n\nGround truth masks are provided only for the training and validation sets. Annotations for the test set are withheld and used exclusively for final evaluation on the Codabench platform.\n\n### Data format and organization\n\nAll input images are provided as **multi-band TIFF files**, where each band corresponds to a different data modality. The modalities are spatially aligned and stacked into a single file per sample.\n\nFor the training and validation splits, each sample consists of:\n- One multi-band TIFF image\n- One binary segmentation mask stored as a TIFF file\n\nFor the test split:\n- Only the multi-band TIFF images are provided\n- Participants must submit predicted binary segmentation masks following the submission format specified in the competition instructions\n\n### Usage notes\n\n- The training set may be used freely for model development and training.\n- The validation set is intended for local evaluation and model tuning and should not be used for final reporting.\n- The test set must not be used for training, as its annotations are not released.\n- Participants are expected to use only the data provided within the scope of this challenge, in accordance with the terms and conditions.",
+      "index": 1
+    },
+    {
+      "id": 94277,
+      "title": "Evaluation",
+      "content": "## Evaluation\n\nThe challenge has a single evaluation phase. Participants submit predictions during the final testing phase, and the predictions are evaluated against the hidden test masks. **Please note: Each participant is limited to a maximum of 5 submissions per day.**\n \n### Ranking score\n\nFor each region (VM, OM, and ZC), the foreground IoU is calculated from pixel counts pooled across all test patches in that region.\n\nSubmissions are ranked by the **harmonic mean of the three regional foreground IoUs**.\n\n> `Score = 3 / (1 / IoU_VM + 1 / IoU_OM + 1 / IoU_ZC)`\n\nIf any regional foreground IoU is zero, the ranking score is zero.\n\n### Global mean Intersection over Union (mIoU)\n\nThe global mIoU is reported for the full test set. Foreground and background IoU are calculated by pooling pixel counts across all test images. The two values are then averaged.\n\n### Precision, Recall, and F1 score\n\nPrecision, recall, and F1 score are reported for the foreground class across the full test set. Precision measures the proportion of correctly predicted landslide pixels among all pixels predicted as landslides. Recall measures the proportion of correctly predicted landslide pixels among all ground truth landslide pixels. The F1 score is defined as the harmonic mean of precision and recall.\n\nThese metrics complement the ranking score by providing additional insight into model performance on the landslide class.\n\n### Reproducibility and code availability (mandatory)\n\nTo ensure transparency, fairness, and scientific rigor, **all participating teams are required to make their full source code publicly available**, preferably through a **GitHub repository**.\n\nThe released code **must include everything necessary to reproduce the reported results**, including but not limited to:\n- training and evaluation scripts,\n- model architectures and configurations,\n- dataset handling and preprocessing steps,\n- environment specifications (for example, `requirements.txt`, `environment.yml`, or Docker files),\n- clear instructions describing how to run the code end to end.\n\n**The challenge organization will independently train all submitted methods from scratch in order to verify the reported results.**  \n**This verification step will directly influence the final ranking.**\n\nTeams that **do not provide their source code**, or that **fail to include sufficient instructions or resources to reproduce their results**, will be **immediately disqualified from the challenge**.",
+      "index": 2
+    },
+    {
+      "id": 94278,
+      "title": "Submission",
+      "content": "## Submission format\n\nParticipants must submit their predictions following the instructions below. Submissions that do not comply with these rules may be rejected or scored incorrectly. **Please note: Each participant is limited to a maximum of 5 submissions per day.**\n\n### File name and packaging\n\n- The submission must be uploaded as a single **ZIP** file **submission.zip**\n- The ZIP file must contain all 365 predicted masks directly at its root level. **Subfolders are not allowed**.\n\n  **Correct structure:**\n\t\n\t\tsubmission.zip/\n\t\t├── 0001.tif\n\t\t├── 0002.tif\n\t\t├── 0003.tif\n\t\t├── …\n\t\t└── 0365.tif\n\n\n### File naming convention\n\n- Each predicted mask must have **exactly the same file name** as its corresponding input test image.\n- File names are case-sensitive.\n- For example, if the input image is named **0001.tif** then the corresponding predicted mask must also be named as **0001.tif**\n\n### Mask format\n\n- Predicted masks must be provided as **TIFF (.tif) files**.\n- Masks must be **binary {0, 1}**, where:\n    * foreground pixels (**1**) correspond to landslide regions,\n    * background pixels (**0**) correspond to non-landslide regions.\n- The spatial resolution of each mask must match the corresponding input image (**128 × 128 pixels**).\n\n### Additional notes\n\n- Only one submission file (`submission.zip`) is allowed per submission.\n- Do not include ground truth masks, scripts, or additional files in the ZIP archive.\n- Submissions that do not follow the specified format may lead to evaluation errors or disqualification.\n- Participants are strongly encouraged to validate the structure and contents of their submission before uploading to the Codabench platform.",
+      "index": 3
+    },
+    {
+      "id": 94260,
+      "title": "Publication",
+      "content": "# Publication Oportunities\n\nAll participants are warmly invited to prepare and submit a **full research paper** describing their methods, findings, and contributions developed within the scope of this challenge. Accepted papers will be published in the **official proceedings of the CVPR 2027 workshop**.\n\nManuscripts must follow the **[CVPR 2027 Author Guidelines](https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines)**. All submissions will undergo a **double-blindpeer review process.** More information at [PBVS website](https://pbvs-workshop.github.io/) .",
+      "index": 4
+    },
+    {
+      "id": 94274,
+      "title": "Organizers",
+      "content": "## Organizers\n\nThe Mars Landslide Segmentation Challenge is organized as part of the Perception Beyond the Visible Spectrum (PBVS) workshop.\n\nThe contact persons and organizers of the challenge are:\n\n- **Sidike Paheding**  \n  Fairfield University  \n  spaheding [at] fairfield.edu\n\n- **Angel D. Sappa**  \n  Computer Vision Center (CVC) / ESPOL  \n  sappa [at] ieee.org\n\n- **Abel Reyes Angulo**  \n  Michigan Technological University  \n\tareyesan [at] mtu.edu\n\n- **Leo Thomas Ramos**  \n  Computer Vision Center (CVC), Universitat Autònoma de Barcelona  \n\tltramos [at] cvc.uab.cat\n\n- **Dr. Sajin Kumar K.S.**  \n\tUniversity of Kerala  \n  sajinks [@] keralauniversity.ac.in\n\n- **Rajaneesh A**  \n\tUniversity of Kerala  \n  rajaneesh [@] keralauniversity.ac.in\n\n- **Dr. Thomas Oommen**  \n\tUniversity of Mississippi  \n  toommen [@] olemiss.edu\n\nShould you have any questions, please don't hesitate to contact us.",
+      "index": 5
+    }
+  ],
+  "phases": [
+    {
+      "id": 32295,
+      "index": 0,
+      "start": "2026-12-27T23:00:00Z",
+      "end": "2027-02-23T22:59:00Z",
+      "name": "Development phase",
+      "description": "Download the training and validation data for local development.",
+      "status": "Current",
+      "execution_time_limit": 1200,
+      "tasks": [
+        {
+          "task": "3a6112dd-7486-4377-998f-562002971530",
+          "order_index": 0,
+          "phase": 32295,
+          "id": 38312,
+          "value": "3a6112dd-7486-4377-998f-562002971530",
+          "key": "3a6112dd-7486-4377-998f-562002971530",
+          "created_when": "2026-12-26T18:40:09.403814Z",
+          "content_updated_when": null,
+          "name": "Mars-LSc-Test",
+          "solutions": [],
+          "public_datasets": [
+            {
+              "id": 1243733,
+              "created_by": "pbvs_mars",
+              "owner_display_name": "pbvs_mars",
+              "created_when": "2026-12-26T18:40:09.093011Z",
+              "name": "scoring_program @ '12-26-2026 18:40'",
+              "type": "scoring_program",
+              "description": null,
+              "is_public": false,
+              "key": "7d17c85a-2524-47a5-a6f6-09047374525c",
+              "value": "7d17c85a-2524-47a5-a6f6-09047374525c",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 19053,
+                  "title": "2nd Mars Landslide Segmentation (Mars-LS) Challenge"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 1690.0
+            },
+            {
+              "id": 1243734,
+              "created_by": "pbvs_mars",
+              "owner_display_name": "pbvs_mars",
+              "created_when": "2026-12-26T18:40:09.175298Z",
+              "name": "reference_data @ '12-26-2026 18:40'",
+              "type": "reference_data",
+              "description": null,
+              "is_public": false,
+              "key": "82eafa9f-caf0-4f4d-a912-c95a3789114d",
+              "value": "82eafa9f-caf0-4f4d-a912-c95a3789114d",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 19053,
+                  "title": "2nd Mars Landslide Segmentation (Mars-LS) Challenge"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 459265.0
+            }
+          ]
+        }
+      ],
+      "has_max_submissions": true,
+      "max_submissions_per_day": 5,
+      "max_submissions_per_person": 5,
+      "max_submissions_scope": "participant",
+      "auto_migrate_to_this_phase": false,
+      "hide_output": true,
+      "hide_prediction_output": true,
+      "hide_score_output": true,
+      "public_data": {
+        "id": 1243774,
+        "created_by": "pbvs_mars",
+        "owner_display_name": "pbvs_mars",
+        "created_when": "2026-12-26T18:47:06.498170Z",
+        "name": "mmlsv2_2027_development",
+        "type": "public_data",
+        "description": "mmlsv2_2027_development",
+        "is_public": false,
+        "key": "27875777-5c9b-4926-9370-f23adc5be77d",
+        "value": "27875777-5c9b-4926-9370-f23adc5be77d",
+        "was_created_by_competition": false,
+        "in_use": [
+          {
+            "pk": 19053,
+            "title": "2nd Mars Landslide Segmentation (Mars-LS) Challenge"
+          }
+        ],
+        "competition": null,
+        "file_name": "mmlsv2_2027_development.zip",
+        "file_size": 138702456.0
+      },
+      "starting_kit": null,
+      "is_final_phase": false,
+      "used_submissions_per_day": 0,
+      "used_submissions_per_person": 0,
+      "is_parallel": false,
+      "is_locked_phase": true
+    },
+    {
+      "id": 32296,
+      "index": 1,
+      "start": "2027-02-23T23:00:00Z",
+      "end": "2027-02-25T23:00:00Z",
+      "name": "Final testing phase",
+      "description": "Testing phase (time limited). Submit predicted masks as a single ZIP.",
+      "status": "Next",
+      "execution_time_limit": 1200,
+      "tasks": [
+        {
+          "task": "3a6112dd-7486-4377-998f-562002971530",
+          "order_index": 0,
+          "phase": 32296,
+          "id": 38312,
+          "value": "3a6112dd-7486-4377-998f-562002971530",
+          "key": "3a6112dd-7486-4377-998f-562002971530",
+          "created_when": "2026-12-26T18:40:09.403814Z",
+          "content_updated_when": null,
+          "name": "Mars-LSc-Test",
+          "solutions": [],
+          "public_datasets": [
+            {
+              "id": 1243733,
+              "created_by": "pbvs_mars",
+              "owner_display_name": "pbvs_mars",
+              "created_when": "2026-12-26T18:40:09.093011Z",
+              "name": "scoring_program @ '12-26-2026 18:40'",
+              "type": "scoring_program",
+              "description": null,
+              "is_public": false,
+              "key": "7d17c85a-2524-47a5-a6f6-09047374525c",
+              "value": "7d17c85a-2524-47a5-a6f6-09047374525c",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 19053,
+                  "title": "2nd Mars Landslide Segmentation (Mars-LS) Challenge"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 1690.0
+            },
+            {
+              "id": 1243734,
+              "created_by": "pbvs_mars",
+              "owner_display_name": "pbvs_mars",
+              "created_when": "2026-12-26T18:40:09.175298Z",
+              "name": "reference_data @ '12-26-2026 18:40'",
+              "type": "reference_data",
+              "description": null,
+              "is_public": false,
+              "key": "82eafa9f-caf0-4f4d-a912-c95a3789114d",
+              "value": "82eafa9f-caf0-4f4d-a912-c95a3789114d",
+              "was_created_by_competition": true,
+              "in_use": [
+                {
+                  "pk": 19053,
+                  "title": "2nd Mars Landslide Segmentation (Mars-LS) Challenge"
+                }
+              ],
+              "competition": null,
+              "file_name": "",
+              "file_size": 459265.0
+            }
+          ]
+        }
+      ],
+      "has_max_submissions": true,
+      "max_submissions_per_day": 5,
+      "max_submissions_per_person": 5,
+      "max_submissions_scope": "participant",
+      "auto_migrate_to_this_phase": false,
+      "hide_output": false,
+      "hide_prediction_output": false,
+      "hide_score_output": false,
+      "public_data": null,
+      "starting_kit": null,
+      "is_final_phase": false,
+      "used_submissions_per_day": 0,
+      "used_submissions_per_person": 0,
+      "is_parallel": false,
+      "is_locked_phase": false
+    }
+  ],
+  "leaderboards": [
+    {
+      "id": 21254,
+      "primary_index": 0,
+      "title": "2nd Mars-LS Challenge Results",
+      "key": "main",
+      "columns": [
+        {
+          "id": 96417,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Score",
+          "key": "score",
+          "sorting": "desc",
+          "index": 0,
+          "hidden": false,
+          "precision": 3
+        },
+        {
+          "id": 96418,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "IoU VM",
+          "key": "iou_vm",
+          "sorting": "desc",
+          "index": 1,
+          "hidden": false,
+          "precision": 3
+        },
+        {
+          "id": 96419,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "IoU OM",
+          "key": "iou_om",
+          "sorting": "desc",
+          "index": 2,
+          "hidden": false,
+          "precision": 3
+        },
+        {
+          "id": 96420,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "IoU ZC",
+          "key": "iou_zc",
+          "sorting": "desc",
+          "index": 3,
+          "hidden": false,
+          "precision": 3
+        },
+        {
+          "id": 96421,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "mIoU",
+          "key": "miou",
+          "sorting": "desc",
+          "index": 4,
+          "hidden": false,
+          "precision": 3
+        },
+        {
+          "id": 96422,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Precision",
+          "key": "precision",
+          "sorting": "desc",
+          "index": 5,
+          "hidden": false,
+          "precision": 3
+        },
+        {
+          "id": 96423,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "Recall",
+          "key": "recall",
+          "sorting": "desc",
+          "index": 6,
+          "hidden": false,
+          "precision": 3
+        },
+        {
+          "id": 96424,
+          "computation": null,
+          "computation_indexes": null,
+          "title": "F1 score",
+          "key": "f1",
+          "sorting": "desc",
+          "index": 7,
+          "hidden": false,
+          "precision": 3
+        }
+      ],
+      "hidden": false,
+      "submission_rule": "Force_Best"
+    }
+  ],
+  "description": "Binary segmentation of Martian surface structures from multimodal imagery.",
+  "participants_count": 5,
+  "submissions_count": 0,
+  "docker_image": "codalab/codalab-legacy:py37",
+  "competition_type": "competition",
+  "reward": "",
+  "contact_email": "pbvs.mars.lsc.challenge@gmail.com",
+  "report": "",
+  "enable_detailed_results": false,
+  "show_detailed_results_in_submission_panel": true,
+  "show_detailed_results_in_leaderboard": true,
+  "forum": 18740,
+  "forum_enabled": true,
+  "fact_sheet": null,
+  "make_programs_available": false,
+  "make_input_data_available": false,
+  "registration_auto_approve": true,
+  "tags": [
+    1,
+    10,
+    18,
+    33
+  ]
+}

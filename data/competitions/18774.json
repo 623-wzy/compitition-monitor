@@ -5,7 +5,7 @@
   "description_zh": "参赛选手在本地训练模型，只上传最终预测 CSV；Codabench 使用隐藏测试标签自动计算 Accuracy 并排名。",
   "created_by": "junfengyang",
   "created_when": "2026-12-01T07:54:26.574802Z",
-  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-01-1796111666/7851ba4e941f/logo.png?AWSAccessKeyId=codabench-prod&Signature=qnB6ZKxEaSRFVuHIJBeEHJ4lM7Y%3D&Expires=1798628609",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-01-1796111666/7851ba4e941f/logo.png?AWSAccessKeyId=codabench-prod&Signature=W1%2FDUCbE28bK4AztQTT2RyBNLY8%3D&Expires=1798716139",
   "participants_count": 84,
   "submissions_count": 209,
   "first_phase_start": null,

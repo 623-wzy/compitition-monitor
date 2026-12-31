@@ -1,0 +1,66 @@
+{
+  "id": 19053,
+  "title": "2nd Mars Landslide Segmentation (Mars-LS) Challenge",
+  "description": "Binary segmentation of Martian surface structures from multimodal imagery.",
+  "description_zh": "",
+  "created_by": "pbvs_mars",
+  "created_when": "2026-12-26T18:40:09.454437Z",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-26-1798310409/21e4097725e2/masr_lsc_logo.jpeg?AWSAccessKeyId=codabench-prod&Signature=tWUj1RgyCusPAqURDMjIRc4JRJs%3D&Expires=1798716124",
+  "participants_count": 5,
+  "submissions_count": 0,
+  "first_phase_start": null,
+  "phases": [
+    {
+      "id": 32295,
+      "name": "Development phase",
+      "start": "2026-12-27T23:00:00Z",
+      "end": "2027-02-23T22:59:00Z",
+      "max_submissions_per_day": 5
+    },
+    {
+      "id": 32296,
+      "name": "Final testing phase",
+      "start": "2027-02-23T23:00:00Z",
+      "end": "2027-02-25T23:00:00Z",
+      "max_submissions_per_day": 5
+    }
+  ],
+  "pages": [
+    {
+      "index": 0,
+      "title": "Overview",
+      "content": "# 2nd Mars Landslide Segmentation (Mars-LS) Challenge\n\n### Important dates\n\nAll times are in **Central European Time (CET, UTC+1)**.\n\n| Event | Date and time (CET) |\n|---|---|\n| Challenge and development phase open | 28 December 2026, 00:00 |\n| Development phase closes | 23 February 2027, 23:59 |\n| Test set released and final submissions open | 24 February 2027, 00:00 |\n| Final submission deadline | 26 February 2027, 00:00 |\n| Deadline for winners' reports | 1 March 2027 |\n\n### Overview\n\nMartian landslides are important geomorphological features that provide insights into the geological evolution and surface dynamics of Mars. Accurate delineation of landslide regions from planetary imagery is a challenging task due to heterogeneous terrain, multimodal data sources, and limited availability of annotated datasets. Recent advances in deep learning have shown promising results for semantic segmentation in Earth observation and planetary science, motivating further research in this direction.\n\nThe **Mars Landslide Segmentation (Mars-LS) Challenge** focuses on **binary semantic segmentation of Martian landslides** using multimodal planetary imagery. Participants are required to predict pixel-wise segmentation masks identifying landslide regions in unseen test images. The challenge is organized as part of the *Perception Beyond the Visible Spectrum (PBVS)* workshop at CVPR 2027.\n\n### Dataset\n\nThe challenge is based on the **Multi-modal Martian LandSlide (MMLS) dataset**. It is a curated multimodal dataset of Martian surface imagery with pixel-wise annotations for landslide regions. The dataset is designed for binary semantic segmentation and is provided in multi-band TIFF format.\n\nEach image contains multiple aligned modalities describing the Martian surface, and each annotated sample includes a corresponding binary segmentation mask, where landslide regions are labeled as foreground and all other areas as background.\n\n### Challenge setup\n\nThe 2027 challenge runs in two phases. **Final testing is the only evaluation phase.**\n\n- **Development phase.** Participants can download the labeled training and validation sets to train and tune their models locally. Submissions are closed during this phase.\n- **Final testing phase.** A **new test set of 365 images from three regions of Mars** is released when submissions open. Participants have 48 hours to submit their predicted segmentation masks. The ground truth masks remain private and are used to score and rank submissions.\n\nThe goal of the challenge is to encourage robust and generalizable segmentation methods capable of effectively exploiting multimodal planetary data, while providing a fair and reproducible benchmark for Martian landslide mapping.",
+      "content_zh": ""
+    },
+    {
+      "index": 1,
+      "title": "Dataset",
+      "content": "## Dataset\n\n### Dataset availability\n\n- Train and validation splits can be downloaded from the **\"Files\"** tab in this repository, under the **\"mmlsv2_2027_development\"** option.\n\n- Test images will also be available in the same tab when the final testing phase begins under the **\"mmlsv2_2027_test_images\"** option.\n\n### Description\n\nThe Mars Landslide Segmentation Challenge is based on the **Multi-modal Martian LandSlide (MMLS) dataset**, a benchmark dataset designed for binary semantic segmentation of landslide regions on the Martian surface. The dataset integrates multiple complementary data modalities derived from different Mars missions.\n\nEach sample is a fixed-size image patch of **128 × 128 pixels**. The binary segmentation masks label landslide regions as foreground and the remaining areas as background.\n\nAll input data are provided as **multi-band TIFF files**, where each band represents a different modality describing the Martian surface. The modalities are spatially aligned and stacked into a single file per sample. Ground truth segmentation masks are also provided as TIFF files with the same spatial resolution.\n\nThe MMLS dataset includes the following modalities:\n\n- Thermal inertia data derived from THEMIS observations (band 1)\n- Slope maps computed from the DEM (band 2)\n- Digital Elevation Model (DEM) (band 3)\n- Grayscale imagery (band 4)\n- RGB imagery derived from Viking mission data (bands 5, 6, 7)\n\n### Dataset splits\n\nThe 2027 edition introduces a **new test set spanning three geographic regions on Mars** for the final evaluation.\n\n- **Training set:** 465 image-mask pairs\n\n- **Validation set:** 66 image-mask pairs\n\n- **Testing set:** 365 images. Ground truth masks are kept private.\n\nTest images use neutral IDs. The organizers keep the mapping from image IDs to regions private and use it to calculate the regional scores.\n\nGround truth masks are provided only for the training and validation sets. Annotations for the test set are withheld and used exclusively for final evaluation on the Codabench platform.\n\n### Data format and organization\n\nAll input images are provided as **multi-band TIFF files**, where each band corresponds to a different data modality. The modalities are spatially aligned and stacked into a single file per sample.\n\nFor the training and validation splits, each sample consists of:\n- One multi-band TIFF image\n- One binary segmentation mask stored as a TIFF file\n\nFor the test split:\n- Only the multi-band TIFF images are provided\n- Participants must submit predicted binary segmentation masks following the submission format specified in the competition instructions\n\n### Usage notes\n\n- The training set may be used freely for model development and training.\n- The validation set is intended for local evaluation and model tuning and should not be used for final reporting.\n- The test set must not be used for training, as its annotations are not released.\n- Participants are expected to use only the data provided within the scope of this challenge, in accordance with the terms and conditions.",
+      "content_zh": ""
+    },
+    {
+      "index": 2,
+      "title": "Evaluation",
+      "content": "## Evaluation\n\nThe challenge has a single evaluation phase. Participants submit predictions during the final testing phase, and the predictions are evaluated against the hidden test masks. **Please note: Each participant is limited to a maximum of 5 submissions per day.**\n \n### Ranking score\n\nFor each region (VM, OM, and ZC), the foreground IoU is calculated from pixel counts pooled across all test patches in that region.\n\nSubmissions are ranked by the **harmonic mean of the three regional foreground IoUs**.\n\n> `Score = 3 / (1 / IoU_VM + 1 / IoU_OM + 1 / IoU_ZC)`\n\nIf any regional foreground IoU is zero, the ranking score is zero.\n\n### Global mean Intersection over Union (mIoU)\n\nThe global mIoU is reported for the full test set. Foreground and background IoU are calculated by pooling pixel counts across all test images. The two values are then averaged.\n\n### Precision, Recall, and F1 score\n\nPrecision, recall, and F1 score are reported for the foreground class across the full test set. Precision measures the proportion of correctly predicted landslide pixels among all pixels predicted as landslides. Recall measures the proportion of correctly predicted landslide pixels among all ground truth landslide pixels. The F1 score is defined as the harmonic mean of precision and recall.\n\nThese metrics complement the ranking score by providing additional insight into model performance on the landslide class.\n\n### Reproducibility and code availability (mandatory)\n\nTo ensure transparency, fairness, and scientific rigor, **all participating teams are required to make their full source code publicly available**, preferably through a **GitHub repository**.\n\nThe released code **must include everything necessary to reproduce the reported results**, including but not limited to:\n- training and evaluation scripts,\n- model architectures and configurations,\n- dataset handling and preprocessing steps,\n- environment specifications (for example, `requirements.txt`, `environment.yml`, or Docker files),\n- clear instructions describing how to run the code end to end.\n\n**The challenge organization will independently train all submitted methods from scratch in order to verify the reported results.**  \n**This verification step will directly influence the final ranking.**\n\nTeams that **do not provide their source code**, or that **fail to include sufficient instructions or resources to reproduce their results**, will be **immediately disqualified from the challenge**.",
+      "content_zh": ""
+    },
+    {
+      "index": 3,
+      "title": "Submission",
+      "content": "## Submission format\n\nParticipants must submit their predictions following the instructions below. Submissions that do not comply with these rules may be rejected or scored incorrectly. **Please note: Each participant is limited to a maximum of 5 submissions per day.**\n\n### File name and packaging\n\n- The submission must be uploaded as a single **ZIP** file **submission.zip**\n- The ZIP file must contain all 365 predicted masks directly at its root level. **Subfolders are not allowed**.\n\n  **Correct structure:**\n\t\n\t\tsubmission.zip/\n\t\t├── 0001.tif\n\t\t├── 0002.tif\n\t\t├── 0003.tif\n\t\t├── …\n\t\t└── 0365.tif\n\n\n### File naming convention\n\n- Each predicted mask must have **exactly the same file name** as its corresponding input test image.\n- File names are case-sensitive.\n- For example, if the input image is named **0001.tif** then the corresponding predicted mask must also be named as **0001.tif**\n\n### Mask format\n\n- Predicted masks must be provided as **TIFF (.tif) files**.\n- Masks must be **binary {0, 1}**, where:\n    * foreground pixels (**1**) correspond to landslide regions,\n    * background pixels (**0**) correspond to non-landslide regions.\n- The spatial resolution of each mask must match the corresponding input image (**128 × 128 pixels**).\n\n### Additional notes\n\n- Only one submission file (`submission.zip`) is allowed per submission.\n- Do not include ground truth masks, scripts, or additional files in the ZIP archive.\n- Submissions that do not follow the specified format may lead to evaluation errors or disqualification.\n- Participants are strongly encouraged to validate the structure and contents of their submission before uploading to the Codabench platform.",
+      "content_zh": ""
+    },
+    {
+      "index": 4,
+      "title": "Publication",
+      "content": "# Publication Oportunities\n\nAll participants are warmly invited to prepare and submit a **full research paper** describing their methods, findings, and contributions developed within the scope of this challenge. Accepted papers will be published in the **official proceedings of the CVPR 2027 workshop**.\n\nManuscripts must follow the **[CVPR 2027 Author Guidelines](https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines)**. All submissions will undergo a **double-blindpeer review process.** More information at [PBVS website](https://pbvs-workshop.github.io/) .",
+      "content_zh": ""
+    },
+    {
+      "index": 5,
+      "title": "Organizers",
+      "content": "## Organizers\n\nThe Mars Landslide Segmentation Challenge is organized as part of the Perception Beyond the Visible Spectrum (PBVS) workshop.\n\nThe contact persons and organizers of the challenge are:\n\n- **Sidike Paheding**  \n  Fairfield University  \n  spaheding [at] fairfield.edu\n\n- **Angel D. Sappa**  \n  Computer Vision Center (CVC) / ESPOL  \n  sappa [at] ieee.org\n\n- **Abel Reyes Angulo**  \n  Michigan Technological University  \n\tareyesan [at] mtu.edu\n\n- **Leo Thomas Ramos**  \n  Computer Vision Center (CVC), Universitat Autònoma de Barcelona  \n\tltramos [at] cvc.uab.cat\n\n- **Dr. Sajin Kumar K.S.**  \n\tUniversity of Kerala  \n  sajinks [@] keralauniversity.ac.in\n\n- **Rajaneesh A**  \n\tUniversity of Kerala  \n  rajaneesh [@] keralauniversity.ac.in\n\n- **Dr. Thomas Oommen**  \n\tUniversity of Mississippi  \n  toommen [@] olemiss.edu\n\nShould you have any questions, please don't hesitate to contact us.",
+      "content_zh": ""
+    }
+  ]
+}
