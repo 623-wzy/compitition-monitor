@@ -5,8 +5,8 @@
   "created_by": "stereoqueereval",
   "owner_display_name": "stereoqueereval",
   "created_when": "2026-10-27T13:17:21.175111Z",
-  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793107041/38495404ea45/stereoqueereval-marchio-nero.png?AWSAccessKeyId=codabench-prod&Signature=EF7L7feGwZWPb6Rllhgj92XjKvA%3D&Expires=1798716145",
-  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793107041/38495404ea45/stereoqueereval-marchio-nero_icon.png?AWSAccessKeyId=codabench-prod&Signature=%2BIvEaIiHhfITt8D82tP9eCV5WHU%3D&Expires=1798716145",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793107041/38495404ea45/stereoqueereval-marchio-nero.png?AWSAccessKeyId=codabench-prod&Signature=VZAZpgQuC1p8GewGSzNYu1HyTzw%3D&Expires=1798803705",
+  "logo_icon": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-10-27-1793107041/38495404ea45/stereoqueereval-marchio-nero_icon.png?AWSAccessKeyId=codabench-prod&Signature=LiF7bMnM75Lp1ukGQaIYLTeow5c%3D&Expires=1798803705",
   "terms": "# Terms and Conditions\n\nBy participating in this shared task, you agree to the following rules:\n\n1. **Score publication:** Scores may be published on the CodaBench website and in associated workshop proceedings, at the organizers’ discretion. Scores and evaluation metrics are determined by the organizers. Scores may be withheld for incomplete, erroneous, deceptive, or rule-violating submissions. Publication does not imply endorsement.\n\n2. **Team membership:** Each participant may belong to only one team unless an exception is approved by the organizers before the evaluation period begins.\n\n3. **Codabench account:** Each team must use exactly one Codabench account.\n\n4. **Team composition:** Team membership cannot be changed after the evaluation period begins.\n\n5. **Submissions:** Each team may submit up to five times, but only the final submission counts as the official entry. Test-set results will not be visible during evaluation; warnings and errors will be available, and the leaderboard will be disabled.\n\n6. **Peer review:** Each team must review another team’s system-description paper through [OpenReview](https://openreview.net/), following the organizers’ instructions.\n\n7. **Permitted use:** Datasets may be used for scientific and research purposes only.\n\n9. **Data sharing:** Please refer to the [Data Usage Agreement](https://docs.google.com/forms/d/e/1FAIpQLSdhFf10vC6pQk5n4l7vFwHwTS2CIecfHCcDKOkhnvdhHAglHw/viewform) for the terms and conditions governing dataset sharing and redistribution.\n\nParticipation in StereoQueerEval shared task implies acceptance of these rules and any additional instructions issued by the organizers.",
   "pages": [
     {
@@ -143,7 +143,7 @@
   ],
   "leaderboards": [],
   "description": "StereoQueerEval: Identification of Stereotypes and Hate Speech Targeting the LGBTQIA+ Community",
-  "participants_count": 85,
+  "participants_count": 86,
   "submissions_count": 0,
   "docker_image": "codalab/codalab-legacy:py312",
   "competition_type": "competition",

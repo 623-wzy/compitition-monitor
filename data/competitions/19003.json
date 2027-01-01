@@ -5,7 +5,7 @@
   "description_zh": "CENG466 THE3：编写图像编解码器。被篡改区域必须逐比特精确保留，其余部分可有损压缩；区域标注不完美。击败基准。",
   "created_by": "ozdemirumut_metu",
   "created_when": "2026-12-19T14:33:11.917999Z",
-  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-19-1797690791/0f6cdf6f8883/pages/logo.png?AWSAccessKeyId=codabench-prod&Signature=rfYpLeUCCDv5SSkNwKvLoOR59Zw%3D&Expires=1798716125",
+  "logo": "https://miniodis-rproxy.lisn.upsaclay.fr/coda-v2-prod-public/logos/2026-12-19-1797690791/0f6cdf6f8883/pages/logo.png?AWSAccessKeyId=codabench-prod&Signature=sQCeqKXAll%2FW27IivuWEKSh%2Btfo%3D&Expires=1798803686",
   "participants_count": 8,
   "submissions_count": 11,
   "first_phase_start": null,
